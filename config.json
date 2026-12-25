@@ -1,0 +1,390 @@
+{
+  "languages_enabled": {
+    "EN": true,
+    "JP": true
+  },
+  "priority_sets": [
+    "151",
+    "Prismatic Evolutions",
+    "Crown Zenith",
+    "Surging Sparks",
+    "Paldean Fates",
+    "Evolving Skies",
+    "Destined Rivals",
+    "Journey Together",
+    "Terastal Festival",
+    "Black Bolt",
+    "White Flare",
+    "30th Celebration",
+    "Delta Reign",
+    "Phantasmal Flames",
+    "Mega Evolution",
+    "Shrouded Fable",
+    "Stellar Crown",
+    "Twilight Masquerade",
+    "Paldea Evolved",
+    "Obsidian Flames",
+    "Celebrations",
+    "Hidden Fates",
+    "Shining Fates",
+    "VSTAR Universe",
+    "Shiny Treasure",
+    "Heat Wave Arena",
+    "Glory of Team Rocket",
+    "Battle Partners"
+  ],
+  "sealed_include_keywords": [
+    "booster box",
+    "elite trainer box",
+    "etb",
+    "ultra-premium",
+    "ultra premium",
+    "upc",
+    "super-premium",
+    "super premium",
+    "spc",
+    "booster bundle",
+    "display",
+    "case",
+    "pokemon center",
+    "collection box",
+    "premium collection",
+    "special collection",
+    "figure collection",
+    "poster collection",
+    "tin",
+    "blister",
+    "build & battle"
+  ],
+  "exclude_keywords": [
+    "single",
+    "psa ",
+    "bgs ",
+    "cgc ",
+    "graded",
+    "slab",
+    "code card",
+    "online code",
+    "sleeves",
+    "binder",
+    "portfolio",
+    "playmat",
+    "deck box",
+    "plush",
+    "funko",
+    "empty",
+    "acrylic",
+    "acryl",
+    "protector",
+    "case protector",
+    "mystery",
+    "repack",
+    "custom",
+    "proxy",
+    "bulk",
+    "lot of",
+    "energy",
+    "tcg pocket",
+    "pokemon pocket",
+    "holofoil",
+    "reverse holo",
+    "full art",
+    "illustration rare",
+    "secret rare"
+  ],
+  "reprint_keywords": [
+    "reprint",
+    "reprinting",
+    "reprinted",
+    "dodruk",
+    "wznowienie",
+    "wave 2",
+    "wave 3",
+    "restock wave",
+    "allocation",
+    "restock",
+    "back in stock",
+    "second print",
+    "print run"
+  ],
+  "new_product_news_keywords": [
+    "revealed",
+    "announced",
+    "leaked",
+    "new set",
+    "upcoming",
+    "preorder",
+    "pre-order",
+    "przedsprzedaż",
+    "zapowiedź",
+    "nowy set",
+    "trademark",
+    "product lineup",
+    "pokemon center exclusive",
+    "ultra-premium",
+    "elite trainer box"
+  ],
+  "notifications": {
+    "telegram_enabled": true,
+    "ntfy_enabled": false
+  },
+  "silent_first_run": true,
+  "rss_max_age_hours_initial": 48,
+  "news_similarity_threshold": 0.72,
+  "shopify_max_workers": 8,
+  "rss_max_workers": 3,
+  "http_timeout_seconds": 15,
+  "max_consecutive_failures_alert": 3,
+  "rss_sources": [
+    {
+      "name": "Google News EN - Reprints & Allocations",
+      "url": "https://news.google.com/rss/search?q=%22Pokemon+TCG%22+%28reprint+OR+%22wave+2%22+OR+restock+OR+allocation+OR+%22reprinting%22%29&hl=en-US&gl=US&ceid=US:en",
+      "is_google_news": true,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "Google News EN - New Sets & Pokemon Center",
+      "url": "https://news.google.com/rss/search?q=%22Pokemon+TCG%22+%28%22new+set%22+OR+%22Ultra-Premium+Collection%22+OR+%22Elite+Trainer+Box%22+OR+%22Booster+Box%22+OR+%22Pokemon+Center%22+OR+revealed+OR+announced%29&hl=en-US&gl=US&ceid=US:en",
+      "is_google_news": true,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "Google News PL - Dodruki i Nowosci",
+      "url": "https://news.google.com/rss/search?q=%22Pokemon+TCG%22+%28dodruk+OR+reprint+OR+restock+OR+przedsprzeda%C5%BC+OR+%22nowy+set%22+OR+zapowied%C5%BA%29&hl=pl&gl=PL&ceid=PL:pl",
+      "is_google_news": true,
+      "lang": "PL",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "PokeBeach (Google News RSS)",
+      "url": "https://news.google.com/rss/search?q=site:pokebeach.com&hl=en-US&gl=US&ceid=US:en",
+      "is_google_news": true,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "PokeGuardian (Google News RSS)",
+      "url": "https://news.google.com/rss/search?q=site:pokeguardian.com&hl=en-US&gl=US&ceid=US:en",
+      "is_google_news": true,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "TheGamer - Pokemon TCG",
+      "url": "https://www.thegamer.com/feed/tag/pokemon-tcg/",
+      "is_google_news": false,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "Dexerto - Pokemon",
+      "url": "https://www.dexerto.com/pokemon/feed/",
+      "is_google_news": false,
+      "lang": "EN",
+      "require_tcg_context": true,
+      "enabled": true
+    },
+    {
+      "name": "Poke-Collect Blog",
+      "url": "https://poke-collect.com/blogs/news.atom",
+      "is_google_news": false,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    }
+  ],
+  "shopify_stores": [
+    {
+      "name": "Skarbiec Kart",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://skarbieckart.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Skład Gier",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://skladgier.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "God of Cards",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.godofcards.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "PokeFamily",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.pokefamily.nl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "RubyGator",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.rubygator.nl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Beam Card Shop",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.beamcardshop.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Yonko TCG",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.yonko-tcg.de",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "CardBuddys",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.cardbuddys.de",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "CardCosmos",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.cardcosmos.de",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Buy Any Cards",
+      "region": "UK",
+      "currency": "GBP",
+      "base_url": "https://buyanycards.co.uk",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Japan2UK",
+      "region": "UK",
+      "currency": "GBP",
+      "base_url": "https://www.japan2uk.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Total Cards",
+      "region": "UK",
+      "currency": "GBP",
+      "base_url": "https://www.totalcards.net",
+      "products_endpoint": "/collections/pokemon/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "The Card Vault",
+      "region": "UK",
+      "currency": "GBP",
+      "base_url": "https://thecardvault.co.uk",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Titan Cards",
+      "region": "UK",
+      "currency": "GBP",
+      "base_url": "https://titancards.co.uk",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Gathering Games",
+      "region": "UK",
+      "currency": "GBP",
+      "base_url": "https://www.gatheringgames.co.uk",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Smoke and Mirrors Hobby",
+      "region": "US",
+      "currency": "USD",
+      "base_url": "https://www.smokeandmirrorshobby.com",
+      "products_endpoint": "/collections/pokemon/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Rip N Ship Arena",
+      "region": "US",
+      "currency": "USD",
+      "base_url": "https://www.ripnshiparena.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "AllPokeTCG",
+      "region": "US",
+      "currency": "USD",
+      "base_url": "https://allpoketcg.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "MinMaxGames",
+      "region": "US",
+      "currency": "USD",
+      "base_url": "https://www.minmaxgames.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "TCGStadium",
+      "region": "US",
+      "currency": "USD",
+      "base_url": "https://www.tcg-stadium.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Zulu's Board Game Cafe",
+      "region": "US",
+      "currency": "USD",
+      "base_url": "https://zulusgames.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "401 Games",
+      "region": "CA",
+      "currency": "CAD",
+      "base_url": "https://store.401games.ca",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Danireon",
+      "region": "CA",
+      "currency": "CAD",
+      "base_url": "https://www.danireon.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    }
+  ]
+}

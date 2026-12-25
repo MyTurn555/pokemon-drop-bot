@@ -1,0 +1,22 @@
+# Sekrety i konfiguracja lokalna
+.env
+.env.*
+!.env.example
+
+# Środowisko wirtualne Python
+.venv/
+venv/
+env/
+
+# Cache Python i logi
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.log
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+
+# Uwaga: state.json NIE jest ignorowany, aby GitHub Actions mogło go commitować.

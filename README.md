@@ -1,0 +1,69 @@
+# pokemon-radar-bot
+
+Modułowy, w 100% darmowy bot w Pythonie monitorujący 24/7:
+1. **🖨️ REPRINT / DODRUK / ALOKACJA** — newsy o dodrukach, nowych falach alokacji (`wave 2`, `wave 3`, `restock wave`) i wznowieniach setów Pokémon TCG (wyróżnienie 🔥 dla setów z `priority_sets`).
+2. **📰 ZAPOWIEDŹ NOWEGO SETU / PRODUKTU** — świeże zapowiedzi nowych setów, ETB, Ultra-Premium Collection i ekskluzywów Pokémon Center.
+3. **🆕 NOWY PRODUKT / PRE-ORDER** oraz **👀 PRE-DROP (CHWILOWO BRAK)** — nowe produkty sealed pojawiające się w otwartych sklepach TCG na Shopify (PL, EU, UK, US, CA).
+4. **♻️ RESTOCK** — powrót na stan (`available: False → True`) produktu sealed z listy `priority_sets`.
+
+Powiadomienia trafiają natychmiast na **Telegram** (HTML) oraz opcjonalnie na **ntfy.sh** (JSON).
+
+---
+
+## Architektura projektu
+
+- `config.json` — cała konfiguracja w jednym miejscu (źródła RSS, sklepy Shopify, słowa kluczowe, priorytetowe sety, przełączniki języków `EN`/`JP` i kanałów powiadomień).
+- `sources_rss.py` — równoległe pobieranie i parsowanie kanałów RSS 2.0 / Atom (z odcinaniem nazwy wydawcy po ostatnim ` - ` w Google News RSS oraz obsługą `ETag / If-None-Match`).
+- `sources_shopify.py` — równoległe pobieranie `/products.json?limit=50` ze zweryfikowanych sklepów Shopify bez blokad anty-botowych, z cache `ETag / 304`.
+- `analyzer.py` — filtrowanie wyłącznie produktów **sealed** (twarde wykluczenie singli, graded, akcesoriów, TCG Pocket i niechcianych języków), dopasowywanie setów priorytetowych, deduplikacja podobnych tytułów newsów oraz cichy pierwszy przebieg (`silent_first_run: true`).
+- `notifier.py` — formatowanie i wysyłka alertów HTML na Telegram oraz JSON na ntfy.sh + jednorazowy alert awaryjny po 3 kolejnych całkowicie nieudanych przebiegach.
+- `storage.py` — atomowa obsługa pliku `state.json`.
+- `main.py` — CLI (`--dry-run`, `--test-notify`, `--watch --interval 60`).
+- `.github/workflows/monitor.yml` — darmowe uruchamianie 24/7 co 10 minut na publicznym repozytorium GitHub Actions z automatycznym zapisem `state.json`.
+
+---
+
+## Szybki start lokalnie (Windows PowerShell)
+
+```powershell
+# 1. Utwórz środowisko wirtualne i zainstaluj zależności
+python -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+
+# 2. Skopiuj .env.example do .env i wpisz swoje dane Telegrama
+Copy-Item .env.example .env
+
+# 3. Test na żywo (bez wysyłania alertów i bez zapisu state.json)
+.\.venv\Scripts\python main.py --dry-run
+
+# 4. Test powiadomienia na Telegram
+.\.venv\Scripts\python main.py --test-notify
+
+# 5. Tryb lokalny "snajperski" (co 60 s z cache ETag/304)
+.\.venv\Scripts\python main.py --watch --interval 60
+```
+
+> **Czy mogę użyć starego pliku `.env` z Telegramem?**  
+> Tak. Bot automatycznie odczytuje `TELEGRAM_BOT_TOKEN` (oraz alternatywne nazwy `TG_BOT_TOKEN` / `BOT_TOKEN`) i `TELEGRAM_CHAT_ID` (oraz `TG_CHAT_ID` / `CHAT_ID`).
+
+---
+
+## Darmowe działanie 24/7 na GitHub Actions
+
+1. Utwórz **publiczne** repozytorium na GitHubie i wypchnij kod (plik `.env` jest chroniony przez `.gitignore`).
+2. Wejdź w **Settings → Secrets and variables → Actions** i dodaj:
+   - `TELEGRAM_BOT_TOKEN`
+   - `TELEGRAM_CHAT_ID`
+   - opcjonalnie: `NTFY_TOPIC`, `NTFY_SERVER`, `NTFY_TOKEN`
+3. Wejdź w **Settings → Actions → General → Workflow permissions** i zaznacz **Read and write permissions** (wymagane, aby bot zapisywał `state.json` w repozytorium).
+4. Workflow `Pokemon Radar Bot 24/7` uruchomi się automatycznie co 10 minut. Możesz go też odpalić ręcznie w zakładce **Actions → Run workflow**.
+   - Pierwszy przebieg jest **cichy** (`silent_first_run: true`) — zapisuje aktualny stan jako bazę bez spamowania.
+
+---
+
+## Dostosowanie konfiguracji (`config.json`)
+
+- **Wyłączenie japońskich produktów:** ustaw `"JP": false` w sekcji `"languages_enabled"`.
+- **Dodanie nowych setów priorytetowych:** dopisz nazwę do tablicy `"priority_sets"` (np. `"Ascended Heroes"`).
+- **Włączenie ntfy.sh:** ustaw `"ntfy_enabled": true` w `"notifications"` i uzupełnij `NTFY_TOPIC` w `.env` lub GitHub Secrets.
+- **Szybkość i równoległość:** parametry `"shopify_max_workers"`, `"rss_max_workers"` oraz `"news_similarity_threshold"` (deduplikacja newsów).

@@ -1,0 +1,530 @@
+"""Silnik filtrowania, kategoryzacji, wykrywania języka/setów i anty-spamu."""
+
+from __future__ import annotations
+
+import difflib
+import re
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+from sources_rss import NewsItem, RssFetchResult
+from sources_shopify import ShopifyFetchResult, ShopifyProduct
+from storage import utc_now_iso
+
+# Stałe typów alertów
+ALERT_REPRINT = "reprint"
+ALERT_NEW_PRODUCT_NEWS = "new_product_news"
+ALERT_NEW_STORE_PRODUCT = "new_product"
+ALERT_PREDROP = "predrop"
+ALERT_RESTOCK = "restock"
+
+ALERT_BADGES = {
+    ALERT_REPRINT: "🖨️ REPRINT / DODRUK / ALOKACJA",
+    ALERT_NEW_PRODUCT_NEWS: "📰 ZAPOWIEDŹ NOWEGO SETU / PRODUKTU",
+    ALERT_NEW_STORE_PRODUCT: "🆕 NOWY PRODUKT / PRE-ORDER",
+    ALERT_PREDROP: "👀 PRE-DROP (CHWILOWO BRAK)",
+    ALERT_RESTOCK: "♻️ RESTOCK",
+}
+
+ALERT_SORT_ORDER = {
+    ALERT_REPRINT: 0,
+    ALERT_NEW_PRODUCT_NEWS: 1,
+    ALERT_RESTOCK: 2,
+    ALERT_NEW_STORE_PRODUCT: 3,
+    ALERT_PREDROP: 4,
+}
+
+# Zestawy typowo japońskie — pomagają wykryć język JP nawet bez słowa "Japanese"
+_JP_SET_MARKERS = (
+    "terastal festival",
+    "vstar universe",
+    "shiny treasure",
+    "heat wave arena",
+    "battle partners",
+    "glory of team rocket",
+    "ninja spinner",
+    "sv8a",
+    "sv9",
+    "sv10",
+    "sv11",
+    "m2a",
+    "m4",
+)
+
+# Wyrażenia regularne do wykrywania języka produktu/newsa
+_LANG_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("CN", re.compile(r"\b(simplified chinese|traditional chinese|chinese|s-chinese|t-chinese|s-chinesisch|t-chinesisch|chinesisch|s-ch|t-ch|s-chn|t-chn|chn|gem pack|cbb\d*|cs\d+[a-z]?|151c)\b|\[s-chn\]|\[t-chn\]", re.I)),
+    ("KR", re.compile(r"\b(korean|korea|kr ver|kr edition|kor)\b|\[kr\]|\(kr\)", re.I)),
+    ("DE", re.compile(r"\[de\]|\(de\)|\b(deutsch|german|figuren-kollektion|top-trainer-box|sammelbox|tins deutsch|display de|verpackung de)\b", re.I)),
+    ("FR", re.compile(r"\[fr\]|\(fr\)|\b(français|francais|french|coffret|etb fr)\b", re.I)),
+    ("IT", re.compile(r"\[it\]|\(it\)|\b(italiano|italian)\b", re.I)),
+    ("ES", re.compile(r"\[es\]|\(es\)|\b(español|espanol|spanish)\b", re.I)),
+    ("JP", re.compile(r"\[jpn?\]|\(jpn?\)|\b(japanese|japanes|japan import|jp ver|jp edition|jp|jpn|jap)\b", re.I)),
+]
+
+# Słowa potwierdzające, że artykuł z ogólnego feedu dotyczy karcianki Pokémon TCG
+_TCG_CONTEXT_RE = re.compile(
+    r"\b(tcg|trading card|booster|elite trainer box|etb|upc|ultra-premium|reprint|dodruk|card game|karciank\w*|set)\b",
+    re.I,
+)
+
+# Zabezpieczenie przed dopasowaniem krótkiego "151" do cen ($151), numerów kart (#151/165) itp.
+_SET_151_RE = re.compile(r"(?<![\d$#€£])151(?![\d/])")
+_NON_ALNUM_RE = re.compile(r"[^a-z0-9ąćęłńóśźż ]+")
+_WS_RE = re.compile(r"\s+")
+
+# Krótkie tokeny wymagające dopasowania na granicach słów
+_SHORT_BOUNDARY_KEYWORDS = {"etb", "upc", "spc", "tin", "case", "psa ", "bgs ", "cgc "}
+
+
+@dataclass
+class Alert:
+    """Gotowy alert przekazywany do modułu powiadomień lub konsoli."""
+
+    alert_type: str
+    badge: str
+    title: str
+    url: str
+    priority: bool = False
+    matched_set: str | None = None
+    language: str = "EN"
+    source_name: str = ""
+    region: str | None = None
+    price: float | None = None
+    currency: str | None = None
+    available: bool | None = None
+    publisher: str | None = None
+    published_at: datetime | None = None
+
+
+def _keyword_matches(text_lower: str, keyword: str) -> bool:
+    """Dopasowuje słowo kluczowe (z granicą słowa dla krótkich skrótów typu ETB/UPC)."""
+    kw = keyword.lower()
+    if not kw:
+        return False
+    stripped = kw.strip()
+    if kw in _SHORT_BOUNDARY_KEYWORDS or (len(stripped) <= 3 and stripped.isalpha()):
+        return re.search(rf"\b{re.escape(stripped)}\b", text_lower) is not None
+    return kw in text_lower
+
+
+def _any_keyword_matches(text_lower: str, keywords: list[str]) -> bool:
+    return any(_keyword_matches(text_lower, kw) for kw in keywords)
+
+
+def detect_language(text: str, default_lang: str = "EN") -> str:
+    """Wykrywa język produktu lub artykułu na podstawie tytułu i tagów."""
+    if not text:
+        return default_lang
+
+    for lang_code, pattern in _LANG_PATTERNS:
+        if pattern.search(text):
+            return lang_code
+
+    text_lower = text.lower()
+    if any(marker in text_lower for marker in _JP_SET_MARKERS):
+        return "JP"
+
+    return default_lang
+
+
+def is_language_enabled(lang: str, config: dict[str, Any], is_news: bool = False) -> bool:
+    """Sprawdza, czy dany język jest włączony w `config.json`."""
+    languages_enabled = config.get("languages_enabled", {"EN": True, "JP": True})
+    # Polskie kanały newsowe opisują zwykle wydania EN/JP, więc przepuszczamy PL w newsach
+    if is_news and lang == "PL":
+        return True
+    return bool(languages_enabled.get(lang, False))
+
+
+def match_priority_set(text: str, priority_sets: list[str]) -> str | None:
+    """Sprawdza, czy tekst dotyczy jednego z najbardziej pożądanych setów."""
+    if not text:
+        return None
+    text_lower = text.lower()
+    for set_name in priority_sets:
+        s_clean = set_name.strip()
+        if not s_clean:
+            continue
+        if s_clean == "151":
+            if _SET_151_RE.search(text_lower):
+                return "151"
+            continue
+        if re.search(rf"\b{re.escape(s_clean.lower())}\b", text_lower):
+            return s_clean
+    return None
+
+
+def is_pokemon_product(product: ShopifyProduct, priority_sets: list[str]) -> bool:
+    """Pilnuje, żeby ze sklepów multi-TCG trafiały WYŁĄCZNIE produkty Pokémon."""
+    combined = " ".join(
+        [product.title, product.product_type, product.vendor, " ".join(product.tags)]
+    ).lower()
+
+    if any(marker in combined for marker in ("pokemon", "pokémon", "pkmn")):
+        return True
+
+    # Dopasowanie wielowyrazowej nazwy priorytetowego setu (np. "Prismatic Evolutions")
+    for set_name in priority_sets:
+        if " " in set_name.strip() and set_name.strip().lower() in combined:
+            return True
+
+    return False
+
+
+def is_sealed_product(product: ShopifyProduct, config: dict[str, Any]) -> tuple[bool, str, str | None]:
+    """Weryfikuje, czy produkt ze sklepu jest sealed Pokémon w dozwolonym języku.
+
+    Zwraca krotkę: (czy_pasuje, wykryty_język, dopasowany_set_priorytetowy).
+    """
+    priority_sets = config.get("priority_sets", [])
+    include_kw = config.get("sealed_include_keywords", [])
+    exclude_kw = config.get("exclude_keywords", [])
+
+    if not is_pokemon_product(product, priority_sets):
+        return False, "EN", None
+
+    # Wykluczenia i słowa sealed sprawdzamy na tytule i typie produktu (nie na tagach!)
+    title_and_type = f"{product.title} {product.product_type}".lower()
+
+    if _any_keyword_matches(title_and_type, exclude_kw):
+        return False, "EN", None
+
+    if not _any_keyword_matches(title_and_type, include_kw):
+        return False, "EN", None
+
+    lang_context = f"{product.title} {' '.join(product.tags)}"
+    lang = detect_language(lang_context, default_lang="EN")
+    if not is_language_enabled(lang, config, is_news=False):
+        return False, lang, None
+
+    matched_set = match_priority_set(product.title, priority_sets)
+    return True, lang, matched_set
+
+
+def normalize_title(title: str) -> str:
+    """Normalizuje tytuł artykułu do porównywania podobieństwa (deduplikacja)."""
+    lowered = title.lower()
+    cleaned = _NON_ALNUM_RE.sub(" ", lowered)
+    return _WS_RE.sub(" ", cleaned).strip()
+
+
+def _title_similarity(norm_a: str, norm_b: str) -> float:
+    """Oblicza podobieństwo dwóch znormalizowanych tytułów (SequenceMatcher + Jaccard)."""
+    if not norm_a or not norm_b:
+        return 0.0
+    if norm_a == norm_b:
+        return 1.0
+
+    seq_ratio = difflib.SequenceMatcher(None, norm_a, norm_b).ratio()
+
+    tokens_a = {t for t in norm_a.split() if len(t) > 2}
+    tokens_b = {t for t in norm_b.split() if len(t) > 2}
+    if tokens_a and tokens_b:
+        jaccard = len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
+    else:
+        jaccard = 0.0
+
+    return max(seq_ratio, jaccard)
+
+
+def is_duplicate_news(
+    norm_title: str,
+    existing_norm_titles: list[str],
+    threshold: float = 0.72,
+) -> bool:
+    """Sprawdza, czy bardzo podobny tytuł newsa był już wcześniej zgłoszony."""
+    for prev in existing_norm_titles:
+        if _title_similarity(norm_title, prev) >= threshold:
+            return True
+    return False
+
+
+def classify_news_item(
+    item: NewsItem,
+    config: dict[str, Any],
+) -> tuple[str | None, str | None, str]:
+    """Kategoryzuje artykuł RSS jako reprint, zapowiedź nowego produktu lub odrzuca.
+
+    Zwraca: (alert_type | None, matched_priority_set | None, detected_language).
+    """
+    priority_sets = config.get("priority_sets", [])
+    exclude_kw = config.get("exclude_keywords", [])
+    reprint_kw = config.get("reprint_keywords", [])
+    new_prod_kw = config.get("new_product_news_keywords", [])
+
+    # Analizujemy czysty tytuł (po odcięciu wydawcy w Google News) oraz ewentualny krótki opis
+    text_title_lower = item.title.lower()
+    text_full = f"{item.title} {item.summary}".strip()
+    text_full_lower = text_full.lower()
+
+    # Twarde wykluczenie śmieci i mobilnego Pokémon TCG Pocket
+    if _any_keyword_matches(text_title_lower, ("tcg pocket", "pokemon pocket")):
+        return None, None, item.lang
+    if _any_keyword_matches(text_title_lower, exclude_kw):
+        # Nie odrzucamy newsów o "binder collection" lub "display case" tylko po jednym słowie,
+        # ale twarde single/graded/pocket/mystery zawsze wylatują
+        hard_news_excludes = (
+            "psa ",
+            "bgs ",
+            "cgc ",
+            "graded",
+            "slab",
+            "code card",
+            "online code",
+            "plush",
+            "funko",
+            "mystery",
+            "repack",
+            "proxy",
+            "tcg pocket",
+            "pokemon pocket",
+        )
+        if _any_keyword_matches(text_title_lower, list(hard_news_excludes)):
+            return None, None, item.lang
+
+    # Ogólne feedy (np. Dexerto) wymagają kontekstu karcianki TCG
+    if item.require_tcg_context and not _TCG_CONTEXT_RE.search(text_full_lower):
+        return None, None, item.lang
+
+    # Wykrycie języka na podstawie tytułu (np. wykluczenie chińskich/niemieckich exclusive)
+    detected_lang = detect_language(item.title, default_lang=item.lang)
+    if not is_language_enabled(detected_lang, config, is_news=True):
+        return None, None, detected_lang
+
+    alert_type: str | None = None
+    if _any_keyword_matches(text_title_lower, reprint_kw) or _any_keyword_matches(
+        text_full_lower, reprint_kw
+    ):
+        alert_type = ALERT_REPRINT
+    elif _any_keyword_matches(text_title_lower, new_prod_kw) or _any_keyword_matches(
+        text_full_lower, new_prod_kw
+    ):
+        alert_type = ALERT_NEW_PRODUCT_NEWS
+
+    if alert_type is None:
+        return None, None, detected_lang
+
+    matched_set = match_priority_set(item.title, priority_sets)
+    return alert_type, matched_set, detected_lang
+
+
+def _is_recent(published_at: datetime | None, max_age_hours: int, now_utc: datetime) -> bool:
+    """Sprawdza, czy artykuł mieści się w oknie świeżości (domyślnie 48h)."""
+    if published_at is None:
+        return True
+    cutoff = now_utc - timedelta(hours=max_age_hours)
+    return published_at >= cutoff
+
+
+def _sort_alerts(alerts: list[Alert]) -> list[Alert]:
+    """Sortuje alerty: najpierw priorytetowe sety, potem według wagi kategorii."""
+    alerts.sort(
+        key=lambda a: (
+            0 if a.priority else 1,
+            ALERT_SORT_ORDER.get(a.alert_type, 99),
+            a.source_name.lower(),
+            a.title.lower(),
+        )
+    )
+    return alerts
+
+
+def analyze_cycle(
+    rss_results: list[RssFetchResult],
+    shopify_results: list[ShopifyFetchResult],
+    state: dict[str, Any],
+    config: dict[str, Any],
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Analizuje wyniki z RSS i sklepów Shopify oraz wyznacza listę alertów.
+
+    W trybie `dry_run=True` nie modyfikuje obiektu `state`.
+    """
+    now_utc = datetime.now(timezone.utc)
+    max_age_hours = int(config.get("rss_max_age_hours_initial", 48))
+    sim_threshold = float(config.get("news_similarity_threshold", 0.72))
+    silent_first_run = bool(config.get("silent_first_run", True))
+
+    is_first_run = not bool(state.get("initialized", False))
+    suppress_alerts = is_first_run and silent_first_run and not dry_run
+
+    seen_news: dict[str, Any] = {} if dry_run else state.setdefault("seen_news", {})
+    tracked_products: dict[str, Any] = (
+        dict(state.get("products", {})) if dry_run else state.setdefault("products", {})
+    )
+
+    # Lista znormalizowanych tytułów do deduplikacji podobnych newsów
+    existing_norm_titles: list[str] = [
+        str(meta.get("norm_title", ""))
+        for meta in state.get("seen_news", {}).values()
+        if isinstance(meta, dict) and meta.get("norm_title")
+    ]
+    cycle_norm_titles: list[str] = []
+
+    alerts: list[Alert] = []
+    sealed_snapshot: list[dict[str, Any]] = []
+    baseline_news_count = 0
+    baseline_products_count = 0
+    deduped_news_count = 0
+
+    # --- 1. Analiza kanałów RSS ---
+    for rss_res in rss_results:
+        if not rss_res.ok or rss_res.not_modified:
+            continue
+
+        for item in rss_res.items:
+            # Przy pierwszym uruchomieniu i w --dry-run ograniczamy się do świeżych newsów (48h)
+            if (is_first_run or dry_run) and not _is_recent(item.published_at, max_age_hours, now_utc):
+                continue
+
+            if not dry_run and item.news_id in seen_news:
+                continue
+
+            alert_type, matched_set, detected_lang = classify_news_item(item, config)
+            if alert_type is None:
+                continue
+
+            norm_title = normalize_title(item.title)
+
+            if not dry_run:
+                seen_news[item.news_id] = {
+                    "title": item.title,
+                    "norm_title": norm_title,
+                    "source": item.source_name,
+                    "seen_at": utc_now_iso(),
+                }
+                baseline_news_count += 1
+
+            if suppress_alerts:
+                if norm_title:
+                    cycle_norm_titles.append(norm_title)
+                continue
+
+            # Deduplikacja niemal identycznych tytułów z różnych portali
+            if norm_title and is_duplicate_news(
+                norm_title, existing_norm_titles + cycle_norm_titles, sim_threshold
+            ):
+                deduped_news_count += 1
+                continue
+
+            if norm_title:
+                cycle_norm_titles.append(norm_title)
+
+            alerts.append(
+                Alert(
+                    alert_type=alert_type,
+                    badge=ALERT_BADGES[alert_type],
+                    title=item.title,
+                    url=item.url,
+                    priority=bool(matched_set),
+                    matched_set=matched_set,
+                    language=detected_lang,
+                    source_name=item.source_name,
+                    publisher=item.publisher,
+                    published_at=item.published_at,
+                )
+            )
+
+    # --- 2. Analiza sklepów Shopify ---
+    for shop_res in shopify_results:
+        # Dla błędów i HTTP 304 nie ruszamy zapisanych produktów tego sklepu
+        if not shop_res.ok or shop_res.not_modified:
+            continue
+
+        for product in shop_res.products:
+            ok_sealed, lang, matched_set = is_sealed_product(product, config)
+            if not ok_sealed:
+                continue
+
+            if dry_run:
+                sealed_snapshot.append(
+                    {
+                        "store_name": product.store_name,
+                        "region": product.region,
+                        "title": product.title,
+                        "available": product.available,
+                        "price": product.price,
+                        "currency": product.currency,
+                        "language": lang,
+                        "matched_set": matched_set,
+                        "priority": bool(matched_set),
+                        "url": product.url,
+                    }
+                )
+
+            prev = tracked_products.get(product.product_key)
+            now_iso = utc_now_iso()
+
+            if not dry_run:
+                tracked_products[product.product_key] = {
+                    "title": product.title,
+                    "store": product.store_name,
+                    "region": product.region,
+                    "available": product.available,
+                    "price": product.price,
+                    "currency": product.currency,
+                    "url": product.url,
+                    "matched_set": matched_set,
+                    "language": lang,
+                    "last_seen": now_iso,
+                }
+                baseline_products_count += 1
+
+            if suppress_alerts:
+                continue
+
+            if prev is None:
+                # Zupełnie nowy produkt w sklepie: dostępny vs pre-drop (chwilowo brak)
+                alert_type = ALERT_NEW_STORE_PRODUCT if product.available else ALERT_PREDROP
+                alerts.append(
+                    Alert(
+                        alert_type=alert_type,
+                        badge=ALERT_BADGES[alert_type],
+                        title=product.title,
+                        url=product.url,
+                        priority=bool(matched_set),
+                        matched_set=matched_set,
+                        language=lang,
+                        source_name=product.store_name,
+                        region=product.region,
+                        price=product.price,
+                        currency=product.currency,
+                        available=product.available,
+                    )
+                )
+            else:
+                was_available = bool(prev.get("available", False))
+                # Restock zgłaszamy tylko wtedy, gdy produkt z priority_sets wrócił na stan
+                if not was_available and product.available and matched_set:
+                    alerts.append(
+                        Alert(
+                            alert_type=ALERT_RESTOCK,
+                            badge=ALERT_BADGES[ALERT_RESTOCK],
+                            title=product.title,
+                            url=product.url,
+                            priority=True,
+                            matched_set=matched_set,
+                            language=lang,
+                            source_name=product.store_name,
+                            region=product.region,
+                            price=product.price,
+                            currency=product.currency,
+                            available=True,
+                        )
+                    )
+
+    if not dry_run and is_first_run:
+        state["initialized"] = True
+
+    alerts = _sort_alerts(alerts)
+
+    return {
+        "alerts": alerts,
+        "suppressed_first_run": suppress_alerts,
+        "baseline_news_count": baseline_news_count,
+        "baseline_products_count": baseline_products_count,
+        "deduped_news_count": deduped_news_count,
+        "sealed_snapshot": sealed_snapshot,
+    }
