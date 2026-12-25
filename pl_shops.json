@@ -90,6 +90,123 @@
     "enabled": true
   },
   {
+    "name": "3 Trolle",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://3trolle.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Ale Planszówki",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://aleplanszowki.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Booster Break",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://boosterbreak.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Grymel",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://grymel.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Kart-On",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kart-on.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Monsteriada",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://monsteriada.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Pegaz Gry",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pegaz-gry.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Poketeka",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://poketeka.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "RGFK",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://rgfk.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Strefa MTG",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://strefamtg.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Wargamer",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://sklep.wargamer.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Wgre.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://wgre.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "WND.PL",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://wnd.pl",
+    "engine": "prestashop",
+    "endpoint": "/szukaj?controller=search&s=pokemon",
+    "enabled": true
+  },
+  {
     "name": "Ataf",
     "region": "PL",
     "currency": "PLN",
@@ -744,6 +861,60 @@
     "base_url": "https://swiatkart.pl",
     "engine": "shoper_v2",
     "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "gamersranch.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://gamersranch.pl",
+    "engine": "skyshop",
+    "endpoint": "/szukaj?q=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Nora",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://nora.sklep.pl",
+    "engine": "skyshop",
+    "endpoint": "/szukaj?q=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "TCGuMisia",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcgumisia.pl",
+    "engine": "skyshop",
+    "endpoint": "/szukaj?q=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Miss Aga",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://missaga.pl",
+    "engine": "woo_html",
+    "endpoint": "/?s=pokemon&post_type=product&orderby=date",
+    "enabled": true
+  },
+  {
+    "name": "PokeKarty",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://www.pokekarty.pl",
+    "engine": "woo_html",
+    "endpoint": "/?s=pokemon&post_type=product&orderby=date",
+    "enabled": true
+  },
+  {
+    "name": "TCG Zielona",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcg-zielona.pl",
+    "engine": "woo_html",
+    "endpoint": "/?s=pokemon&post_type=product&orderby=date",
     "enabled": true
   },
   {

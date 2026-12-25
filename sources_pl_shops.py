@@ -76,6 +76,12 @@ def _build_pl_url(store_cfg: dict[str, Any]) -> str:
             endpoint = "/pl/searchquery/pokemon/1/desc/5"
         elif engine == "idosell":
             endpoint = "/search.php?text=pokemon&order=d"
+        elif engine == "prestashop":
+            endpoint = "/szukaj?controller=search&s=pokemon"
+        elif engine == "woo_html":
+            endpoint = "/?s=pokemon&post_type=product&orderby=date"
+        elif engine == "skyshop":
+            endpoint = "/szukaj?q=pokemon"
     if not endpoint.startswith("/"):
         endpoint = "/" + endpoint
     return base_url + endpoint
@@ -403,6 +409,301 @@ def parse_idosell_html(
     return products
 
 
+def parse_prestashop_html(
+    html_text: str,
+    store_name: str,
+    region: str,
+    default_currency: str,
+    base_url: str,
+) -> list[ShopifyProduct]:
+    """Parsuje listę wyników wyszukiwania w sklepach PrestaShop (`data-id-product`)."""
+    store_key = store_name.lower().strip()
+    products: list[ShopifyProduct] = []
+    seen_ids: set[str] = set()
+
+    parts = re.split(r'(?=data-id-product="\d+")', html_text, flags=re.I)
+    for block in parts[1:]:
+        pid_m = re.match(r'data-id-product="(\d+)"', block, re.I)
+        if not pid_m:
+            continue
+        pid = pid_m.group(1)
+        if pid in seen_ids:
+            continue
+
+        snippet = block[:4500]
+        href = ""
+        title = ""
+
+        # Preferujemy nagłówek tytułu produktu (h2/h3/h4/h5 ... title ... > <a>)
+        title_m = re.search(
+            r'<h[2-5][^>]*class="[^"]*title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+            snippet,
+            re.I | re.S,
+        )
+        if title_m:
+            href = html.unescape(title_m.group(1)).strip()
+            raw_title = re.sub(r"<[^>]+>", " ", title_m.group(2))
+            title = re.sub(r"\s+", " ", html.unescape(raw_title)).strip()
+        else:
+            thumb_m = re.search(
+                r'<a\b[^>]*href="([^"]+)"[^>]*class="[^"]*product-thumbnail[^"]*"[^>]*>(.*?)</a>',
+                snippet,
+                re.I | re.S,
+            )
+            if not thumb_m:
+                thumb_m = re.search(
+                    r'<a\b[^>]*class="[^"]*product-thumbnail[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+                    snippet,
+                    re.I | re.S,
+                )
+            if thumb_m:
+                href = html.unescape(thumb_m.group(1)).strip()
+                alt_m = re.search(r'(?:title|alt)="([^"]+)"', thumb_m.group(2), re.I)
+                if alt_m:
+                    title = html.unescape(alt_m.group(1)).strip()
+
+        if not title or not href:
+            continue
+        seen_ids.add(pid)
+
+        url = urljoin(base_url.rstrip("/") + "/", href)
+
+        # Cena: preferujemy aktualną cenę promocyjną/listingową (pomijamy regular-price)
+        price: float | None = None
+        for price_pat in (
+            r'class="[^"]*current-price-discount[^"]*"[^>]*>([^<]+)<',
+            r'class="[^"]*price--listing[^"]*"[^>]*>([^<]+)<',
+            r'<span[^>]*class="[^"]*\bprice\b[^"]*"[^>]*>([^<]+)<',
+        ):
+            pm = re.search(price_pat, snippet, re.I)
+            if pm:
+                price = _extract_pln_price(pm.group(1))
+                if price is not None:
+                    break
+        if price is None:
+            price = _extract_pln_price(snippet)
+
+        snip_low = snippet.lower()
+        is_oos = (
+            "out-of-stock" in snip_low
+            or "brak w magazynie" in snip_low
+            or "chwilowo brak" in snip_low
+            or "produkt niedostępny" in snip_low
+            or "niedostępny" in snip_low
+            or bool(re.search(r'class="[^"]*add-to-cart[^"]*"[^>]*\bdisabled\b', snippet, re.I))
+        )
+
+        products.append(
+            ShopifyProduct(
+                product_key=f"{store_key}::{pid}",
+                product_id=pid,
+                store_name=store_name,
+                region=region,
+                title=title,
+                handle=pid,
+                url=url,
+                product_type="",
+                vendor="",
+                tags=[],
+                available=not is_oos,
+                price=price,
+                currency=default_currency or "PLN",
+                created_at=None,
+                updated_at=None,
+            )
+        )
+    return products
+
+
+def parse_woo_html(
+    html_text: str,
+    store_name: str,
+    region: str,
+    default_currency: str,
+    base_url: str,
+) -> list[ShopifyProduct]:
+    """Parsuje HTML wyników wyszukiwania WooCommerce (`type-product post-ID`)."""
+    store_key = store_name.lower().strip()
+    products: list[ShopifyProduct] = []
+    seen_ids: set[str] = set()
+
+    parts = re.split(r'(?=class="[^"]*\btype-product\b[^"]*\bpost-\d+)', html_text, flags=re.I)
+    for block in parts[1:]:
+        cls_m = re.match(r'class="([^"]*)"', block, re.I)
+        if not cls_m:
+            continue
+        cls_str = cls_m.group(1)
+        pid_m = re.search(r"\bpost-(\d+)\b", cls_str)
+        if not pid_m:
+            continue
+        pid = pid_m.group(1)
+        if pid in seen_ids:
+            continue
+
+        snippet = block[:4500]
+        href = ""
+        url_m = re.search(
+            r'<a\b[^>]*href="(https?://[^"]+/(?:produkt|product)/[^"]+)"',
+            snippet,
+            re.I,
+        )
+        if not url_m:
+            url_m = re.search(
+                r'<a\b[^>]*href="([^"]+)"[^>]*class="[^"]*woocommerce-LoopProduct-link[^"]*"',
+                snippet,
+                re.I,
+            )
+        if not url_m:
+            url_m = re.search(
+                r'<a\b[^>]*class="[^"]*woocommerce-LoopProduct-link[^"]*"[^>]*href="([^"]+)"',
+                snippet,
+                re.I,
+            )
+        if url_m:
+            href = html.unescape(url_m.group(1)).strip()
+
+        title = ""
+        t_m = re.search(
+            r'<h[23][^>]*class="[^"]*(?:woocommerce-loop-product__title|wd-entities-title|product-title)[^"]*"[^>]*>(.*?)</h[23]>',
+            snippet,
+            re.I | re.S,
+        )
+        if t_m:
+            raw_title = re.sub(r"<[^>]+>", " ", t_m.group(1))
+            title = re.sub(r"\s+", " ", html.unescape(raw_title)).strip()
+        if not title:
+            alt_m = re.search(r'<img\b[^>]*alt="([^"]{4,})"', snippet, re.I)
+            if alt_m:
+                title = html.unescape(alt_m.group(1)).strip()
+        if not title or not href:
+            continue
+        seen_ids.add(pid)
+
+        url = urljoin(base_url.rstrip("/") + "/", href)
+
+        # Cena promocyjna (<ins>) ma pierwszeństwo przed przekreśloną
+        price: float | None = None
+        ins_m = re.search(r"<ins\b[^>]*>(.*?)</ins>", snippet, re.I | re.S)
+        if ins_m:
+            price = _extract_pln_price(re.sub(r"<[^>]+>", " ", ins_m.group(1)))
+        if price is None:
+            price = _extract_pln_price(re.sub(r"<[^>]+>", " ", snippet))
+
+        cls_low = cls_str.lower()
+        snip_low = snippet.lower()
+        if "outofstock" in cls_low:
+            available = False
+        elif "instock" in cls_low:
+            available = True
+        else:
+            available = not any(x in snip_low for x in ("out-of-stock", "niedostępny", "brak towaru"))
+
+        products.append(
+            ShopifyProduct(
+                product_key=f"{store_key}::{pid}",
+                product_id=pid,
+                store_name=store_name,
+                region=region,
+                title=title,
+                handle=pid,
+                url=url,
+                product_type="",
+                vendor="",
+                tags=[],
+                available=available,
+                price=price,
+                currency=default_currency or "PLN",
+                created_at=None,
+                updated_at=None,
+            )
+        )
+    return products
+
+
+def parse_skyshop_html(
+    html_text: str,
+    store_name: str,
+    region: str,
+    default_currency: str,
+    base_url: str,
+) -> list[ShopifyProduct]:
+    """Parsuje listę wyników wyszukiwania w sklepach Sky-Shop (`c-product-box`)."""
+    store_key = store_name.lower().strip()
+    products: list[ShopifyProduct] = []
+    seen_ids: set[str] = set()
+
+    parts = re.split(r'(?=<div[^>]+class="[^"]*\bc-product-box\b[^"]*"[^>]*data-id="\d+")', html_text, flags=re.I)
+    for block in parts[1:]:
+        open_m = re.match(r"<div\b([^>]*)>", block, re.I)
+        if not open_m:
+            continue
+        attrs = _parse_attrs(open_m.group(1))
+        pid = attrs.get("data-id", "").strip()
+        if not pid or pid in seen_ids:
+            continue
+        category = attrs.get("data-category", "").strip()
+
+        snippet = block[:4500]
+        href = ""
+        url_m = re.search(
+            r'<a\b[^>]*href="([^"]+)"[^>]*class="[^"]*js-product-scope-url[^"]*"',
+            snippet,
+            re.I,
+        )
+        if not url_m:
+            url_m = re.search(r'<a\b[^>]*href="([^"]+)"', snippet, re.I)
+        if url_m:
+            href = html.unescape(url_m.group(1)).strip()
+
+        title = ""
+        t_m = re.search(r'class="[^"]*c-product-box__title[^"]*"[^>]*>(.*?)</', snippet, re.I | re.S)
+        if t_m:
+            title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t_m.group(1)))).strip()
+        if not title:
+            attr_t = re.search(r'(?:title|alt)="([^"]{4,})"', snippet, re.I)
+            if attr_t:
+                title = html.unescape(attr_t.group(1)).strip()
+
+        if not title or not href:
+            continue
+        seen_ids.add(pid)
+
+        url = urljoin(base_url.rstrip("/") + "/", href)
+        price: float | None = None
+        pr_m = re.search(r'class="[^"]*c-product-box__prices[^"]*"[^>]*>(.*?)</div>\s*</div>', snippet, re.I | re.S)
+        if pr_m:
+            price = _extract_pln_price(re.sub(r"<[^>]+>", " ", pr_m.group(1)))
+        if price is None:
+            price = _extract_pln_price(re.sub(r"<[^>]+>", " ", snippet))
+
+        snip_low = snippet.lower()
+        is_oos = any(
+            x in snip_low
+            for x in ("niedostępny", "brak towaru", "wyprzedan", "out-of-stock", "powiadom")
+        )
+
+        products.append(
+            ShopifyProduct(
+                product_key=f"{store_key}::{pid}",
+                product_id=pid,
+                store_name=store_name,
+                region=region,
+                title=title,
+                handle=pid,
+                url=url,
+                product_type=category,
+                vendor="",
+                tags=[category] if category else [],
+                available=not is_oos,
+                price=price,
+                currency=default_currency or "PLN",
+                created_at=None,
+                updated_at=None,
+            )
+        )
+    return products
+
+
 def fetch_pl_shop(
     store_cfg: dict[str, Any],
     etag_cache: dict[str, str],
@@ -475,6 +776,22 @@ def fetch_pl_shop(
         products = parse_shoper_classic_html(resp.text, store_name, region, currency, base_url)
     elif engine == "idosell":
         products = parse_idosell_html(resp.text, store_name, region, currency, base_url)
+    elif engine == "prestashop":
+        # Wiele sklepów PrestaShop zwraca JSON z polem `rendered_products` (HTML listy)
+        html_body = resp.text
+        ct = resp.headers.get("Content-Type", "").lower()
+        if "application/json" in ct or resp.text.lstrip().startswith("{"):
+            try:
+                js = resp.json()
+                if isinstance(js, dict) and isinstance(js.get("rendered_products"), str):
+                    html_body = js["rendered_products"]
+            except ValueError:
+                pass
+        products = parse_prestashop_html(html_body, store_name, region, currency, base_url)
+    elif engine == "woo_html":
+        products = parse_woo_html(resp.text, store_name, region, currency, base_url)
+    elif engine == "skyshop":
+        products = parse_skyshop_html(resp.text, store_name, region, currency, base_url)
     else:
         return ShopifyFetchResult(
             store_name=store_name,
