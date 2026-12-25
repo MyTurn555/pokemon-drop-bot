@@ -375,6 +375,8 @@ def analyze_cycle(
     tracked_products: dict[str, Any] = (
         dict(state.get("products", {})) if dry_run else state.setdefault("products", {})
     )
+    known_stores: set[str] = {str(s) for s in state.get("known_stores", []) if str(s).strip()}
+    new_stores_baselined = 0
 
     # Lista znormalizowanych tytułów do deduplikacji podobnych newsów
     existing_norm_titles: list[str] = [
@@ -450,11 +452,15 @@ def analyze_cycle(
                 )
             )
 
-    # --- 2. Analiza sklepów Shopify ---
+    # --- 2. Analiza sklepów (Shopify + polskie multi-engine) ---
     for shop_res in shopify_results:
         # Dla błędów i HTTP 304 nie ruszamy zapisanych produktów tego sklepu
         if not shop_res.ok or shop_res.not_modified:
             continue
+
+        # Cichy baseline dla każdego NOWO dodanego sklepu (chroni przed spamem po dopisaniu listy PL)
+        is_new_store = shop_res.store_name not in known_stores
+        suppress_store = suppress_alerts or (silent_first_run and not dry_run and is_new_store)
 
         for product in shop_res.products:
             ok_sealed, lang, matched_set = is_sealed_product(product, config)
@@ -499,7 +505,7 @@ def analyze_cycle(
                 }
                 baseline_products_count += 1
 
-            if suppress_alerts:
+            if suppress_store:
                 continue
 
             if prev is None:
@@ -544,14 +550,21 @@ def analyze_cycle(
                         )
                     )
 
-    if not dry_run and is_first_run:
-        state["initialized"] = True
+        if not dry_run and is_new_store:
+            known_stores.add(shop_res.store_name)
+            new_stores_baselined += 1
+
+    if not dry_run:
+        if is_first_run:
+            state["initialized"] = True
+        state["known_stores"] = sorted(known_stores)
 
     alerts = _sort_alerts(alerts)
 
     return {
         "alerts": alerts,
         "suppressed_first_run": suppress_alerts,
+        "new_stores_baselined": new_stores_baselined,
         "baseline_news_count": baseline_news_count,
         "baseline_products_count": baseline_products_count,
         "deduped_news_count": deduped_news_count,

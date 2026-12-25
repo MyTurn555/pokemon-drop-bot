@@ -108,6 +108,7 @@
     "rip & ship",
     "rip and ship",
     "live break",
+    "live youtube",
     "(live)",
     "box break",
     "combideal",
@@ -184,7 +185,7 @@
   "rss_max_age_hours": 48,
   "max_alerts_per_cycle": 15,
   "news_similarity_threshold": 0.72,
-  "shopify_max_workers": 8,
+  "shopify_max_workers": 12,
   "rss_max_workers": 3,
   "http_timeout_seconds": 15,
   "max_consecutive_failures_alert": 3,
@@ -264,6 +265,78 @@
   ],
   "shopify_stores": [
     {
+      "name": "ARCHIVE BY X",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://www.archivebyx.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Card Horizon",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://cardhorizon.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Cards4Stars",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://cards4stars.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "CentrumGracza",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://centrumgracza.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Gry u Janusza",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://gryujanusza.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Hobby Kolekcjonerstwo",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://hobbykolekcjonerstwo.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Pakodex TCG",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://pakodextcg.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "PokeLab",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://poke-lab.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Senpai Store",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://senpaistore.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
       "name": "Skarbiec Kart",
       "region": "PL",
       "currency": "PLN",
@@ -276,6 +349,38 @@
       "region": "PL",
       "currency": "PLN",
       "base_url": "https://skladgier.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "YO-CARDS",
+      "region": "PL",
+      "currency": "PLN",
+      "base_url": "https://yocards.pl",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "Beam Card Shop",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.beamcardshop.com",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "CardBuddys",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.cardbuddys.de",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
+      "name": "CardCosmos",
+      "region": "EU",
+      "currency": "EUR",
+      "base_url": "https://www.cardcosmos.de",
       "products_endpoint": "/products.json?limit=50",
       "enabled": true
     },
@@ -304,34 +409,10 @@
       "enabled": true
     },
     {
-      "name": "Beam Card Shop",
-      "region": "EU",
-      "currency": "EUR",
-      "base_url": "https://www.beamcardshop.com",
-      "products_endpoint": "/products.json?limit=50",
-      "enabled": true
-    },
-    {
       "name": "Yonko TCG",
       "region": "EU",
       "currency": "EUR",
       "base_url": "https://www.yonko-tcg.de",
-      "products_endpoint": "/products.json?limit=50",
-      "enabled": true
-    },
-    {
-      "name": "CardBuddys",
-      "region": "EU",
-      "currency": "EUR",
-      "base_url": "https://www.cardbuddys.de",
-      "products_endpoint": "/products.json?limit=50",
-      "enabled": true
-    },
-    {
-      "name": "CardCosmos",
-      "region": "EU",
-      "currency": "EUR",
-      "base_url": "https://www.cardcosmos.de",
       "products_endpoint": "/products.json?limit=50",
       "enabled": true
     },
@@ -344,19 +425,19 @@
       "enabled": true
     },
     {
+      "name": "Gathering Games",
+      "region": "UK",
+      "currency": "GBP",
+      "base_url": "https://www.gatheringgames.co.uk",
+      "products_endpoint": "/products.json?limit=50",
+      "enabled": true
+    },
+    {
       "name": "Japan2UK",
       "region": "UK",
       "currency": "GBP",
       "base_url": "https://www.japan2uk.com",
       "products_endpoint": "/products.json?limit=50",
-      "enabled": true
-    },
-    {
-      "name": "Total Cards",
-      "region": "UK",
-      "currency": "GBP",
-      "base_url": "https://www.totalcards.net",
-      "products_endpoint": "/collections/pokemon/products.json?limit=50",
       "enabled": true
     },
     {
@@ -376,12 +457,14 @@
       "enabled": true
     },
     {
-      "name": "Gathering Games",
+      "name": "Total Cards",
       "region": "UK",
       "currency": "GBP",
-      "base_url": "https://www.gatheringgames.co.uk",
-      "products_endpoint": "/products.json?limit=50",
+      "base_url": "https://www.totalcards.net",
+      "products_endpoint": "/collections/pokemon/products.json?limit=50",
       "enabled": true
     }
-  ]
+  ],
+  "pl_shops_file": "pl_shops.json",
+  "pl_shops_max_workers": 18
 }

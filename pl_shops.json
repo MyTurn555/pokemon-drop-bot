@@ -1,0 +1,1145 @@
+[
+  {
+    "name": "2D6.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://2d6.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "EpicCard",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://epiccard.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "Flamberg",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://flamberg.com.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "Gnom",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://gnom-sklep.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "Kartsy",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartsy.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "ManaDrop",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://manadrop.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "PlanszoKlocki",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://planszoklocki.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "Redraft",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://redraft.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "Strefa Marzeń",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://strefamarzen.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "zgrani.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://zgrani.pl",
+    "engine": "idosell",
+    "endpoint": "/search.php?text=pokemon&order=d",
+    "enabled": true
+  },
+  {
+    "name": "Ataf",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://ataf.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "cardfan.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://cardfan.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "ELFWOOD.PL",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://elfwood.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "FootballCards",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://footballcards.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "GameLord",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://gamelord.sklep.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Graal",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://sklep-graal.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Mag Planszowy",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://magplanszowy.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "MALYxSHOP",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://malyxshop.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Pan Mysza",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://panmysza.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Planszostrefa.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://planszostrefa.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "PokeCollect",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokecollect.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "PokeGem Collector",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokegemcollector.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Strefa TCG",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://strefa-tcg.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "tcghub.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcghub.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Wyślij do PSA",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://wyslijdopsa.pl",
+    "engine": "shoper_classic",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "AlpakaGra",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://alpakagra.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Bastion TCG",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://bastiontcg.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Bertech TCG",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://bertechtcg.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Beyond Games",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://beyondgames.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Booster Queen",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://boosterqueen.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Booster Ziomki",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://booster-ziomki.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Boostermania",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://boostermania.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Boxiki",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://boxiki.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Brakująca Karta",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://brakujacakarta.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Card Dojo",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://carddojo.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Card Gallery (Poke Single)",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://cardgallery.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Collectors Harbor",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://collectorsharbor.com",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Dropnijse",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://dropnijse.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Fossa Finds",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://fossafinds.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Futurex",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://futurex.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "GalaKarty",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://galakarty.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "gigachadcards.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://gigachadcards.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "GryBezPradu",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://grybezpradu.eu",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "KantoDrop",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kantodrop.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Kartexpol",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartexpol.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "kartomaniak.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartomaniak.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Kartomat",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartomat.sklep.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Kartoria",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartoria.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "KARTZ",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartz.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Kieszonkowy Monster",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kieszonkowymonster.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "ksiegralnia.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://ksiegralnia.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Kup Teraz",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kupteraz.com.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Last Pack Magic",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://lastpackmagic.shop",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Lukillo",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://lukillo.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Luźne Paczki",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://luznepaczki.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Mangi U Smoczej Ciotki",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://mangiusmoczejciotki.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Mevriz",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://mevriz.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Mr Puggy",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://mrpuggy.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "mugiwara.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://mugiwara.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "MyCards",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://mycards.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "PikaTube",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pikatube.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "pixel-shop.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pixel-shop.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "planszodziej.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://planszodziej.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Planszołek",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://planszolek.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "pokecoffee.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokecoffee.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Pokedroop",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokedroop.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Pokemoon.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokemoon.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "PokeSpot",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokespot.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Przyczółek",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://przyczolek.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "RavenTCG",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://raventcg.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "re-collect",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://re-collecttcg.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Roll Land",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://rollland.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Skarbiec Krasnala",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://skarbiec-krasnala.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Styrta Kart",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://styrta-kart.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "TCG Heaven",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcgheaven.eu",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "TCG Love",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcglove.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "TCG Trener",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcgtrener.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "TCGAtlas",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcgatlas.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "the Grail Cards",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://thegrailcards.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Time4Magic",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://time4magic.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Zagrajnik",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://zagrajnik.shop",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Zarc",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://zarc.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Świat Kart",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://swiatkart.pl",
+    "engine": "shoper_v2",
+    "endpoint": "/pl/searchquery/pokemon/1/desc/5",
+    "enabled": true
+  },
+  {
+    "name": "Atneles",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://atneles.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Bear Paws",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://bearpaws.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "BoosterBundle",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://boosterbundle.eu",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "BoosterPoint",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://boosterpoint.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "CardSaga",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://www.cardsaga.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Cardwolf",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://cardwolf.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "colligere.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://colligere.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "CrazyPulls",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://crazypulls.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "dropnews.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://dropnews.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "ElderForge",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://elderforge.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Grove TCG",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://grovetcg.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Hej Mistrzu",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://hejmistrzu.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Ignis Drop",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://ignisdrop.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Karciarz",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://karciarz.com",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Kartonada",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartonada.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Kartorium",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartorium.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Karty Japońskie",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kartyjaponskie.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Kraina Goblinów",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://krainagoblinow.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Krypta Kart",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://kryptakart.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "LootQuest",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://lootquest.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Magic Cafe",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://magiccafe.eu",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Maginarium",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://maginarium.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "mstcg.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://mstcg.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Nearmint",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://nearmint.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "onepieceofcake.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://onepieceofcake.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "OneSleeve",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://one-sleeve.com",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "oscg.pl",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://oscg.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Paladynat",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://paladynat.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "pika space",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pi-ka.space",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "PL Card World",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://plcardworld.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Planszowy Raj",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://planszowyraj.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Pokemaniacy",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokemaniacy.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "PokeNest",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://pokenest.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Rarion",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://rarion.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Razor Cards",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://razorcards.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Shinyden",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://shinyden.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Sklep Kartoteka",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://sklepkartoteka.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Stragan Ogra",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://straganogra.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "StrefaKart",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://strefakart.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "TCGForge",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcgforge.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "TCGHobby",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcghobby.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "TCGN Store",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tcgn.store",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Tuba Cards",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://tubacards.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  },
+  {
+    "name": "Twierdza Kart",
+    "region": "PL",
+    "currency": "PLN",
+    "base_url": "https://twierdzakart.pl",
+    "engine": "woocommerce",
+    "endpoint": "search=pokemon",
+    "enabled": true
+  }
+]

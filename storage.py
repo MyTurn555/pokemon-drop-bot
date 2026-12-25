@@ -15,6 +15,7 @@ DEFAULT_STATE: dict[str, Any] = {
     "initialized": False,
     "consecutive_failures": 0,
     "failure_alert_sent": False,
+    "known_stores": [],
     "products": {},
     "seen_news": {},
     "etags": {},
@@ -54,6 +55,18 @@ def load_state(path: Path) -> dict[str, Any]:
     state["seen_news"] = raw.get("seen_news") if isinstance(raw.get("seen_news"), dict) else {}
     state["etags"] = raw.get("etags") if isinstance(raw.get("etags"), dict) else {}
     state["last_run_utc"] = raw.get("last_run_utc") if isinstance(raw.get("last_run_utc"), str) else None
+
+    # Jeśli starszy state.json nie miał jeszcze `known_stores`, uzupełniamy go
+    # na podstawie już śledzonych sklepów (nowe sklepy dostaną jeden cichy baseline).
+    if isinstance(raw.get("known_stores"), list):
+        state["known_stores"] = sorted({str(x) for x in raw["known_stores"] if str(x).strip()})
+    else:
+        inferred = {
+            str(meta.get("store")).strip()
+            for meta in state["products"].values()
+            if isinstance(meta, dict) and meta.get("store")
+        }
+        state["known_stores"] = sorted(inferred)
     return state
 
 
@@ -78,7 +91,7 @@ def save_state(
     path: Path,
     state: dict[str, Any],
     max_news: int = 1500,
-    max_products: int = 8000,
+    max_products: int = 25000,
 ) -> None:
     """Zapisuje stan atomowo do pliku JSON wraz z przycięciem najstarszych wpisów."""
     path.parent.mkdir(parents=True, exist_ok=True)
