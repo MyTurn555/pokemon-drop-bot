@@ -1,39 +1,39 @@
 {
   "consecutive_failures": 0,
   "etags": {
-    "https://allpoketcg.com/products.json?limit=50": "W/\"sfr:computation:v2:6b0c8f9a92e105137d15b0504d36e7b1e88cc5be5a821ffe5dec83f193d83a3e\"",
-    "https://buyanycards.co.uk/products.json?limit=50": "W/\"sfr:computation:v2:c759a0eb777491bfd164dc87ea96398e1e76d212070f63e693be1f435063966f\"",
-    "https://poke-collect.com/blogs/news.atom": "W/\"sfr:computation:v2:ebd59a840f7de04f5bc00f5f42646a386da1893ad18b31b118e8771a6050b7f1\"",
-    "https://skarbieckart.pl/products.json?limit=50": "W/\"sfr:computation:v2:3a4138053f206f1508a63d5d2aa29b8979bc5c199939da7a3abe408b79a1a787\"",
-    "https://skladgier.pl/products.json?limit=50": "W/\"sfr:computation:v2:d532be45eaaafb76b2c4c066e3ca3cc6aacc351e29ace05dc229691b98a3e8a4\"",
-    "https://store.401games.ca/products.json?limit=50": "W/\"sfr:computation:v2:8d88f3fc84e5c25abbfdd240288954afa3411105a959a35adac5cd572b5e5bda\"",
-    "https://thecardvault.co.uk/products.json?limit=50": "W/\"sfr:computation:v2:9fc7294aeb036bfab0099ac8fb473a7428ebc2daab88c5bd1c92648c2ff37606\"",
-    "https://titancards.co.uk/products.json?limit=50": "W/\"sfr:computation:v2:aa4b8921cb13ca5f79e002858b6240bc6fafb4e26de305788153d892819403be\"",
-    "https://www.cardbuddys.de/products.json?limit=50": "W/\"sfr:computation:v2:0f16ca6e37866e1ee56bb0a6f345c9f73d52caf9e2d02130a18a9a3ed2c119a0\"",
-    "https://www.cardcosmos.de/products.json?limit=50": "W/\"sfr:computation:v2:16db9c258a1d2f8ba51aabc06d87639dd56f781238de0d0a08dbcf2c0b130960\"",
-    "https://www.danireon.com/products.json?limit=50": "W/\"sfr:computation:v2:b370676703841bdcc8e8710529babeb22999ad09c523412f47d0ab9bccf5b515\"",
-    "https://www.gatheringgames.co.uk/products.json?limit=50": "W/\"sfr:computation:v2:592dbcc627ee2c6b5ba0a2526c6e8894f29dae4f3492b8456fee544d5b52c268\"",
-    "https://www.godofcards.com/products.json?limit=50": "W/\"sfr:computation:v2:2848ca622bb72fc00ff4815e5f65a48ee4302c8f065925c12aa133b64ec74066\"",
-    "https://www.japan2uk.com/products.json?limit=50": "W/\"sfr:computation:v2:3cd0f70f289faaaa5533d70bc2fbe28ee83b1a99b9c273baa36bf5296c95ad5a\"",
-    "https://www.minmaxgames.com/products.json?limit=50": "W/\"sfr:computation:v2:f8c62cac0c55f80a1ed630b71841e7b69105cae0d2a388d5957a625c023ae4ff\"",
-    "https://www.pokefamily.nl/products.json?limit=50": "W/\"sfr:computation:v2:c9acf5e67e77e7b0b0b9a9942565b482da1ca64d8d7ca8b8b357aea0db16d653\"",
-    "https://www.ripnshiparena.com/products.json?limit=50": "W/\"sfr:computation:v2:181e51b78a9de240a1edd2803fed1046178fb079f1da1ca67116163a6940532c\"",
-    "https://www.rubygator.nl/products.json?limit=50": "W/\"sfr:computation:v2:110798675876dd80d07e4b834ac4300178af2e6aa6b4715a22c86640e413c814\"",
-    "https://www.smokeandmirrorshobby.com/collections/pokemon/products.json?limit=50": "W/\"sfr:computation:v2:6ed432fa62f768bca7ac0bbfebfc69bc05d3ef0da16a15c7542714b3e0d476b8\"",
-    "https://www.tcg-stadium.com/products.json?limit=50": "W/\"sfr:computation:v2:a1f326b3bc786bb177e4f15c7717f62c9bc8dc4b3c0840cc8cc51e585bad34b8\"",
-    "https://www.totalcards.net/collections/pokemon/products.json?limit=50": "W/\"sfr:computation:v2:2595193e7ae09a63167090d337084b8bd00ff6a83055afe7911fd1599371f795\"",
-    "https://www.yonko-tcg.de/products.json?limit=50": "W/\"sfr:computation:v2:82033dc58a92bb24705f57c2168a388bbda3e270b2085dd7e9d67ebe3e7e37f6\"",
-    "https://zulusgames.com/products.json?limit=50": "W/\"sfr:computation:v2:413c639c31869f8770013df1f480af716c6e6d7167eca48b62d40bdffc6919a2\""
+    "https://allpoketcg.com/products.json?limit=50": "W/\"sfr:computation:v2:2d92dd13ff489664d5f6c6018656f182133ac2ba50d6fa4aea959a1a1190b8d9\"",
+    "https://buyanycards.co.uk/products.json?limit=50": "\"sfr:computation:v2:c759a0eb777491bfd164dc87ea96398e1e76d212070f63e693be1f435063966f\"",
+    "https://poke-collect.com/blogs/news.atom": "W/\"sfr:computation:v2:65c4da6a52548fe44aba1535b00bd3c904a568b1158d2ef297bf34687a8a7b11\"",
+    "https://skarbieckart.pl/products.json?limit=50": "\"sfr:computation:v2:3a4138053f206f1508a63d5d2aa29b8979bc5c199939da7a3abe408b79a1a787\"",
+    "https://skladgier.pl/products.json?limit=50": "\"sfr:computation:v2:d532be45eaaafb76b2c4c066e3ca3cc6aacc351e29ace05dc229691b98a3e8a4\"",
+    "https://store.401games.ca/products.json?limit=50": "W/\"sfr:computation:v2:c2f9b665d675847430d10998207c420469864aeff10af56c8d220b2918f0a731\"",
+    "https://thecardvault.co.uk/products.json?limit=50": "W/\"sfr:computation:v2:5c53f2121b529fcb13347d7bcec5433a292b6beb3d57d2d32f1655b6a4bd1b55\"",
+    "https://titancards.co.uk/products.json?limit=50": "W/\"sfr:computation:v2:7fe46128a8f32ceb66c5596c13c717408af88c8d1f29ab567bc886700495411e\"",
+    "https://www.cardbuddys.de/products.json?limit=50": "\"sfr:computation:v2:0f16ca6e37866e1ee56bb0a6f345c9f73d52caf9e2d02130a18a9a3ed2c119a0\"",
+    "https://www.cardcosmos.de/products.json?limit=50": "W/\"sfr:computation:v2:de049e884d749909d8ca5af83cc91bfb60cef9f95ba56dabb45981d2b1f026f3\"",
+    "https://www.danireon.com/products.json?limit=50": "W/\"sfr:computation:v2:b3460a85198ae1cd8ca40a4d292b6bb04a28fae7136144b7beb165a0876108f3\"",
+    "https://www.gatheringgames.co.uk/products.json?limit=50": "\"sfr:computation:v2:592dbcc627ee2c6b5ba0a2526c6e8894f29dae4f3492b8456fee544d5b52c268\"",
+    "https://www.godofcards.com/products.json?limit=50": "W/\"sfr:computation:v2:c92170a595f7f0635ab6f3a5fb835b92658da0ada295f2623244f61eb91db781\"",
+    "https://www.japan2uk.com/products.json?limit=50": "W/\"sfr:computation:v2:2fceacf1ae8adbb5db53ca561283fff7ece0ef67906047471c73fe3b6357db7d\"",
+    "https://www.minmaxgames.com/products.json?limit=50": "\"sfr:computation:v2:f8c62cac0c55f80a1ed630b71841e7b69105cae0d2a388d5957a625c023ae4ff\"",
+    "https://www.pokefamily.nl/products.json?limit=50": "W/\"sfr:computation:v2:6bc79bb182f4875700a595eee9a6a2960e740df1209d989ae0cc3e3cf1ddc6de\"",
+    "https://www.ripnshiparena.com/products.json?limit=50": "W/\"sfr:computation:v2:e8c86a72c878ff5c31004a0cfbfb3b4d3f96bb41489c3165e0cb8692d6a34cad\"",
+    "https://www.rubygator.nl/products.json?limit=50": "\"sfr:computation:v2:110798675876dd80d07e4b834ac4300178af2e6aa6b4715a22c86640e413c814\"",
+    "https://www.smokeandmirrorshobby.com/collections/pokemon/products.json?limit=50": "W/\"sfr:computation:v2:1c6344c4d56ef61c297441a57d1755f8d45358526c8f83f979e5003f9d935b39\"",
+    "https://www.tcg-stadium.com/products.json?limit=50": "W/\"sfr:computation:v2:38575ce7362c8971e271e89bc703ae8b80215a343dbfaa9d4aa42d67508876cd\"",
+    "https://www.totalcards.net/collections/pokemon/products.json?limit=50": "W/\"sfr:computation:v2:ef5494121922c7777c59b1091c64aa94f2832177655cb964950f545b931c5ad1\"",
+    "https://www.yonko-tcg.de/products.json?limit=50": "\"sfr:computation:v2:82033dc58a92bb24705f57c2168a388bbda3e270b2085dd7e9d67ebe3e7e37f6\"",
+    "https://zulusgames.com/products.json?limit=50": "W/\"sfr:computation:v2:84061da6d6d6370f0a5c39f52eb2a7aecf3b56724256be713db67c1ff9dd4f50\""
   },
   "failure_alert_sent": false,
   "initialized": true,
-  "last_run_utc": "2026-12-25T00:17:02.850725+00:00",
+  "last_run_utc": "2026-12-25T01:30:20.103248+00:00",
   "products": {
     "401 games::11858322831": {
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.847150+00:00",
+      "last_seen": "2026-12-25T01:28:27.352646+00:00",
       "matched_set": null,
       "price": 2299.95,
       "region": "CA",
@@ -45,7 +45,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.848949+00:00",
+      "last_seen": "2026-12-25T01:28:27.354476+00:00",
       "matched_set": null,
       "price": 299.95,
       "region": "CA",
@@ -57,7 +57,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.848751+00:00",
+      "last_seen": "2026-12-25T01:28:27.354266+00:00",
       "matched_set": null,
       "price": 279.95,
       "region": "CA",
@@ -69,7 +69,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.848542+00:00",
+      "last_seen": "2026-12-25T01:28:27.354062+00:00",
       "matched_set": "Evolving Skies",
       "price": 1499.95,
       "region": "CA",
@@ -81,7 +81,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.848419+00:00",
+      "last_seen": "2026-12-25T01:28:27.353938+00:00",
       "matched_set": "Evolving Skies",
       "price": 1449.95,
       "region": "CA",
@@ -93,7 +93,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.848284+00:00",
+      "last_seen": "2026-12-25T01:28:27.353801+00:00",
       "matched_set": "Celebrations",
       "price": 639.95,
       "region": "CA",
@@ -105,7 +105,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.848132+00:00",
+      "last_seen": "2026-12-25T01:28:27.353645+00:00",
       "matched_set": null,
       "price": 649.95,
       "region": "CA",
@@ -117,7 +117,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.847900+00:00",
+      "last_seen": "2026-12-25T01:28:27.353396+00:00",
       "matched_set": "Twilight Masquerade",
       "price": 259.95,
       "region": "CA",
@@ -129,7 +129,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.847735+00:00",
+      "last_seen": "2026-12-25T01:28:27.353231+00:00",
       "matched_set": "Shrouded Fable",
       "price": 199.95,
       "region": "CA",
@@ -141,7 +141,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.847557+00:00",
+      "last_seen": "2026-12-25T01:28:27.353061+00:00",
       "matched_set": "Surging Sparks",
       "price": 339.95,
       "region": "CA",
@@ -153,7 +153,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.847449+00:00",
+      "last_seen": "2026-12-25T01:28:27.352952+00:00",
       "matched_set": "Phantasmal Flames",
       "price": 329.95,
       "region": "CA",
@@ -165,7 +165,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.847304+00:00",
+      "last_seen": "2026-12-25T01:28:27.352805+00:00",
       "matched_set": "Delta Reign",
       "price": 199.95,
       "region": "CA",
@@ -177,7 +177,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.846522+00:00",
+      "last_seen": "2026-12-25T01:28:27.351999+00:00",
       "matched_set": null,
       "price": 539.95,
       "region": "CA",
@@ -189,7 +189,7 @@
       "available": false,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.846938+00:00",
+      "last_seen": "2026-12-25T01:28:27.352414+00:00",
       "matched_set": "Hidden Fates",
       "price": 2299.95,
       "region": "CA",
@@ -201,7 +201,7 @@
       "available": true,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.846753+00:00",
+      "last_seen": "2026-12-25T01:28:27.352226+00:00",
       "matched_set": null,
       "price": 2999.95,
       "region": "CA",
@@ -213,7 +213,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.844247+00:00",
+      "last_seen": "2026-12-25T01:28:27.350349+00:00",
       "matched_set": "30th Celebration",
       "price": 75.99,
       "region": "US",
@@ -225,7 +225,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.844150+00:00",
+      "last_seen": "2026-12-25T01:28:27.350251+00:00",
       "matched_set": null,
       "price": 44.99,
       "region": "US",
@@ -237,7 +237,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.844004+00:00",
+      "last_seen": "2026-12-25T01:28:27.350104+00:00",
       "matched_set": "Delta Reign",
       "price": 34.99,
       "region": "US",
@@ -249,7 +249,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843922+00:00",
+      "last_seen": "2026-12-25T01:28:27.350020+00:00",
       "matched_set": "Delta Reign",
       "price": 49.99,
       "region": "US",
@@ -261,7 +261,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843762+00:00",
+      "last_seen": "2026-12-25T01:28:27.349861+00:00",
       "matched_set": null,
       "price": 44.99,
       "region": "US",
@@ -273,7 +273,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843604+00:00",
+      "last_seen": "2026-12-25T01:28:27.349711+00:00",
       "matched_set": null,
       "price": 429.99,
       "region": "US",
@@ -285,7 +285,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843471+00:00",
+      "last_seen": "2026-12-25T01:28:27.349575+00:00",
       "matched_set": null,
       "price": 429.99,
       "region": "US",
@@ -297,7 +297,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843339+00:00",
+      "last_seen": "2026-12-25T01:28:27.349430+00:00",
       "matched_set": "Delta Reign",
       "price": 169.99,
       "region": "US",
@@ -309,7 +309,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843261+00:00",
+      "last_seen": "2026-12-25T01:28:27.349350+00:00",
       "matched_set": "Delta Reign",
       "price": 104.99,
       "region": "US",
@@ -321,7 +321,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843115+00:00",
+      "last_seen": "2026-12-25T01:28:27.349205+00:00",
       "matched_set": "30th Celebration",
       "price": 429.99,
       "region": "US",
@@ -333,7 +333,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.843024+00:00",
+      "last_seen": "2026-12-25T01:28:27.349113+00:00",
       "matched_set": "30th Celebration",
       "price": 399.99,
       "region": "US",
@@ -345,7 +345,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842932+00:00",
+      "last_seen": "2026-12-25T01:28:27.349021+00:00",
       "matched_set": "Delta Reign",
       "price": 219.99,
       "region": "US",
@@ -357,7 +357,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842845+00:00",
+      "last_seen": "2026-12-25T01:28:27.348934+00:00",
       "matched_set": "Delta Reign",
       "price": 219.99,
       "region": "US",
@@ -369,7 +369,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842751+00:00",
+      "last_seen": "2026-12-25T01:28:27.348840+00:00",
       "matched_set": null,
       "price": 359.99,
       "region": "US",
@@ -381,7 +381,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842608+00:00",
+      "last_seen": "2026-12-25T01:28:27.348705+00:00",
       "matched_set": null,
       "price": 389.99,
       "region": "US",
@@ -393,7 +393,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842473+00:00",
+      "last_seen": "2026-12-25T01:28:27.348568+00:00",
       "matched_set": "30th Celebration",
       "price": 999.99,
       "region": "US",
@@ -405,7 +405,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842396+00:00",
+      "last_seen": "2026-12-25T01:28:27.348488+00:00",
       "matched_set": "Delta Reign",
       "price": 879.99,
       "region": "US",
@@ -417,7 +417,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842318+00:00",
+      "last_seen": "2026-12-25T01:28:27.348400+00:00",
       "matched_set": "30th Celebration",
       "price": 1399.99,
       "region": "US",
@@ -429,7 +429,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842236+00:00",
+      "last_seen": "2026-12-25T01:28:27.348315+00:00",
       "matched_set": "Delta Reign",
       "price": 1259.99,
       "region": "US",
@@ -441,7 +441,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842163+00:00",
+      "last_seen": "2026-12-25T01:28:27.348241+00:00",
       "matched_set": "Delta Reign",
       "price": 44.99,
       "region": "US",
@@ -453,7 +453,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.842003+00:00",
+      "last_seen": "2026-12-25T01:28:27.348083+00:00",
       "matched_set": null,
       "price": 109.99,
       "region": "US",
@@ -465,7 +465,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.841821+00:00",
+      "last_seen": "2026-12-25T01:28:27.347901+00:00",
       "matched_set": null,
       "price": 129.99,
       "region": "US",
@@ -477,7 +477,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.841675+00:00",
+      "last_seen": "2026-12-25T01:28:27.347754+00:00",
       "matched_set": "30th Celebration",
       "price": 88.9,
       "region": "US",
@@ -489,7 +489,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.841541+00:00",
+      "last_seen": "2026-12-25T01:28:27.347626+00:00",
       "matched_set": null,
       "price": 69.99,
       "region": "US",
@@ -501,7 +501,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.841415+00:00",
+      "last_seen": "2026-12-25T01:28:27.347497+00:00",
       "matched_set": null,
       "price": 24.99,
       "region": "US",
@@ -513,7 +513,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.841278+00:00",
+      "last_seen": "2026-12-25T01:28:27.347348+00:00",
       "matched_set": null,
       "price": 249.99,
       "region": "US",
@@ -525,7 +525,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.841138+00:00",
+      "last_seen": "2026-12-25T01:28:27.347207+00:00",
       "matched_set": null,
       "price": 72.99,
       "region": "US",
@@ -1221,7 +1221,7 @@
       "available": false,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.820985+00:00",
+      "last_seen": "2026-12-25T01:28:27.336018+00:00",
       "matched_set": "Black Bolt",
       "price": 0.0,
       "region": "EU",
@@ -1233,7 +1233,7 @@
       "available": true,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.849694+00:00",
+      "last_seen": "2026-12-25T01:28:27.355233+00:00",
       "matched_set": null,
       "price": 59.99,
       "region": "CA",
@@ -1245,7 +1245,7 @@
       "available": true,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.849523+00:00",
+      "last_seen": "2026-12-25T01:28:27.355069+00:00",
       "matched_set": null,
       "price": 19.99,
       "region": "CA",
@@ -1257,7 +1257,7 @@
       "available": true,
       "currency": "CAD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.849350+00:00",
+      "last_seen": "2026-12-25T01:28:27.354890+00:00",
       "matched_set": "Mega Evolution",
       "price": 64.99,
       "region": "CA",
@@ -1281,7 +1281,7 @@
       "available": false,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.810056+00:00",
+      "last_seen": "2026-12-25T01:28:27.331225+00:00",
       "matched_set": "Destined Rivals",
       "price": 149.95,
       "region": "EU",
@@ -1293,7 +1293,7 @@
       "available": false,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.811898+00:00",
+      "last_seen": "2026-12-25T01:28:27.333303+00:00",
       "matched_set": "Phantasmal Flames",
       "price": 134.95,
       "region": "EU",
@@ -1305,7 +1305,7 @@
       "available": false,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.811603+00:00",
+      "last_seen": "2026-12-25T01:28:27.333021+00:00",
       "matched_set": null,
       "price": 399.95,
       "region": "EU",
@@ -1317,7 +1317,7 @@
       "available": false,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.811460+00:00",
+      "last_seen": "2026-12-25T01:28:27.332874+00:00",
       "matched_set": null,
       "price": 269.95,
       "region": "EU",
@@ -1329,7 +1329,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.811122+00:00",
+      "last_seen": "2026-12-25T01:28:27.332514+00:00",
       "matched_set": null,
       "price": 199.95,
       "region": "EU",
@@ -1341,7 +1341,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.810900+00:00",
+      "last_seen": "2026-12-25T01:28:27.332269+00:00",
       "matched_set": null,
       "price": 199.95,
       "region": "EU",
@@ -1353,7 +1353,7 @@
       "available": true,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.831195+00:00",
+      "last_seen": "2026-12-25T01:28:27.337638+00:00",
       "matched_set": "Hidden Fates",
       "price": 429.99,
       "region": "UK",
@@ -1365,7 +1365,7 @@
       "available": true,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.831077+00:00",
+      "last_seen": "2026-12-25T01:28:27.337516+00:00",
       "matched_set": "Celebrations",
       "price": 279.99,
       "region": "UK",
@@ -1413,7 +1413,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.813638+00:00",
+      "last_seen": "2026-12-25T01:28:27.335050+00:00",
       "matched_set": null,
       "price": 9.99,
       "region": "EU",
@@ -1425,7 +1425,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.814300+00:00",
+      "last_seen": "2026-12-25T01:28:27.335696+00:00",
       "matched_set": null,
       "price": 54.99,
       "region": "EU",
@@ -1437,7 +1437,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.814131+00:00",
+      "last_seen": "2026-12-25T01:28:27.335522+00:00",
       "matched_set": null,
       "price": 89.99,
       "region": "EU",
@@ -1449,7 +1449,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.812182+00:00",
+      "last_seen": "2026-12-25T01:28:27.333601+00:00",
       "matched_set": "30th Celebration",
       "price": 579.99,
       "region": "EU",
@@ -1461,7 +1461,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.813846+00:00",
+      "last_seen": "2026-12-25T01:28:27.335226+00:00",
       "matched_set": null,
       "price": 17.99,
       "region": "EU",
@@ -1473,7 +1473,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.813323+00:00",
+      "last_seen": "2026-12-25T01:28:27.334725+00:00",
       "matched_set": "Paldean Fates",
       "price": 399.99,
       "region": "EU",
@@ -1485,7 +1485,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.813209+00:00",
+      "last_seen": "2026-12-25T01:28:27.334603+00:00",
       "matched_set": null,
       "price": 34.99,
       "region": "EU",
@@ -1497,7 +1497,7 @@
       "available": true,
       "currency": "EUR",
       "language": "JP",
-      "last_seen": "2026-12-25T00:17:02.813045+00:00",
+      "last_seen": "2026-12-25T01:28:27.334430+00:00",
       "matched_set": null,
       "price": 89.99,
       "region": "EU",
@@ -1509,7 +1509,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.812875+00:00",
+      "last_seen": "2026-12-25T01:28:27.334275+00:00",
       "matched_set": null,
       "price": 179.99,
       "region": "EU",
@@ -1521,7 +1521,7 @@
       "available": false,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.812278+00:00",
+      "last_seen": "2026-12-25T01:28:27.333701+00:00",
       "matched_set": "30th Celebration",
       "price": 99.95,
       "region": "EU",
@@ -1533,7 +1533,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.812682+00:00",
+      "last_seen": "2026-12-25T01:28:27.334086+00:00",
       "matched_set": "Shining Fates",
       "price": 175.0,
       "region": "EU",
@@ -1545,7 +1545,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.812526+00:00",
+      "last_seen": "2026-12-25T01:28:27.333954+00:00",
       "matched_set": null,
       "price": 19.99,
       "region": "EU",
@@ -1557,7 +1557,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.813496+00:00",
+      "last_seen": "2026-12-25T01:28:27.334905+00:00",
       "matched_set": null,
       "price": 64.99,
       "region": "EU",
@@ -1569,7 +1569,7 @@
       "available": true,
       "currency": "EUR",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.813962+00:00",
+      "last_seen": "2026-12-25T01:28:27.335342+00:00",
       "matched_set": "Celebrations",
       "price": 1499.99,
       "region": "EU",
@@ -1581,7 +1581,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.840565+00:00",
+      "last_seen": "2026-12-25T01:28:27.346640+00:00",
       "matched_set": "30th Celebration",
       "price": 999.99,
       "region": "US",
@@ -1593,7 +1593,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.840363+00:00",
+      "last_seen": "2026-12-25T01:28:27.346426+00:00",
       "matched_set": "30th Celebration",
       "price": 599.99,
       "region": "US",
@@ -1605,7 +1605,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.840133+00:00",
+      "last_seen": "2026-12-25T01:28:27.346191+00:00",
       "matched_set": "30th Celebration",
       "price": 59.99,
       "region": "US",
@@ -1617,7 +1617,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.840472+00:00",
+      "last_seen": "2026-12-25T01:28:27.346545+00:00",
       "matched_set": "30th Celebration",
       "price": 79.99,
       "region": "US",
@@ -1629,7 +1629,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.840677+00:00",
+      "last_seen": "2026-12-25T01:28:27.346743+00:00",
       "matched_set": "30th Celebration",
       "price": 249.99,
       "region": "US",
@@ -2169,7 +2169,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838439+00:00",
+      "last_seen": "2026-12-25T01:28:27.344511+00:00",
       "matched_set": "Delta Reign",
       "price": 59.99,
       "region": "US",
@@ -2181,7 +2181,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839243+00:00",
+      "last_seen": "2026-12-25T01:28:27.345301+00:00",
       "matched_set": null,
       "price": 124.99,
       "region": "US",
@@ -2193,7 +2193,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836439+00:00",
+      "last_seen": "2026-12-25T01:28:27.342469+00:00",
       "matched_set": null,
       "price": 629.99,
       "region": "US",
@@ -2205,7 +2205,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838345+00:00",
+      "last_seen": "2026-12-25T01:28:27.344404+00:00",
       "matched_set": null,
       "price": 724.99,
       "region": "US",
@@ -2217,7 +2217,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.837856+00:00",
+      "last_seen": "2026-12-25T01:28:27.343909+00:00",
       "matched_set": null,
       "price": 579.99,
       "region": "US",
@@ -2229,7 +2229,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838884+00:00",
+      "last_seen": "2026-12-25T01:28:27.344942+00:00",
       "matched_set": null,
       "price": 94.99,
       "region": "US",
@@ -2241,7 +2241,7 @@
       "available": false,
       "currency": "USD",
       "language": "JP",
-      "last_seen": "2026-12-25T00:17:02.837283+00:00",
+      "last_seen": "2026-12-25T01:28:27.343321+00:00",
       "matched_set": "VSTAR Universe",
       "price": 139.99,
       "region": "US",
@@ -2253,7 +2253,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.835715+00:00",
+      "last_seen": "2026-12-25T01:28:27.341724+00:00",
       "matched_set": null,
       "price": 279.99,
       "region": "US",
@@ -2265,7 +2265,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.837637+00:00",
+      "last_seen": "2026-12-25T01:28:27.343695+00:00",
       "matched_set": "Paldea Evolved",
       "price": 449.99,
       "region": "US",
@@ -2277,7 +2277,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836877+00:00",
+      "last_seen": "2026-12-25T01:28:27.342906+00:00",
       "matched_set": "Obsidian Flames",
       "price": 349.99,
       "region": "US",
@@ -2289,7 +2289,7 @@
       "available": false,
       "currency": "USD",
       "language": "JP",
-      "last_seen": "2026-12-25T00:17:02.837700+00:00",
+      "last_seen": "2026-12-25T01:28:27.343749+00:00",
       "matched_set": "151",
       "price": 299.99,
       "region": "US",
@@ -2301,7 +2301,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838163+00:00",
+      "last_seen": "2026-12-25T01:28:27.344221+00:00",
       "matched_set": "151",
       "price": 839.99,
       "region": "US",
@@ -2313,7 +2313,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836076+00:00",
+      "last_seen": "2026-12-25T01:28:27.342086+00:00",
       "matched_set": null,
       "price": 274.99,
       "region": "US",
@@ -2325,7 +2325,7 @@
       "available": false,
       "currency": "USD",
       "language": "JP",
-      "last_seen": "2026-12-25T00:17:02.837994+00:00",
+      "last_seen": "2026-12-25T01:28:27.344049+00:00",
       "matched_set": "Shiny Treasure",
       "price": 124.99,
       "region": "US",
@@ -2337,7 +2337,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838993+00:00",
+      "last_seen": "2026-12-25T01:28:27.345051+00:00",
       "matched_set": "Shrouded Fable",
       "price": 124.99,
       "region": "US",
@@ -2349,7 +2349,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839517+00:00",
+      "last_seen": "2026-12-25T01:28:27.345589+00:00",
       "matched_set": "Stellar Crown",
       "price": 289.99,
       "region": "US",
@@ -2361,7 +2361,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838586+00:00",
+      "last_seen": "2026-12-25T01:28:27.344654+00:00",
       "matched_set": "Surging Sparks",
       "price": 299.99,
       "region": "US",
@@ -2373,7 +2373,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839411+00:00",
+      "last_seen": "2026-12-25T01:28:27.345482+00:00",
       "matched_set": "Surging Sparks",
       "price": 59.99,
       "region": "US",
@@ -2385,7 +2385,7 @@
       "available": false,
       "currency": "USD",
       "language": "JP",
-      "last_seen": "2026-12-25T00:17:02.836297+00:00",
+      "last_seen": "2026-12-25T01:28:27.342310+00:00",
       "matched_set": "Terastal Festival",
       "price": 114.99,
       "region": "US",
@@ -2397,7 +2397,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.835357+00:00",
+      "last_seen": "2026-12-25T01:28:27.341358+00:00",
       "matched_set": "Prismatic Evolutions",
       "price": 124.99,
       "region": "US",
@@ -2409,7 +2409,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.835293+00:00",
+      "last_seen": "2026-12-25T01:28:27.341292+00:00",
       "matched_set": "Journey Together",
       "price": 239.99,
       "region": "US",
@@ -2421,7 +2421,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836520+00:00",
+      "last_seen": "2026-12-25T01:28:27.342553+00:00",
       "matched_set": "Journey Together",
       "price": 129.99,
       "region": "US",
@@ -2433,7 +2433,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838524+00:00",
+      "last_seen": "2026-12-25T01:28:27.344592+00:00",
       "matched_set": "Journey Together",
       "price": 44.99,
       "region": "US",
@@ -2445,7 +2445,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836145+00:00",
+      "last_seen": "2026-12-25T01:28:27.342154+00:00",
       "matched_set": "Prismatic Evolutions",
       "price": 72.99,
       "region": "US",
@@ -2457,7 +2457,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836217+00:00",
+      "last_seen": "2026-12-25T01:28:27.342228+00:00",
       "matched_set": "Destined Rivals",
       "price": 369.99,
       "region": "US",
@@ -2469,7 +2469,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838710+00:00",
+      "last_seen": "2026-12-25T01:28:27.344770+00:00",
       "matched_set": "Destined Rivals",
       "price": 99.99,
       "region": "US",
@@ -2481,7 +2481,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836761+00:00",
+      "last_seen": "2026-12-25T01:28:27.342788+00:00",
       "matched_set": "Destined Rivals",
       "price": 54.99,
       "region": "US",
@@ -2493,7 +2493,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839878+00:00",
+      "last_seen": "2026-12-25T01:28:27.345939+00:00",
       "matched_set": null,
       "price": 32.99,
       "region": "US",
@@ -2505,7 +2505,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.837073+00:00",
+      "last_seen": "2026-12-25T01:28:27.343107+00:00",
       "matched_set": "Mega Evolution",
       "price": 274.99,
       "region": "US",
@@ -2517,7 +2517,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.837169+00:00",
+      "last_seen": "2026-12-25T01:28:27.343205+00:00",
       "matched_set": "Phantasmal Flames",
       "price": 359.99,
       "region": "US",
@@ -2529,7 +2529,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839995+00:00",
+      "last_seen": "2026-12-25T01:28:27.346055+00:00",
       "matched_set": "Phantasmal Flames",
       "price": 72.99,
       "region": "US",
@@ -2541,7 +2541,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836677+00:00",
+      "last_seen": "2026-12-25T01:28:27.342703+00:00",
       "matched_set": "Phantasmal Flames",
       "price": 154.99,
       "region": "US",
@@ -2553,7 +2553,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.835457+00:00",
+      "last_seen": "2026-12-25T01:28:27.341472+00:00",
       "matched_set": "Mega Evolution",
       "price": 99.99,
       "region": "US",
@@ -2565,7 +2565,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.837525+00:00",
+      "last_seen": "2026-12-25T01:28:27.343581+00:00",
       "matched_set": "Mega Evolution",
       "price": 169.99,
       "region": "US",
@@ -2577,7 +2577,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.837430+00:00",
+      "last_seen": "2026-12-25T01:28:27.343482+00:00",
       "matched_set": "Mega Evolution",
       "price": 29.99,
       "region": "US",
@@ -2589,7 +2589,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.836978+00:00",
+      "last_seen": "2026-12-25T01:28:27.343010+00:00",
       "matched_set": "Mega Evolution",
       "price": 59.99,
       "region": "US",
@@ -2601,7 +2601,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.835833+00:00",
+      "last_seen": "2026-12-25T01:28:27.341841+00:00",
       "matched_set": "Mega Evolution",
       "price": 29.99,
       "region": "US",
@@ -2613,7 +2613,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839679+00:00",
+      "last_seen": "2026-12-25T01:28:27.345742+00:00",
       "matched_set": null,
       "price": 42.99,
       "region": "US",
@@ -2625,7 +2625,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839094+00:00",
+      "last_seen": "2026-12-25T01:28:27.345151+00:00",
       "matched_set": "Mega Evolution",
       "price": 169.99,
       "region": "US",
@@ -2637,7 +2637,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.835558+00:00",
+      "last_seen": "2026-12-25T01:28:27.341577+00:00",
       "matched_set": "Mega Evolution",
       "price": 59.99,
       "region": "US",
@@ -2649,7 +2649,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.835934+00:00",
+      "last_seen": "2026-12-25T01:28:27.341942+00:00",
       "matched_set": "Mega Evolution",
       "price": 59.99,
       "region": "US",
@@ -2661,7 +2661,7 @@
       "available": false,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.838109+00:00",
+      "last_seen": "2026-12-25T01:28:27.344166+00:00",
       "matched_set": "Mega Evolution",
       "price": 29.99,
       "region": "US",
@@ -2673,7 +2673,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.839339+00:00",
+      "last_seen": "2026-12-25T01:28:27.345398+00:00",
       "matched_set": "Mega Evolution",
       "price": 169.99,
       "region": "US",
@@ -2685,7 +2685,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.845406+00:00",
+      "last_seen": "2026-12-25T01:28:27.350858+00:00",
       "matched_set": "Delta Reign",
       "price": 5.49,
       "region": "US",
@@ -2697,7 +2697,7 @@
       "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.845145+00:00",
+      "last_seen": "2026-12-25T01:28:27.350592+00:00",
       "matched_set": "Evolving Skies",
       "price": 2349.99,
       "region": "US",
@@ -2705,11 +2705,23 @@
       "title": "Pokémon TCG: Sword & Shield-Evolving Skies Booster Display Box (36 Packs)",
       "url": "https://www.tcg-stadium.com/products/pokemon-tcg-sword-shield-evolving-skies-booster-display-box-36-packs"
     },
+    "tcgstadium::9143841292534": {
+      "available": true,
+      "currency": "USD",
+      "language": "EN",
+      "last_seen": "2026-12-25T01:28:27.350495+00:00",
+      "matched_set": "Mega Evolution",
+      "price": 39.99,
+      "region": "US",
+      "store": "TCGStadium",
+      "title": "Mega Evolution 3 Pack Blister - (Styles May Vary)",
+      "url": "https://www.tcg-stadium.com/products/pre-order-mega-evolution-3-pack-blister-styles-may-vary"
+    },
     "the card vault::9709665419502": {
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832926+00:00",
+      "last_seen": "2026-12-25T01:28:27.339396+00:00",
       "matched_set": "Mega Evolution",
       "price": 19.95,
       "region": "UK",
@@ -2721,7 +2733,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832816+00:00",
+      "last_seen": "2026-12-25T01:28:27.339285+00:00",
       "matched_set": "Mega Evolution",
       "price": 12.95,
       "region": "UK",
@@ -2733,7 +2745,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832699+00:00",
+      "last_seen": "2026-12-25T01:28:27.339167+00:00",
       "matched_set": "Mega Evolution",
       "price": 15.95,
       "region": "UK",
@@ -2745,7 +2757,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832572+00:00",
+      "last_seen": "2026-12-25T01:28:27.339048+00:00",
       "matched_set": "Mega Evolution",
       "price": 24.95,
       "region": "UK",
@@ -2757,7 +2769,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832458+00:00",
+      "last_seen": "2026-12-25T01:28:27.338933+00:00",
       "matched_set": "Mega Evolution",
       "price": 13.95,
       "region": "UK",
@@ -2769,7 +2781,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832335+00:00",
+      "last_seen": "2026-12-25T01:28:27.338802+00:00",
       "matched_set": "Mega Evolution",
       "price": 6.95,
       "region": "UK",
@@ -2781,7 +2793,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832206+00:00",
+      "last_seen": "2026-12-25T01:28:27.338670+00:00",
       "matched_set": "Mega Evolution",
       "price": 21.95,
       "region": "UK",
@@ -2793,7 +2805,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.832091+00:00",
+      "last_seen": "2026-12-25T01:28:27.338552+00:00",
       "matched_set": "Mega Evolution",
       "price": 54.95,
       "region": "UK",
@@ -2805,7 +2817,7 @@
       "available": false,
       "currency": "GBP",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.833849+00:00",
+      "last_seen": "2026-12-25T01:28:27.340334+00:00",
       "matched_set": null,
       "price": 72.99,
       "region": "UK",
@@ -2817,7 +2829,7 @@
       "available": true,
       "currency": "GBP",
       "language": "JP",
-      "last_seen": "2026-12-25T00:17:02.833502+00:00",
+      "last_seen": "2026-12-25T01:28:27.339997+00:00",
       "matched_set": null,
       "price": 59.99,
       "region": "UK",
@@ -2838,10 +2850,10 @@
       "url": "https://www.yonko-tcg.de/products/jp-pokemon-display-aura-seeker-m7"
     },
     "zulu's board game cafe::8161337147557": {
-      "available": false,
+      "available": true,
       "currency": "USD",
       "language": "EN",
-      "last_seen": "2026-12-25T00:17:02.845907+00:00",
+      "last_seen": "2026-12-25T01:28:27.351351+00:00",
       "matched_set": "Paldea Evolved",
       "price": 449.99,
       "region": "US",
@@ -2851,11 +2863,557 @@
     }
   },
   "seen_news": {
+    "009cb47bbdab8ebb7c0f03edfd259238e5c33905": {
+      "norm_title": "battle with your deck as is event revealed get eevee promo",
+      "seen_at": "2026-12-25T01:28:26.861010+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Battle with your deck as is Event Revealed - Get Eevee Promo"
+    },
+    "01a43e04aa96a23760bd92e3e67e64e9ef0c839f": {
+      "norm_title": "the pok mon tcg 30th celebration ultra premium collection is back in stock at amazon shop for 454 99",
+      "seen_at": "2026-12-25T01:28:24.373524+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG 30th Celebration Ultra-Premium Collection is back in stock at Amazon: Shop for $454.99"
+    },
+    "0207e9dc1863da9a1fc1aee696f3db215c6f691f": {
+      "norm_title": "legend of the silver ocean revealed for pocket starring lugia ex",
+      "seen_at": "2026-12-25T01:28:24.560787+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "\"Legend of the Silver Ocean\" Revealed for \"Pocket\" Starring Lugia ex!"
+    },
+    "02e530b6fdef5f7966d7b2ba3a4d6a5b71b880a2": {
+      "norm_title": "the pok mon tcg 30th celebration elite trainer box is way under market price at amazon buy now for 59 99",
+      "seen_at": "2026-12-25T01:28:24.482129+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG 30th Celebration Elite Trainer Box is way under market price at Amazon — buy now for $59.99"
+    },
+    "02f974978853683dde473eced4e47f11e74071e6": {
+      "norm_title": "artistic touch 30th anniversary pikachu figure set revealed for china",
+      "seen_at": "2026-12-25T01:28:25.342946+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Artistic Touch: 30th Anniversary Pikachu Figure Set\" Revealed for China!"
+    },
+    "0301bd1c3725f33c3c5c5ff32c055401bb593ff6": {
+      "norm_title": "best pok mon tcg deal ascended heroes elite trainer box gets rare discount",
+      "seen_at": "2026-12-25T01:28:24.743735+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Ascended Heroes Elite Trainer Box gets rare discount"
+    },
+    "042f4e2202438d2bc780e9d794ea7227e4032a7a": {
+      "norm_title": "scarlet violet paradox rift full digital set list revealed",
+      "seen_at": "2026-12-25T01:28:25.882564+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Scarlet & Violet - Paradox Rift Full Digital Set List Revealed"
+    },
+    "045e1e92945ac51f0062278b91fc4c236650512b": {
+      "norm_title": "legend of the silver ocean all 132 cards revealed from pocket",
+      "seen_at": "2026-12-25T01:28:24.532865+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "\"Legend of the Silver Ocean\" All 132 Cards Revealed from \"Pocket!\""
+    },
+    "04b29c897d3f70b5537bff186f1c9ca6e3fd67a3": {
+      "norm_title": "pok mon promises rapid reprint for prismatic evolutions but will it be enough",
+      "seen_at": "2026-12-25T01:28:24.168864+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon promises rapid reprint for Prismatic Evolutions, but will it be enough?"
+    },
+    "04c693c7ae67b3cccd1fd10df3728b9ece133682": {
+      "norm_title": "kecleon from aura seeker revealed",
+      "seen_at": "2026-12-25T01:28:25.109433+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Kecleon from \"Aura Seeker\" Revealed!"
+    },
+    "04f0cd3c4e326958d56209c15a29c474030a1216": {
+      "norm_title": "sword shield evolving skies prerelease promos revealed",
+      "seen_at": "2026-12-25T01:28:26.414906+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Sword & Shield - Evolving Skies Prerelease Promos Revealed"
+    },
+    "052771e358e66f931dad859ea01af472d1c541db": {
+      "norm_title": "pitch black set guide full set list product lineup store promos and more",
+      "seen_at": "2026-12-25T01:28:25.585036+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Pitch Black\" Set Guide: Full Set List, Product Lineup, Store Promos, and More!"
+    },
+    "0548f9ae0d250015d4196b50a7ed4520f3bf6b36": {
+      "norm_title": "pokemon card game november 2025 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.886513+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game November 2025 Merchandise Revealed"
+    },
+    "05ca3c68a5f7f7cf5d94833966978638850c9cca": {
+      "norm_title": "all 107 eevee grove cards revealed from pocket",
+      "seen_at": "2026-12-25T01:28:25.617711+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "All 107 \"Eevee Grove\" Cards Revealed from \"Pocket!\""
+    },
+    "062b9b763a97870275e3e9e369e0bfd15a91e232": {
+      "norm_title": "play pok mon prize pack series six revealed",
+      "seen_at": "2026-12-25T01:28:27.056855+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Play! Pokémon Prize Pack Series Six Revealed"
+    },
+    "075f0f2fc2d14c7f987b65a3c857d680776669b7": {
+      "norm_title": "pokemon tcg will soon reprint cards to scorch scalpers",
+      "seen_at": "2026-12-25T01:28:24.206151+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokemon TCG Will Soon Reprint Cards To Scorch Scalpers"
+    },
+    "07d8b41890c8a75cc3a470fa6101d3d16c5e312e": {
+      "norm_title": "heroic charge tin revealed pokeguardian the latest pok mon tcg news and updates daily",
+      "seen_at": "2026-12-25T01:28:25.686125+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Heroic Charge Tin revealed | PokeGuardian | The Latest Pokémon TCG News and Updates Daily"
+    },
+    "084148817b81914caf90a3d98d7481ebdb9d60f3": {
+      "norm_title": "dragapult ex league battle deck revealed",
+      "seen_at": "2026-12-25T01:28:25.867323+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Dragapult ex League Battle Deck Revealed"
+    },
+    "09b57db2385aa7b3cf3b6add351e97dfbafcd7b3": {
+      "norm_title": "ultra pro scarlet violet stellar crown card binders revealed",
+      "seen_at": "2026-12-25T01:28:25.925160+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ultra PRO Scarlet & Violet - Stellar Crown Card Binders Revealed"
+    },
+    "0a6112a52e8b666a3aa8c860887a08cbc0c011b0": {
+      "norm_title": "pok mon tcg confirms new set releasing november 27",
+      "seen_at": "2026-12-25T01:28:24.597969+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG Confirms New Set Releasing November 27"
+    },
+    "0ab30b29a010f6986380939ed635d1beba948515": {
+      "norm_title": "mega greninja ex premium collection revealed",
+      "seen_at": "2026-12-25T01:28:27.085428+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Mega Greninja ex Premium Collection Revealed"
+    },
+    "0b92441b1060edb5af3d923b8ed2a6de69a7e52d": {
+      "norm_title": "ebay cracks down on leaked 30th anniversary pokemon tcg listings at tpci s request",
+      "seen_at": "2026-12-25T01:28:25.245378+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "eBay Cracks Down on Leaked “30th Anniversary” Pokemon TCG Listings at TPCi’s Request"
+    },
+    "0bc7b17585babc501dd4cb8af31f4493c12df9d1": {
+      "norm_title": "pok mon tcg 30th celebration elite trainer box down to 59 99 at amazon if you can secure an invite to buy",
+      "seen_at": "2026-12-25T01:28:24.759055+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG: 30th Celebration Elite Trainer Box Down to $59.99 at Amazon — if You Can Secure an Invite to Buy"
+    },
+    "0cb72c32b3c0eecad8672a42a341477fb95ef33e": {
+      "norm_title": "ultra pro pok mon energy type deck protector sleeves product line revealed",
+      "seen_at": "2026-12-25T01:28:26.828464+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ultra PRO Pokémon - Energy Type Deck Protector Sleeves Product Line Revealed"
+    },
+    "0cf945757a046efed8c82b4eb296dbcadba001d7": {
+      "norm_title": "charizard ex special collection revealed",
+      "seen_at": "2026-12-25T01:28:26.459075+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Charizard ex Special Collection Revealed"
+    },
+    "0d461b807be232b095cdc5a3fac870eef1249afe": {
+      "norm_title": "best pok mon tcg deal 30th celebration ultra premium collection back in stock and under market price",
+      "seen_at": "2026-12-25T01:28:24.388074+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: 30th Celebration Ultra Premium Collection back in stock and under market price"
+    },
+    "0deb061dc950087711b34530d81cd3e1d7d98bcd": {
+      "norm_title": "dual fusion set revealed for pocket featuring dual type pokemon",
+      "seen_at": "2026-12-25T01:28:24.834539+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "\"Dual Fusion\" Set Revealed for \"Pocket\" Featuring Dual-Type Pokemon!"
+    },
+    "10713934c0a41b3dcae5666047a18d0f6d71e537": {
+      "norm_title": "pokemon tcg enhanced 2 pack blister flygon goodra kommo o revealed",
+      "seen_at": "2026-12-25T01:28:25.664168+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon TCG: Enhanced 2-Pack Blister (Flygon, Goodra & Kommo-o) Revealed"
+    },
+    "11245a3174b0e52f4ef353481b05ab74a74db739": {
+      "norm_title": "pok mon center rolls out invite only access for ascended heroes elite trainer boxes",
+      "seen_at": "2026-12-25T01:28:24.093109+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon Center Rolls Out Invite-Only Access for Ascended Heroes Elite Trainer Boxes"
+    },
+    "116c119b2a6f12acb0672fafe1d34a4052b1a204": {
+      "norm_title": "pok mon tcg 30th anniversary ultra premium collection is live on walmart preorder now",
+      "seen_at": "2026-12-25T01:28:24.627438+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG 30th Anniversary Ultra-Premium Collection is live on Walmart: Preorder now"
+    },
+    "11b96ef1daf81a965f201ac94622f05cd36ee2a7": {
+      "norm_title": "pok mon tcg 30th celebration elite trainer box",
+      "seen_at": "2026-12-25T01:28:24.552868+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG: 30th Celebration Elite Trainer Box"
+    },
+    "174c44286f5da97f5360cb100bd093a758e56bec": {
+      "norm_title": "xerneas and yveltal store promos revealed",
+      "seen_at": "2026-12-25T01:28:26.466420+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Xerneas and Yveltal Store Promos Revealed"
+    },
+    "17c3ffa8a91959e8556c10355414a2044956e3eb": {
+      "norm_title": "ultra pro pokemon mega evolution phantasmal flames card binders revealed",
+      "seen_at": "2026-12-25T01:28:26.799189+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ultra PRO Pokemon Mega Evolution - Phantasmal Flames Card Binders Revealed"
+    },
+    "186c1aa50423b5e3345eb85ab573e480c9d07829": {
+      "norm_title": "pok mon tcg 2025 world championships decks revealed",
+      "seen_at": "2026-12-25T01:28:26.341963+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokémon TCG 2025 World Championships Decks Revealed"
+    },
+    "18f56120cbdd1c2e16453124d1177d2086e6916e": {
+      "norm_title": "pok mon 30th celebration crystal lugia reprint what changed from aquapolis",
+      "seen_at": "2026-12-25T01:28:24.156261+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon 30th Celebration Crystal Lugia Reprint: What Changed From Aquapolis?"
+    },
+    "1a8a634b54d4aebc03ae09b4e9c71a95e4b7422b": {
+      "norm_title": "ancient mew pok mon tcg receiving reprint in japan",
+      "seen_at": "2026-12-25T01:28:24.297975+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Ancient Mew Pokémon TCG receiving reprint in Japan"
+    },
+    "1c6e167c1d80863c36af6a43fa291ace326115e9": {
+      "norm_title": "more delta reign english cards revealed including legendary pyroduct",
+      "seen_at": "2026-12-25T01:28:25.279824+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "More \"Delta Reign\" English Cards Revealed, Including Legendary Pyroduct!"
+    },
+    "1ced02d8a75ef4807ae82a4e9ec0d40fb78dd493": {
+      "norm_title": "tag team powers collection revealed",
+      "seen_at": "2026-12-25T01:28:26.629442+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "TAG TEAM Powers Collection Revealed"
+    },
+    "1d62c495492f8bc4eb53ea093df5516eb14a525d": {
+      "norm_title": "hidden fates ultra premium collection revealed",
+      "seen_at": "2026-12-25T01:28:25.814061+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Hidden Fates Ultra-Premium Collection revealed"
+    },
+    "1e971e960f3eaad77cce7b74f883e3c28e8b0520": {
+      "norm_title": "s3a legendary heartbeat officially revealed jirachi and rayquaza amazing rare revealed",
+      "seen_at": "2026-12-25T01:28:25.946780+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "S3a Legendary Heartbeat Officially Revealed, Jirachi and Rayquaza Amazing Rare Revealed"
+    },
+    "21c6e7a729b2f34def04ab1aef599cb06bc284ed": {
+      "norm_title": "perfect order product lineup revealed",
+      "seen_at": "2026-12-25T01:28:25.197735+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Perfect Order\" Product Lineup Revealed!"
+    },
+    "22ccf7b4acf8eaf778c6c5e327748693314efb89": {
+      "norm_title": "ultra pro pok mon charmander accessories product line announced",
+      "seen_at": "2026-12-25T01:28:26.148837+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ultra PRO Pokémon - Charmander Accessories Product Line Announced"
+    },
+    "236c0af79ce52f1b0d06f54e77fe0363ccaa55b6": {
+      "norm_title": "pokemon card game october 2024 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.721151+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game October 2024 Merchandise Revealed"
+    },
+    "25e0ddf8b865418ecb15a13c1124ebeb876f977e": {
+      "norm_title": "trainer s toolkit product image revealed",
+      "seen_at": "2026-12-25T01:28:26.580925+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Trainer's Toolkit Product Image Revealed"
+    },
+    "277b22a8d5fcffbee9407ed42b1620ff76163479": {
+      "norm_title": "flowing fists tcg set officially revealed for february full product lineup revealed",
+      "seen_at": "2026-12-25T01:28:24.968776+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Flowing Fists\" TCG Set Officially Revealed for February, Full Product Lineup Revealed!"
+    },
+    "27c6aa5f58dbafb2751df206de9aa2a5edc0ecd1": {
+      "norm_title": "target pok mon restock how to track drops and 3 deals to buy now",
+      "seen_at": "2026-12-25T01:28:24.056412+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Target Pokémon restock: How to track drops and 3 deals to buy now"
+    },
+    "29663a8bc3096abf7ee974a9787404751a7f5913": {
+      "norm_title": "mcdonald s 2022 set fully revealed more details",
+      "seen_at": "2026-12-25T01:28:25.265985+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "McDonald’s 2022 Set Fully Revealed, More Details!"
+    },
+    "2a1402cf204656b24ecfd3168b61f3d55842cdb6": {
+      "norm_title": "pokemon tcg mega charizard ultra premium collection drops to 140 at amazon",
+      "seen_at": "2026-12-25T01:28:24.228449+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokemon TCG Mega Charizard Ultra-Premium Collection Drops To $140 At Amazon"
+    },
+    "2b0d12cdda19004cc12d4707a7cf539837bfb98f": {
+      "norm_title": "pokemon x van gogh museum pikachu with grey felt hat promo card reprint detailed",
+      "seen_at": "2026-12-25T01:28:24.323942+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokemon X Van Gogh Museum “Pikachu With Grey Felt Hat” Promo Card Reprint Detailed"
+    },
+    "2bd4e0728723f69680927641f88505efacf388e7": {
+      "norm_title": "delta reign preorders now live on pokemon center",
+      "seen_at": "2026-12-25T01:28:25.298441+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Delta Reign\" Preorders Now Live on Pokemon Center!"
+    },
+    "2e485aadfa2756c9481d03bc2e034e735ec7aeeb": {
+      "norm_title": "best pok mon tcg deal flowing fists elite trainer box is already down to a record low price at walmart",
+      "seen_at": "2026-12-25T01:28:24.406639+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Flowing Fists Elite Trainer Box is already down to a record-low price at Walmart"
+    },
+    "2ec67e1af4b87272edd7929a55d48dcd4a3bc827": {
+      "norm_title": "prismatic evolutions super premium collection revealed",
+      "seen_at": "2026-12-25T01:28:26.781915+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Prismatic Evolutions Super-Premium Collection Revealed"
+    },
+    "2ef51ea578c49a1142e489f2a4c56087073c791e": {
+      "norm_title": "best pok mon tcg black friday deal grab a 30th celebration ultra premium collection for under 310 at walmart",
+      "seen_at": "2026-12-25T01:28:24.514694+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG Black Friday Deal: Grab a 30th Celebration Ultra-Premium Collection for under $310 at Walmart"
+    },
+    "307c2bf604f6ea69a5d40f164677231190c6c6e3": {
+      "norm_title": "delta reign prerelease promos and more english cards revealed",
+      "seen_at": "2026-12-25T01:28:25.429417+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Delta Reign\" Prerelease Promos and More English Cards Revealed!"
+    },
+    "30a78be8114cf78f874219ccce3bc6d7a516883d": {
+      "norm_title": "secret box catches a reprint in new pokemon tcg league battle deck",
+      "seen_at": "2026-12-25T01:28:24.049164+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Secret Box Catches a Reprint in New 'Pokemon TCG: League Battle Deck'"
+    },
+    "3131588ec90f94f76d6f05a297041da89e26cb1a": {
+      "norm_title": "forget prismatic evolutions pok mon is reprinting more terastal festival soon",
+      "seen_at": "2026-12-25T01:28:24.251806+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Forget Prismatic Evolutions, Pokémon is reprinting more Terastal Festival soon"
+    },
+    "32f68a31757706749feca87c0ea2401c1822c923": {
+      "norm_title": "target s next pok mon tcg restock could be happening sooner than you think",
+      "seen_at": "2026-12-25T01:28:24.047492+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Target's Next Pokémon TCG Restock Could Be Happening Sooner Than You Think"
+    },
+    "34086870195a5a340e6b39cb5ca66521963ec2cf": {
+      "norm_title": "november set sword shield silver tempest officially revealed",
+      "seen_at": "2026-12-25T01:28:26.216024+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "November Set Sword & Shield - Silver Tempest Officially Revealed"
+    },
+    "3515c5fc68c1963f9ce0e9a7cde9297032f4a41f": {
+      "norm_title": "flowing fists preorders now live on pokemon center",
+      "seen_at": "2026-12-25T01:28:25.000777+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Flowing Fists\" Preorders Now Live on Pokemon Center!"
+    },
+    "359e504e97521234aabef2dad112e770fee0f3b1": {
+      "norm_title": "team rocket s moltres ex ultra premium collection revealed",
+      "seen_at": "2026-12-25T01:28:26.757277+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Team Rocket’s Moltres ex Ultra Premium Collection Revealed"
+    },
+    "35c078c6ba6c7caa5168d4e42bfaf1bcf7ef286a": {
+      "norm_title": "new pokemon tcg flowing fists card revealed",
+      "seen_at": "2026-12-25T01:28:24.544538+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "New Pokemon TCG Flowing Fists Card Revealed"
+    },
+    "369fd4ede7d5da8f2f4f7b2b4f66a5bebcb3c888": {
+      "norm_title": "hop s zacian ex box revealed",
+      "seen_at": "2026-12-25T01:28:27.163019+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Hop's Zacian ex Box Revealed"
+    },
+    "3ae4328b5719b590c961a3ede3e01a5d8d9c5883": {
+      "norm_title": "pokemon tcg cards are being reprinted to combat scalpers",
+      "seen_at": "2026-12-25T01:28:24.268278+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokemon TCG Cards Are Being Reprinted To Combat Scalpers"
+    },
+    "3c046a63f9f2ddbf90fbbd5f7728a52d3140ea92": {
+      "norm_title": "pok mon tcg announces kyurem v box with a reprint card",
+      "seen_at": "2026-12-25T01:28:24.191549+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG Announces Kyurem V Box With A Reprint Card"
+    },
+    "3dc509d5ee2261de6a1524ee5ad77bf8e14722e9": {
+      "norm_title": "high class deck gengar vmax inteleon vmax revealed",
+      "seen_at": "2026-12-25T01:28:25.772296+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "High Class Deck Gengar VMAX / Inteleon VMAX Revealed"
+    },
+    "3ef2c1d7a32738de202bc0351e427cfa15b1f7ec": {
+      "norm_title": "magma heartbeat lightning impact aurora ripples trademarks filed for the pokemon tcg",
+      "seen_at": "2026-12-25T01:28:25.478897+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Magma Heartbeat,\" \"Lightning Impact,\" \"Aurora Ripples\" Trademarks Filed for the Pokemon TCG!"
+    },
+    "3f027e3788c08013fc965d250a2cb91756ec7942": {
+      "norm_title": "pok mon tcg 30th celebration ultra premium collections day night",
+      "seen_at": "2026-12-25T01:28:24.362863+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG: 30th Celebration Ultra-Premium Collections—Day & Night"
+    },
+    "4041cf55c96767979ab224cd9d77285a234d5079": {
+      "norm_title": "pokemon card game june 2023 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:25.973254+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game June 2023 Merchandise Revealed"
+    },
+    "406fee9737ba3127e4a2c674316d8ab983fbcdad": {
+      "norm_title": "best pok mon tcg deal prismatic evolutions elite trainer box is now just over 155",
+      "seen_at": "2026-12-25T01:28:24.705139+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG Deal: Prismatic Evolutions Elite Trainer Box is now just over $155"
+    },
+    "416b7bb1fc43562fb601cf1b2787845b2ef455e9": {
+      "norm_title": "the pok mon tcg prismatic evolutions elite trainer box is below market price on amazon save 130 with rare deal",
+      "seen_at": "2026-12-25T01:28:24.608302+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG Prismatic Evolutions Elite Trainer Box is below market price on Amazon — save $130 with rare deal"
+    },
+    "43b6a738c879b6ec59de4e236d5dc0bcfbefbb96": {
+      "norm_title": "pokemon tcg 30th celebration elite trainer box deal 60 off right now",
+      "seen_at": "2026-12-25T01:28:24.423357+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokemon TCG 30th Celebration Elite Trainer Box Deal: $60 Off Right Now!"
+    },
+    "446f560ff104238e0b19537051cece547a0b78d4": {
+      "norm_title": "calyrex vmax league battle deck officially revealed",
+      "seen_at": "2026-12-25T01:28:27.140537+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Calyrex VMAX League Battle Deck Officially Revealed"
+    },
+    "4987c90e19a83d394be320cb937b1955625cdac4": {
+      "norm_title": "more paldean fates cards revealed including moonlit hill",
+      "seen_at": "2026-12-25T01:28:25.631005+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "More \"Paldean Fates\" Cards Revealed, Including Moonlit Hill!"
+    },
+    "4b0f3a194b585981cfdb1da47b2bcc166d87ada2": {
+      "norm_title": "pok mon pocket just revealed a gorgeous lugia card for legend of the silver ocean",
+      "seen_at": "2026-12-25T01:28:24.859891+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon Pocket Just Revealed a Gorgeous Lugia Card for Legend of the Silver Ocean"
+    },
+    "4b2b9d8536ac10afce2cba8990b5e83ee977cece": {
+      "norm_title": "best pok mon tcg deal 30th celebration elite trainer box is close to market value on amazon",
+      "seen_at": "2026-12-25T01:28:24.596576+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: 30th Celebration Elite Trainer Box is close to market value on Amazon"
+    },
+    "4bd3ed066e21ba38385549665793d58f54028f40": {
+      "norm_title": "wait is the pok mon company finally making good on its tcg reprint promise",
+      "seen_at": "2026-12-25T01:28:24.144283+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Wait, Is The Pokémon Company Finally Making Good On Its TCG Reprint Promise?"
+    },
+    "4d2f723de2c3c03c6f46cf072e0c21004ac1d048": {
+      "norm_title": "best pok mon tcg deal delta reign elite tb preorders have dropped below 120",
+      "seen_at": "2026-12-25T01:28:24.573209+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Delta Reign Elite TB preorders have dropped below $120"
+    },
+    "4df21b1ba06f40d8055f175b5fc9f3fbd4149839": {
+      "norm_title": "pokemon card game october 2023 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.033506+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game October 2023 Merchandise Revealed"
+    },
+    "4e7de4bea4b86e46d7d777a202c9df5843d2380e": {
+      "norm_title": "pokemon tcg stacking tin q1 2027 revealed",
+      "seen_at": "2026-12-25T01:28:24.356108+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokemon TCG: Stacking Tin (Q1 2027) Revealed"
+    },
+    "4f7eac3004b73e4486e0da26be1a7c6330b89848": {
+      "norm_title": "pok mon card drops and restocks best deals from amazon walmart tcgplayer",
+      "seen_at": "2026-12-25T01:28:24.070675+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon card drops and restocks: Best deals from Amazon, Walmart, TCGplayer"
+    },
+    "4ff075215cc313bad01bcdcdb43b5a7271f39cda": {
+      "norm_title": "2025 world championship decks revealed for april",
+      "seen_at": "2026-12-25T01:28:25.309980+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"2025 World Championship Decks\" Revealed for April!"
+    },
+    "51ce8bf823d156f5c2513f0ae60db6427a0edc46": {
+      "norm_title": "pokemon card game march 2026 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.991062+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game March 2026 Merchandise Revealed"
+    },
+    "540b2e10da31bf9c93cd5c5aab89d33548250f6b": {
+      "norm_title": "pokemon card game february 2025 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.738896+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game February 2025 Merchandise Revealed"
+    },
+    "541ba50a9eadcde8871883e1efe2068865293017": {
+      "norm_title": "complete pok mon flowing fists set list revealed",
+      "seen_at": "2026-12-25T01:28:24.793429+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Complete Pokémon Flowing Fists Set List Revealed"
+    },
+    "5421a985eb14e01c78caf460ba036b2713d93872": {
+      "norm_title": "pokemon tcg pokemon go product collection line up revealed",
+      "seen_at": "2026-12-25T01:28:26.257556+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon TCG: Pokemon GO Product Collection Line-up Revealed"
+    },
+    "547d23c53f478e0e0c0f6c654da83784a543ad0d": {
+      "norm_title": "pok mon tcg s delta reign elite trainer box is already down to almost market price across walmart amazon",
+      "seen_at": "2026-12-25T01:28:24.667137+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG’s Delta Reign Elite Trainer Box Is Already Down to Almost Market Price Across Walmart & Amazon"
+    },
+    "54b0442bf803bb1d5ac2d70e9530682a8de5c558": {
+      "norm_title": "pokemon card game august 2025 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.302989+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game August 2025 Merchandise Revealed"
+    },
+    "55615d0a95a38799b6e11d9fa1096a7e1171672f": {
+      "norm_title": "mega lucario z ex premium collection revealed for march",
+      "seen_at": "2026-12-25T01:28:24.931300+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Mega Lucario Z ex Premium Collection\" Revealed for March!"
+    },
+    "55f6bcc445dbb893c734eac1f74d469ccd43db8d": {
+      "norm_title": "amazon just restocked pok mon tcg prismatic evolutions but added a 122 markup",
+      "seen_at": "2026-12-25T01:28:24.288615+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Just Restocked Pokémon TCG: Prismatic Evolutions, But Added a 122% Markup"
+    },
+    "56d946161d2497528ed569912c9292342dcd8db4": {
+      "norm_title": "charizard ex premium collection revealed",
+      "seen_at": "2026-12-25T01:28:26.622398+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Charizard ex Premium Collection Revealed"
+    },
     "588fe640dfbc81998225e905c14c56b0aca614c5": {
       "norm_title": "best pok mon tcg deal prismatic evolutions elite trainer box is well under market price",
       "seen_at": "2026-12-25T00:17:02.805152+00:00",
       "source": "Google News EN - New Sets & Pokemon Center",
       "title": "Best Pokémon TCG Deal: Prismatic Evolutions Elite Trainer Box is well under market price"
+    },
+    "58d8b0381e95c4b554092410bac6c23b62402e84": {
+      "norm_title": "play pok mon prize pack series ten revealed",
+      "seen_at": "2026-12-25T01:28:24.587572+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Play! Pokémon Prize Pack Series Ten Revealed"
     },
     "5c1d1dcf8fcd0c6d43862558f3ec4e77536f28a4": {
       "norm_title": "the pok mon tcg destined rivals elite trainer box is significantly under market price at walmart save almost 15",
@@ -2863,11 +3421,377 @@
       "source": "Google News EN - New Sets & Pokemon Center",
       "title": "The Pokémon TCG Destined Rivals Elite Trainer Box is significantly under market price at Walmart — save almost $15"
     },
+    "5c3a8625ec28a8cdb4646cda4bb30dc03c259ea9": {
+      "norm_title": "mega latias ex box revealed",
+      "seen_at": "2026-12-25T01:28:27.221238+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Mega Latias ex Box Revealed"
+    },
+    "5c3bb6cc827b775da4a38afc17ab2adb82e241f5": {
+      "norm_title": "all lost abyss secret rares revealed",
+      "seen_at": "2026-12-25T01:28:25.604872+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "All \"Lost Abyss\" Secret Rares Revealed!"
+    },
+    "5dc1723c480d0c5fb16d55ef7fc4f5d1c8a7ba0b": {
+      "norm_title": "30th celebration set to be officially revealed on monday morning",
+      "seen_at": "2026-12-25T01:28:25.460550+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"30th Celebration\" Set to be Officially Revealed on Monday Morning!"
+    },
+    "5ebb7d3631b2fe81860ddfae0e17082f9fc4c827": {
+      "norm_title": "pok mon tcg 30th celebration ultra premium collections restock retailers where to buy",
+      "seen_at": "2026-12-25T01:28:24.044079+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG 30th Celebration Ultra-Premium Collections restock retailers: Where to buy"
+    },
+    "5f30dd4f4432c9770a946be9a76e7097854f80df": {
+      "norm_title": "pok mon tcg here s how to shop the 30th celebration elite trainer box booster bundle online",
+      "seen_at": "2026-12-25T01:28:24.706047+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG: Here's How to Shop the 30th Celebration Elite Trainer Box & Booster Bundle Online"
+    },
+    "61bfe5d5b2ce7d47f61040471db8f05cbcb7f5f8": {
+      "norm_title": "tag team generations premium collection product contents revealed",
+      "seen_at": "2026-12-25T01:28:26.434341+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "TAG TEAM Generations Premium Collection Product Contents revealed"
+    },
+    "6282b9b0152c55261ad01b9539d614d39a42b0f1": {
+      "norm_title": "sword shield ultra premium collection charizard releasing october",
+      "seen_at": "2026-12-25T01:28:26.964579+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Sword & Shield Ultra-Premium Collection - Charizard Releasing October"
+    },
+    "6481f5702668a48db42715cdba1ae6461a3018fc": {
+      "norm_title": "the pok mon tcg 30th celebration elite trainer box is close to market price save over 90",
+      "seen_at": "2026-12-25T01:28:24.742497+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG 30th Celebration Elite Trainer Box is close to market price — save over $90"
+    },
+    "651d23e2e7449a5cd0d62eeb5b388c8750dd6124": {
+      "norm_title": "heroic charge tins revealed for february featuring pikachu ex eevee ex and mega rayquaza ex",
+      "seen_at": "2026-12-25T01:28:25.028518+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Heroic Charge Tins\" Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex!"
+    },
+    "65e2fe1dde1e50f31c860530a06634fc2ec00ae1": {
+      "norm_title": "amazon has restocked a ton of in demand pok mon card etbs bundles boosters",
+      "seen_at": "2026-12-25T01:28:24.314813+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Has Restocked a Ton of In-Demand Pokémon Card ETBs, Bundles & Boosters"
+    },
+    "66486da99ab3f10b55c301ea8c27406e76cc3fbd": {
+      "norm_title": "pok mon tcg ex battle decks victini ex miraidon ex revealed",
+      "seen_at": "2026-12-25T01:28:25.903154+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokémon TCG: ex Battle Decks - Victini ex / Miraidon ex Revealed"
+    },
+    "66de00b85b9dd1a7c7d7f7751a471a9da357d8fb": {
+      "norm_title": "ruler of the skies all 233 cards revealed for pocket",
+      "seen_at": "2026-12-25T01:28:25.574494+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Ruler of the Skies\" All 233 Cards Revealed for \"Pocket!\""
+    },
+    "67a53bb9b8642c207f0e6661d1412d90b96aa300": {
+      "norm_title": "amazon pok mon tcg restock updates i ve found more surging sparks packs in tins",
+      "seen_at": "2026-12-25T01:28:24.219472+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Pokémon TCG Restock Updates: I've Found More Surging Sparks Packs In Tins"
+    },
+    "680b3b6bb87fa5ccc7511144fbacd2863061bf31": {
+      "norm_title": "latest pokemon tcg 151 restock highlights pokemon center frustrations",
+      "seen_at": "2026-12-25T01:28:24.212276+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Latest Pokemon TCG 151 Restock Highlights Pokemon Center Frustrations"
+    },
+    "689ba8f8bf52fd360b51bb4e51f14c2d3568e330": {
+      "norm_title": "pokemon tcg knock out collection gets surprise restock",
+      "seen_at": "2026-12-25T01:28:24.176172+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokemon TCG Knock Out Collection Gets Surprise Restock"
+    },
+    "69ea90fe1639e375bf5ff8664c92de81c3adef22": {
+      "norm_title": "best pok mon tcg deal destined rivals elite trainer box gets a surprise 5 price drop on amazon",
+      "seen_at": "2026-12-25T01:28:24.723626+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Destined Rivals Elite Trainer Box gets a surprise 5% price drop on Amazon"
+    },
+    "6a5ff4d48f7e4fcd7a44a0948dfc5a48ca9d33b1": {
+      "norm_title": "the pok mon tcg 30th celebration elite trainer box is back in stock at amazon shop for 145",
+      "seen_at": "2026-12-25T01:28:24.405127+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG 30th Celebration Elite Trainer Box is back in stock at Amazon: Shop for $145"
+    },
+    "6afd3cacaac9a11ac8b128a91199df04199950bc": {
+      "norm_title": "the pok mon tcg 30th celebration ultra premium collection gets a price cut at amazon shop for 374 99",
+      "seen_at": "2026-12-25T01:28:24.390037+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG 30th Celebration Ultra-Premium Collection gets a price cut at Amazon: Shop for $374.99"
+    },
+    "6e2130ed5da36120108e54ceafab85c83db42192": {
+      "norm_title": "pokemon center sending out invitations to purchase 30th celebration ultra premium collections",
+      "seen_at": "2026-12-25T01:28:25.068904+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Pokemon Center Sending Out Invitations to Purchase \"30th Celebration\" Ultra-Premium Collections!"
+    },
+    "6e2efded8ec8987b83dc9c0398940e15006ab587": {
+      "norm_title": "s4a shiny star v officially revealed shiny charizard vmax revealed",
+      "seen_at": "2026-12-25T01:28:26.280063+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "S4a Shiny Star V Officially Revealed, Shiny Charizard VMAX Revealed"
+    },
+    "6ff91262162b388cd919e000347f67a2b8c51155": {
+      "norm_title": "pok mon 151 mini tins are getting a rare restock so don t miss out on retail price packs",
+      "seen_at": "2026-12-25T01:28:24.276067+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon 151 mini tins are getting a rare restock, so don't miss out on retail price packs"
+    },
+    "703a5f946a0f61a95fedc8c4ecc0b6c032e1dfba": {
+      "norm_title": "abyss eye all 81 main set cards revealed",
+      "seen_at": "2026-12-25T01:28:25.362040+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Abyss Eye\" All 81 Main Set Cards Revealed!"
+    },
+    "70bf7297a54cc7a0bbc1fe5720f85bd37fb8efb0": {
+      "norm_title": "walmart is restocking these pok mon tcgs for way below market price today when it drops how to buy",
+      "seen_at": "2026-12-25T01:28:24.059302+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Walmart Is Restocking These Pokémon TCGs for Way Below Market Price Today — When It Drops & How to Buy"
+    },
+    "732080037c8e66c7ea533e46e1dcbd392e03a271": {
+      "norm_title": "prismatic evolutions super premium collection gets a huge amazon restock in time for christmas",
+      "seen_at": "2026-12-25T01:28:24.053488+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Prismatic Evolutions Super-Premium Collection Gets a Huge Amazon Restock in Time for Christmas"
+    },
+    "739ad475bab6a33f26c900c987823fef4a73eac4": {
+      "norm_title": "pok mon tcg 30th anniversary ultra premium collection is live on amazon buy at market price",
+      "seen_at": "2026-12-25T01:28:24.498840+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG 30th Anniversary Ultra-Premium Collection is live on Amazon: Buy at market price"
+    },
+    "73f52331f2f43362f5e5a61450904462da58c775": {
+      "norm_title": "chaos rising set guide full set list product lineup store promos and more",
+      "seen_at": "2026-12-25T01:28:25.209249+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Chaos Rising\" Set Guide: Full Set List, Product Lineup, Store Promos, and More!"
+    },
+    "749ecf84e3a83d340b64e772c9e15a03a3f47725": {
+      "norm_title": "pok mon 30th anniversary restock marred by target altercation that injures 4 year old",
+      "seen_at": "2026-12-25T01:28:24.108979+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon 30th Anniversary restock marred by Target altercation that injures 4-year-old"
+    },
+    "75429066ee18eb6ebe72b91440753b42fc52a57f": {
+      "norm_title": "pok mon tcg after 11 months pok mon card 151 sv2a gets a reprint",
+      "seen_at": "2026-12-25T01:28:24.260584+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "[Pokémon TCG] After 11 Months, Pokémon Card 151 [SV2a] Gets a Reprint"
+    },
+    "754629a48d0f71b1693ebe71a326c06a2b5714f9": {
+      "norm_title": "aura seeker all 36 secret rares revealed tcg release schedule through mid 2027",
+      "seen_at": "2026-12-25T01:28:25.050566+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Aura Seeker\" All 36 Secret Rares Revealed, TCG Release Schedule Through Mid-2027"
+    },
+    "78de8701ce318160fff79e747e80ee4e94bec6f5": {
+      "norm_title": "dragon ball otrzyma nową grę wideo zapowiedź już niedługo",
+      "seen_at": "2026-12-25T01:28:24.902524+00:00",
+      "source": "Google News PL - Dodruki i Nowosci",
+      "title": "Dragon Ball otrzyma nową grę wideo. Zapowiedź już niedługo!"
+    },
+    "78ed620e6683146acb7f9b1cb643480532561e99": {
+      "norm_title": "stellar miracle trademark filed for the pokemon tcg",
+      "seen_at": "2026-12-25T01:28:25.533835+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Stellar Miracle\" Trademark Filed for the Pokemon TCG!"
+    },
+    "799ae5f5bdbafb75482322a30297bdd0729fd7d7": {
+      "norm_title": "base set charizard reprint officially confirmed for 30th celebration what it does to vintage prices",
+      "seen_at": "2026-12-25T01:28:24.102486+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Base Set Charizard Reprint Officially Confirmed for 30th Celebration, What It Does to Vintage Prices"
+    },
+    "7aa781bcbea1b14540f5f88980f50bb02e3c8f4f": {
+      "norm_title": "all 239 celestial guardians cards revealed from pocket",
+      "seen_at": "2026-12-25T01:28:25.229875+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "All 239 \"Celestial Guardians\" Cards Revealed from \"Pocket!\""
+    },
+    "7b6a13e58cfd10669d279b0e833f68dce2f352c4": {
+      "norm_title": "pok mon tcg 30th celebration complete set list all revealed cards teasers",
+      "seen_at": "2026-12-25T01:28:24.149807+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG 30th Celebration Complete Set List—All Revealed Cards & Teasers"
+    },
+    "7ba8da6c271959c409a774f582b627cdac4d00cb": {
+      "norm_title": "mega dragonite ex mega gengar ex and mega feraligatr ex special deck set revealed for november",
+      "seen_at": "2026-12-25T01:28:25.401915+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Mega Dragonite ex, Mega Gengar ex, and Mega Feraligatr ex \"Special Deck Set\" Revealed for November"
+    },
+    "7c385cca7890068f7c18f5afca75b0d9b828deb7": {
+      "norm_title": "all 109 paradox drive cards revealed for pocket",
+      "seen_at": "2026-12-25T01:28:25.648522+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "All 109 \"Paradox Drive\" Cards Revealed for \"Pocket!\""
+    },
+    "7d50c9a6c8d6eec33410bc69e55a49e2c5b9c2ee": {
+      "norm_title": "pokemon ex series set sizes revealed a return to huge sets",
+      "seen_at": "2026-12-25T01:28:25.012267+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Pokemon ex★ Series Set Sizes Revealed — A Return to Huge Sets?!"
+    },
+    "7ea1d30774d97c8a09230a328a7b4e778fbaa252": {
+      "norm_title": "s5a matchless fighters klara avery set revealed",
+      "seen_at": "2026-12-25T01:28:25.850362+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "S5a Matchless Fighters Klara & Avery Set Revealed"
+    },
+    "802e3ff969817045cd4a91929110567c2f5671af": {
+      "norm_title": "amazon restocks pok mon tcg 30th celebration mini tins but there s a catch",
+      "seen_at": "2026-12-25T01:28:24.089054+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Restocks Pokémon TCG: 30th Celebration Mini Tins, But There's a Catch"
+    },
+    "80a7e82cdf0c67e5970e45dcca908d2c3b7b2e37": {
+      "norm_title": "scarlet violet journey together officially revealed",
+      "seen_at": "2026-12-25T01:28:26.702060+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Scarlet & Violet - Journey Together Officially Revealed"
+    },
+    "818a7f80ae9173ab6d9b7d0ef1ac3d197545d357": {
+      "norm_title": "mega evolution chaos rising officially revealed",
+      "seen_at": "2026-12-25T01:28:26.483873+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Mega Evolution - Chaos Rising Officially Revealed"
+    },
+    "81f334aa7f837387333c7c1aec5e9812a90a3ab3": {
+      "norm_title": "all celebrations cards promos products revealed full set details",
+      "seen_at": "2026-12-25T01:28:25.514517+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "All ‘Celebrations’ Cards, Promos, Products Revealed — Full Set Details!"
+    },
+    "852f883007c92638d0df9e5f2a66697256fb49d9": {
+      "norm_title": "professor juniper premium tournament collection revealed",
+      "seen_at": "2026-12-25T01:28:27.177265+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Professor Juniper Premium Tournament Collection Revealed"
+    },
+    "8667fff9510e5c194b83654b075112cc329e73ba": {
+      "norm_title": "pokemon center tcg merchandise revealed for december",
+      "seen_at": "2026-12-25T01:28:24.987602+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Pokemon Center TCG Merchandise Revealed for December!"
+    },
+    "876583d474a0168ae39f291f9bc429ae427694e8": {
+      "norm_title": "beedrill ex from ninja spinner revealed",
+      "seen_at": "2026-12-25T01:28:25.148468+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Beedrill ex from \"Ninja Spinner\" Revealed!"
+    },
+    "88dcac2a9a2881a472e79cd7f5d37a18ee59c38d": {
+      "norm_title": "nintendo creatures and game freak trademark the pulse of magma the impact of lightning the ripples of the aurora battle start deck hints at possible new 2027 tcg sets",
+      "seen_at": "2026-12-25T01:28:25.726469+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Nintendo, Creatures, and Game Freak Trademark 'The Pulse of Magma', 'The Impact of Lightning', 'The Ripples of the Aurora' & Battle Start Deck, Hints at Possible New 2027 TCG Sets"
+    },
+    "88fc19d234f28bb757f9762c47cf832ba9087a94": {
+      "norm_title": "vibrant paldea mini tin collection revealed",
+      "seen_at": "2026-12-25T01:28:27.201676+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Vibrant Paldea Mini Tin Collection Revealed"
+    },
+    "89dfb978de79b0eefd340b335635e7d7da2a4979": {
+      "norm_title": "prize pack series ten to release in january full set list revealed",
+      "seen_at": "2026-12-25T01:28:24.941025+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Prize Pack Series Ten\" to Release in January, Full Set List Revealed!"
+    },
+    "8a76d5c98f566b0e618b01794dee9a944bb5f470": {
+      "norm_title": "pokemon tcg enhanced 2 pack blister gengar marshadow team rocket s mimikyu revealed",
+      "seen_at": "2026-12-25T01:28:26.172671+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon TCG: Enhanced 2-Pack Blister (Gengar, Marshadow & Team Rocket's Mimikyu) Revealed"
+    },
+    "8b8c200cd16a82ec3459654db62974a608026c36": {
+      "norm_title": "best pok mon tcg deal delta reign elite trainer box down to market price",
+      "seen_at": "2026-12-25T01:28:24.560411+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Delta Reign Elite Trainer Box down to market price"
+    },
     "8b9df0f2787dd4096eb1ff764d90c3b451a2e06f": {
       "norm_title": "prismatic evolutions etb restocks on amazon at low price",
       "seen_at": "2026-12-25T00:17:02.805226+00:00",
       "source": "Google News EN - New Sets & Pokemon Center",
       "title": "Prismatic Evolutions ETB Restocks on Amazon at Low Price"
+    },
+    "8bd9dbccd9c0e37bf5393457d1492c8476e9e7ad": {
+      "norm_title": "ascended heroes first partners deluxe pin collection revealed",
+      "seen_at": "2026-12-25T01:28:27.093394+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ascended Heroes First Partners Deluxe Pin Collection Revealed"
+    },
+    "8c62fa2e087d06ce2854ac4c4cc3cb12b86f6185": {
+      "norm_title": "best pok mon tcg deal prismatic evolutions elite trainer box for under 140 on black friday",
+      "seen_at": "2026-12-25T01:28:24.572930+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG Deal: Prismatic Evolutions Elite Trainer Box for under $140 on Black Friday"
+    },
+    "8dea02a7308b5a1b3366107b07a539cec08db4f3": {
+      "norm_title": "trick or trade booster bundle 2024 revealed",
+      "seen_at": "2026-12-25T01:28:26.927354+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Trick or Trade BOOster Bundle 2024 Revealed"
+    },
+    "8e3b0d91633e4ba2dcafbea4ce3b86ab74a6f6e8": {
+      "norm_title": "nullifying zero secret rares revealed",
+      "seen_at": "2026-12-25T01:28:25.448217+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Nullifying Zero\" Secret Rares Revealed!"
+    },
+    "92d23c0121aba902c901756d7e2589af8c2ab652": {
+      "norm_title": "best pok mon tcg deal shop 30th celebration elite trainer box for under market price",
+      "seen_at": "2026-12-25T01:28:24.687696+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Shop 30th Celebration Elite Trainer Box for under market price"
+    },
+    "9323a8a97e61527932599c49eae18918f8caac3a": {
+      "norm_title": "scarlet violet stella miracle officially revealed",
+      "seen_at": "2026-12-25T01:28:26.237643+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Scarlet & Violet - Stella Miracle Officially Revealed"
+    },
+    "936533e2c3aeac52770ec2c53b59e2904c2ff040": {
+      "norm_title": "pokemon center announces early access program for preordering",
+      "seen_at": "2026-12-25T01:28:25.091629+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Pokemon Center Announces Early Access Program for Preordering!"
+    },
+    "950e93104aa989fc89b7532363f951c2a2328173": {
+      "norm_title": "maushold morpeko salamence ex sylveon ex and more illustration rares revealed from 30th celebration",
+      "seen_at": "2026-12-25T01:28:25.374852+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Maushold, Morpeko, Salamence ex, Sylveon ex, and More Illustration Rares Revealed from \"30th Celebration!\""
+    },
+    "956bee4de053f36738ee4e26ca29308fa99916ce": {
+      "norm_title": "pok mon tcg prismatic evolutions mini tins are back in stock at amazon",
+      "seen_at": "2026-12-25T01:28:24.132896+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG Prismatic Evolutions Mini Tins Are Back in Stock at Amazon"
+    },
+    "95cf7ecf42a3103536bbe0ea197331a435e06ac9": {
+      "norm_title": "vintage pokemon cards receive fresh reprint with 30th celebration classic collection",
+      "seen_at": "2026-12-25T01:28:24.084440+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Vintage Pokemon Cards Receive Fresh Reprint With 30th Celebration Classic Collection"
+    },
+    "96e8da30135305d6269ea1a902420e7d88c5362b": {
+      "norm_title": "ultra pro scarlet violet card binders revealed",
+      "seen_at": "2026-12-25T01:28:26.667937+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ultra PRO Scarlet & Violet Card Binders Revealed"
     },
     "96f0b7b5594b53ac9cb562e1626f5847af4b49c3": {
       "norm_title": "best pok mon tcg deal delta reign elite trainer box drops to an all time low price",
@@ -2875,11 +3799,497 @@
       "source": "Google News EN - New Sets & Pokemon Center",
       "title": "Best Pokémon TCG deal: Delta Reign Elite Trainer Box drops to an all-time low price"
     },
+    "98e880da2976aa2624f576afaf52c81ad0eabb1b": {
+      "norm_title": "pokemon world championships 2026 pikachu promo card revealed",
+      "seen_at": "2026-12-25T01:28:26.598472+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon World Championships 2026 Pikachu Promo Card Revealed"
+    },
+    "99d290bdcaedbce65e51a5f394a3669c22580722": {
+      "norm_title": "will pok mon tcg celebrations reprint base set charizard",
+      "seen_at": "2026-12-25T01:28:24.181263+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Will Pokémon TCG: Celebrations Reprint Base Set Charizard?"
+    },
+    "9aec76c81543d1671f3ae40cc5eb4b896b3ff4b7": {
+      "norm_title": "small but mighty premium collection revealed",
+      "seen_at": "2026-12-25T01:28:27.024670+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Small But Mighty Premium Collection Revealed"
+    },
+    "9b56f08c5a99aff8a652592a82f7b37a6cc9ad7a": {
+      "norm_title": "prismatic evolutions lucario ex tyranitar ex premium collection revealed",
+      "seen_at": "2026-12-25T01:28:25.989625+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Prismatic Evolutions Lucario ex & Tyranitar ex Premium Collection Revealed"
+    },
+    "9bbd68df3090d4d7e6e7d1cca79651f3cca2e1ee": {
+      "norm_title": "marnie premium tournament collection box trainer s toolkit product images revealed",
+      "seen_at": "2026-12-25T01:28:26.384509+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Marnie Premium Tournament Collection Box & Trainer's Toolkit Product Images Revealed"
+    },
+    "9db13450f497363e4ad535c3619edd6595d4e8e6": {
+      "norm_title": "the pok mon 30th celebration elite trainer box is under market price buy for 89 99 on amazon",
+      "seen_at": "2026-12-25T01:28:24.804594+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon 30th Celebration Elite Trainer Box is under market price — buy for $89.99 on Amazon"
+    },
+    "9df66cfaa15cbec44543f9dfe8e2ea2e66e6f7a3": {
+      "norm_title": "walmart members get first dibs on pok mon tcg phantasmal flames preorders today",
+      "seen_at": "2026-12-25T01:28:24.335334+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Walmart+ Members Get First Dibs on Pokémon TCG Phantasmal Flames Preorders Today"
+    },
+    "9e9d71bf33417996c2837f2c7f6b6df209625a8f": {
+      "norm_title": "mallow lana tag team sr revealed from sm12 alter genesis",
+      "seen_at": "2026-12-25T01:28:26.645236+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Mallow & Lana Tag Team SR revealed from SM12 Alter Genesis"
+    },
+    "a04fccf74896301e420cc214ef480a72999ff6d0": {
+      "norm_title": "pikachu van gogh card s restock arrives this weekend third wave likely",
+      "seen_at": "2026-12-25T01:28:24.345635+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pikachu Van Gogh Card's Restock Arrives This Weekend, Third Wave Likely"
+    },
+    "a2e63d10e3840f856b186abf6a86ad5154806ad8": {
+      "norm_title": "zapowiedź gta vi już jutro sądny dzień wszystko może się wyjaśnić",
+      "seen_at": "2026-12-25T01:28:24.917717+00:00",
+      "source": "Google News PL - Dodruki i Nowosci",
+      "title": "Zapowiedź GTA VI już jutro? Sądny dzień. Wszystko może się wyjaśnić"
+    },
+    "a2f20876626f92044a08571e9452fe7c4b3f6500": {
+      "norm_title": "mega expansion pack storm emeralda revealed",
+      "seen_at": "2026-12-25T01:28:27.120382+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "MEGA Expansion Pack Storm Emeralda Revealed"
+    },
+    "a402e3d3b6f18b9025991e623691c60cf2067b14": {
+      "norm_title": "mega brave and mega symphonia sets trademarked for the pokemon tcg hinting at mega evolutions",
+      "seen_at": "2026-12-25T01:28:25.176836+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Mega Brave\" and \"Mega Symphonia\" Sets Trademarked for the Pokemon TCG, Hinting at Mega Evolutions?"
+    },
+    "a4d5e465af6984d89daf0a43f3d1f152934d5fac": {
+      "norm_title": "mayhem breaks out at costco pok mon tcg restock",
+      "seen_at": "2026-12-25T01:28:24.073972+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Mayhem Breaks Out At Costco Pokémon TCG Restock"
+    },
+    "a6bc4c0515024d36366357fdfb3c40d437c92f66": {
+      "norm_title": "pok mon tcg perfect order elite trainer boxes market price crashes after massive target restock",
+      "seen_at": "2026-12-25T01:28:24.126180+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG: Perfect Order Elite Trainer Boxes Market Price Crashes After Massive Target Restock"
+    },
+    "a8feadd9bf974cb28e87949971e45684242c9380": {
+      "norm_title": "ultra pro sword shield evolving skies card binders revealed",
+      "seen_at": "2026-12-25T01:28:25.830118+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ultra PRO Sword & Shield - Evolving Skies Card Binders Revealed"
+    },
+    "ac7615467e3281e3f63098d38c47ae49de1397f9": {
+      "norm_title": "shiny box crobat v officially revealed contains shiny crobat v",
+      "seen_at": "2026-12-25T01:28:26.320240+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Shiny Box Crobat V Officially Revealed, Contains Shiny Crobat V"
+    },
+    "ad0629ece449be8dd4044dd81c51896d63807f81": {
+      "norm_title": "manga week fall 2026 new pokemon tcg expansion announced",
+      "seen_at": "2026-12-25T01:28:24.656877+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Manga Week - Fall 2026: New 'Pokemon TCG' Expansion Announced"
+    },
+    "aec48486fc3cddffd9402119a4b72864021fdcc2": {
+      "norm_title": "19 of the 30 pikachu now revealed from 30th celebration",
+      "seen_at": "2026-12-25T01:28:25.498084+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "19 of the 30 Pikachu Now Revealed from \"30th Celebration!\""
+    },
+    "aeccf85e22f0f2ad73aa33ab716025fc84a876ff": {
+      "norm_title": "pok mon tcg mega evolution flowing fists expansion announced",
+      "seen_at": "2026-12-25T01:28:24.846237+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG: Mega Evolution—Flowing Fists Expansion Announced"
+    },
+    "b06a641131807443803ce9551018d933f2695c89": {
+      "norm_title": "pokemon tcg raid battle box revealed",
+      "seen_at": "2026-12-25T01:28:27.007804+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon TCG: Raid Battle Box Revealed"
+    },
+    "b12f6b529b60834e9fc282fec4ecca053bfef967": {
+      "norm_title": "the pok mon tcg 30th celebration elite trainer box is back in stock for black friday buy at market price",
+      "seen_at": "2026-12-25T01:28:24.434140+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG 30th Celebration Elite Trainer Box is back in stock for Black Friday: Buy at market price"
+    },
+    "b15af9182e424cbbd3f48b9c6caec39dbdf94547": {
+      "norm_title": "first look at english language meowth and persian from pokemon flowing fists",
+      "seen_at": "2026-12-25T01:28:27.271637+00:00",
+      "source": "TheGamer - Pokemon TCG",
+      "title": "First Look At English-Language Meowth And Persian From Pokemon Flowing Fists"
+    },
+    "b23807099928d16c0d70850bd3259075c367e62f": {
+      "norm_title": "new pokemon go cards revealed peelable ditto card showcased",
+      "seen_at": "2026-12-25T01:28:26.502737+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "New Pokemon GO Cards Revealed, Peelable Ditto Card Showcased"
+    },
+    "b40bbb2e37abdc1fbc9edc24ac5d6a9b5cfc964b": {
+      "norm_title": "pokemon tcg paldean fates restock coming to an unexpected store",
+      "seen_at": "2026-12-25T01:28:24.237122+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokemon TCG Paldean Fates Restock Coming to an Unexpected Store"
+    },
+    "b444b1df7a0387edddc8f871f690b52e637ed366": {
+      "norm_title": "amazon pok mon tcg shortage is over massive restock on etbs sealed boosters and more",
+      "seen_at": "2026-12-25T01:28:24.197215+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Pokémon TCG Shortage Is Over: Massive Restock on ETBs, Sealed Boosters and More"
+    },
+    "b6c61c4c0f10369da79b3d320a44094875dc3add": {
+      "norm_title": "amazon has restocked loads of pok mon cards for black friday",
+      "seen_at": "2026-12-25T01:28:24.081560+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Has Restocked Loads of Pokémon Cards for Black Friday"
+    },
+    "b9f00ba3553868f1cadf0b56f5814818ae34362c": {
+      "norm_title": "hot air arena sealed battle revealed special promos",
+      "seen_at": "2026-12-25T01:28:26.128980+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Hot Air Arena Sealed Battle Revealed, Special Promos"
+    },
+    "bac4b4ea3e85c78e037afb4540fc4a5a8fc79e83": {
+      "norm_title": "machamp blastoise and more pok mon cards revealed for flowing fists",
+      "seen_at": "2026-12-25T01:28:24.780200+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Machamp, Blastoise, and More Pokémon Cards Revealed for Flowing Fists"
+    },
+    "beca12aadb48416119fc5e79673a5030b70b12a3": {
+      "norm_title": "catch pokemon s tcg 30th celebration elite trainer box with this 60 black friday find and avoid scalpers",
+      "seen_at": "2026-12-25T01:28:24.608652+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Catch Pokemon's TCG 30th Celebration Elite Trainer Box With This $60 Black Friday Find and Avoid Scalpers"
+    },
+    "c0d66b7941b3214e83af1bb5a66f9069d77b1b4b": {
+      "norm_title": "pok mon tcg day night collections announced with new eeveelution designs",
+      "seen_at": "2026-12-25T01:28:24.642796+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG Day & Night Collections Announced With New Eeveelution Designs"
+    },
+    "c0d98c0574a044a43efd528b75eaffd01e71f04f": {
+      "norm_title": "japanese september set s4 astonishing volt tackle first information revealed",
+      "seen_at": "2026-12-25T01:28:26.527069+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Japanese September Set S4 Astonishing Volt Tackle First Information Revealed"
+    },
+    "c57402b596e311040d6e7b0b99d986763e9fd9de": {
+      "norm_title": "arceus vstar revealed from s9 pokemon vstar mechanic introduced",
+      "seen_at": "2026-12-25T01:28:26.013096+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Arceus VSTAR Revealed From S9, Pokemon VSTAR Mechanic Introduced"
+    },
+    "c6fb73930d18e60774656ed9db35295bed370276": {
+      "norm_title": "pokemon trading card game is reprinting one of its rarest cards later this year",
+      "seen_at": "2026-12-25T01:28:24.114886+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokemon Trading Card Game Is Reprinting One Of Its Rarest Cards Later This Year"
+    },
+    "c7721a3e058b450763575c0b6a16836d315cacca": {
+      "norm_title": "china s pokemon tcg is getting the best flaaffy card ever and it s exclusive",
+      "seen_at": "2026-12-25T01:28:27.235870+00:00",
+      "source": "TheGamer - Pokemon TCG",
+      "title": "China’s Pokemon TCG Is Getting The Best Flaaffy Card Ever, And It’s Exclusive"
+    },
+    "c93d2d02af71aa7ef947341d54586a37bb389922": {
+      "norm_title": "pok mon tcg 30th celebration ultra premium collections live restock updates at amazon walmart and target nov 16",
+      "seen_at": "2026-12-25T01:28:24.079399+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG 30th Celebration Ultra-Premium Collections: Live restock updates at Amazon, Walmart, and Target (Nov. 16)"
+    },
+    "cba3859a8479325b75ce61c4304abf0054ca5137": {
+      "norm_title": "ice rider shadow rider calyrex v box revealed",
+      "seen_at": "2026-12-25T01:28:26.051316+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Ice Rider / Shadow Rider Calyrex V Box Revealed"
+    },
+    "cc765ffd923c6e113cb52fefa4d00cfee1dee4b8": {
+      "norm_title": "sword shield brilliant stars full digital set list revealed",
+      "seen_at": "2026-12-25T01:28:26.556679+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Sword & Shield - Brilliant Stars Full Digital Set List Revealed"
+    },
+    "cd34da907d31aa3d8a9aee7cf31a39447c30f199": {
+      "norm_title": "pokemon card game december 2026 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:25.708576+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game December 2026 Merchandise Revealed"
+    },
+    "cebfb8cf73629a0863f00b11d476de8ac36b5e8a": {
+      "norm_title": "the pok mon tcg destined rivals elite trainer box is close to market price at amazon save nearly 20",
+      "seen_at": "2026-12-25T01:28:24.879220+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG Destined Rivals Elite Trainer Box is close to market price at Amazon — save nearly $20"
+    },
+    "cf43c7a4b2c4c801a30d2854e6cb1287de7996e5": {
+      "norm_title": "pokemon card 151 set officially revealed kadabra returns to the tcg",
+      "seen_at": "2026-12-25T01:28:25.323723+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Pokemon Card 151\" Set Officially Revealed, Kadabra Returns to the TCG!"
+    },
+    "cf9402c16678550dd6d29acf1bbefe95974b05a5": {
+      "norm_title": "mega expansion pack nihil zero revealed",
+      "seen_at": "2026-12-25T01:28:27.065905+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "MEGA Expansion Pack Nihil Zero Revealed"
+    },
+    "d0c87bbf75d4195a1fac2124c930f58ba0c922c2": {
+      "norm_title": "pokemon card game june 2025 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.199505+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game June 2025 Merchandise Revealed"
+    },
+    "d25a965e0a6f775ae9c2b6b4086e17a52b4dd8c4": {
+      "norm_title": "sword shield precious collector box revealed comes with special pikachu promo",
+      "seen_at": "2026-12-25T01:28:26.356727+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Sword & Shield Precious Collector Box Revealed, Comes With Special Pikachu Promo"
+    },
+    "d370d51e973a7caa6979bc629d7bc55016c3e4d5": {
+      "norm_title": "amazon restocks rare pok mon tcg sets for prime day",
+      "seen_at": "2026-12-25T01:28:24.062699+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Restocks Rare Pokémon TCG Sets for Prime Day"
+    },
+    "d3a159f10af6dc5d1acfdff9fb0c82d61bb0f8e3": {
+      "norm_title": "amazon restocks rare pok mon tcg sets for labor day",
+      "seen_at": "2026-12-25T01:28:24.064728+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Amazon Restocks Rare Pokémon TCG Sets for Labor Day"
+    },
+    "d3e509e8812299b7441402895db03432ec6463f2": {
+      "norm_title": "the pok mon tcg delta reign elite trainer box is close to market price at amazon buy for under 140",
+      "seen_at": "2026-12-25T01:28:24.688074+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG Delta Reign Elite Trainer Box is close to market price at Amazon — buy for under $140"
+    },
+    "d68146c70857df421b530e48cdb096f311760619": {
+      "norm_title": "30 lecie pokemonów zostanie zniszczone przez skalperów nowa zapowiedź budzi obawy fanów",
+      "seen_at": "2026-12-25T01:28:24.880679+00:00",
+      "source": "Google News PL - Dodruki i Nowosci",
+      "title": "30-lecie Pokemonów zostanie zniszczone przez skalperów? Nowa zapowiedź budzi obawy fanów"
+    },
+    "db2d318d831234569ce1211bf117f019d25b1863": {
+      "norm_title": "pok mon tcg 30th anniversary ultra premium collection is live on amazon preorder now",
+      "seen_at": "2026-12-25T01:28:24.820007+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Pokémon TCG 30th Anniversary Ultra-Premium Collection is live on Amazon: Preorder now"
+    },
+    "dc7c46ac6738a3e1bf92bfd9a488e081bc65e0d5": {
+      "norm_title": "destined rivals etb restock drops at low price on amazon",
+      "seen_at": "2026-12-25T01:28:24.045704+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Destined Rivals ETB Restock Drops at Low Price on Amazon"
+    },
+    "ddaf32192f68ac2f7645999d7d288cfb6fb15b86": {
+      "norm_title": "the pok mon tcg delta reign elite trainer box is now under market price at walmart save over 20 vs amazon",
+      "seen_at": "2026-12-25T01:28:24.552189+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG Delta Reign Elite Trainer Box is now under market price at Walmart — save over $20 vs. Amazon"
+    },
+    "de5f26a93aa002aee86e52147a12b2b6fc826026": {
+      "norm_title": "mega golisopod ex wishiwashi ex and another split stadium from storm emeralda revealed",
+      "seen_at": "2026-12-25T01:28:25.547215+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Mega Golisopod ex, Wishiwashi ex, and Another Split Stadium from \"Storm Emeralda\" Revealed!"
+    },
+    "e34c62ea491143f7d950e72873287c3e8b40f6a9": {
+      "norm_title": "best pok mon tcg deal delta reign elite trainer box now under 100 on amazon",
+      "seen_at": "2026-12-25T01:28:24.641939+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Delta Reign Elite Trainer Box now under $100 on Amazon"
+    },
+    "e368069f1861f7754223889719eaf17fc04c9f44": {
+      "norm_title": "pokemon card game january 2025 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.684796+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game January 2025 Merchandise Revealed"
+    },
+    "e3d064064ccee71ecf61d2673cf91856219f33bf": {
+      "norm_title": "new pokemon tcg flowing fists card revealed",
+      "seen_at": "2026-12-25T01:28:24.466270+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "New Pokemon TCG Flowing Fists Card Revealed"
+    },
+    "e4dc8d7df794407b92a2f756bfebc1156fdcb539": {
+      "norm_title": "alolan exeggutor and scraggy from 30th celebration revealed",
+      "seen_at": "2026-12-25T01:28:25.133722+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Alolan Exeggutor and Scraggy from \"30th Celebration\" Revealed"
+    },
+    "e64af4191c71e07bf650bb6c041f8ff1499a509e": {
+      "norm_title": "best pok mon tcg deal 30th celebration elite trainer box is close to market value",
+      "seen_at": "2026-12-25T01:28:24.705611+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: 30th Celebration Elite Trainer Box is close to market value"
+    },
+    "e6cba9bc8885dd487f97a0e02f8d8a0fa3a95f8e": {
+      "norm_title": "is the pok mon tcg reprinting sun moon base set",
+      "seen_at": "2026-12-25T01:28:24.186566+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Is The Pokémon TCG Reprinting Sun & Moon Base Set?"
+    },
+    "e8f92ae094c5f17051228c4cb0e56f9ab50389da": {
+      "norm_title": "pok mon tcg 30th celebration boosters are back in stock but where s the best price right now",
+      "seen_at": "2026-12-25T01:28:24.066768+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG: 30th Celebration Boosters Are Back in Stock, but Where’s the Best Price Right Now?"
+    },
+    "e99728ad9542569a24cbeee78ff66d10dc05b157": {
+      "norm_title": "best pok mon tcg deal destined rivals elite trainer box under market price",
+      "seen_at": "2026-12-25T01:28:24.532461+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Best Pokémon TCG deal: Destined Rivals Elite Trainer Box under market price"
+    },
+    "e99d234246d14e5f593156c2ff51c4b53711782f": {
+      "norm_title": "raging surf set officially revealed pokeguardian the latest pok mon tcg news and updates daily",
+      "seen_at": "2026-12-25T01:28:25.790020+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Raging Surf Set Officially Revealed | PokeGuardian | The Latest Pokémon TCG News and Updates Daily"
+    },
+    "eabada9e2e7b8924a12002f258879b4187283c28": {
+      "norm_title": "base set charizard reprint confirmed for pok mon tcg s 30th celebration expansion",
+      "seen_at": "2026-12-25T01:28:24.162828+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Base Set Charizard Reprint Confirmed for Pokémon TCG’s “30th Celebration” Expansion"
+    },
+    "eb18427b56c9b573171d6d1be573b7200e89e510": {
+      "norm_title": "s5 rapid strike master single strike master pokemon center pokemon store set revealed features korrina",
+      "seen_at": "2026-12-25T01:28:26.069587+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "S5 Rapid Strike Master / Single Strike Master Pokemon Center Pokemon Store Set Revealed, Features Korrina"
+    },
+    "ec003fbd79d1c2e667aef27cf282f6e825ee12aa": {
+      "norm_title": "mega evolution tcg stacking tins revealed for march",
+      "seen_at": "2026-12-25T01:28:24.956506+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Mega Evolution TCG Stacking Tins Revealed for March!"
+    },
+    "ec8d2a4865de8a209a528c81960318c7e30b111e": {
+      "norm_title": "one of pok mon s strongest cards gets a reprint in 30th celebration",
+      "seen_at": "2026-12-25T01:28:24.098238+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "One of Pokémon’s Strongest Cards Gets a Reprint in 30th Celebration"
+    },
+    "eca50e1d1196ee08a50c45e0f0ebb5b23953094c": {
+      "norm_title": "target pok mon tcg restock today 30th anniversary etbs and pitch black bundles at msrp",
+      "seen_at": "2026-12-25T01:28:24.051025+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Target Pokémon TCG Restock Today: 30th Anniversary ETBs and Pitch Black Bundles at MSRP"
+    },
+    "ecfc407c71d46cac891eead3a4f2dd92c018053e": {
+      "norm_title": "the pok mon tcg prismatic evolutions elite trainer box is under 150 at amazon ahead of black friday",
+      "seen_at": "2026-12-25T01:28:24.532092+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The Pokémon TCG Prismatic Evolutions Elite Trainer Box is under $150 at Amazon ahead of Black Friday"
+    },
+    "ed219bf54cb0ed4359375365179c3c215f2ecc49": {
+      "norm_title": "surging sparks and shining fates bundles lead today s amazon pok mon tcg restocks",
+      "seen_at": "2026-12-25T01:28:24.245186+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Surging Sparks and Shining Fates Bundles Lead Today's Amazon Pokémon TCG Restocks"
+    },
+    "f122587b87d4c71a36d0d95afc251db28ce25604": {
+      "norm_title": "sword shield astral radiance full digital set list revealed",
+      "seen_at": "2026-12-25T01:28:27.032011+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Sword & Shield - Astral Radiance Full Digital Set List Revealed"
+    },
+    "f324a5f59a8e36976deeb0a584f531fa58bcad36": {
+      "norm_title": "mega lucario z ex premium collection revealed",
+      "seen_at": "2026-12-25T01:28:24.473974+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Mega Lucario Z ex Premium Collection Revealed"
+    },
+    "f4d5f34de91294baee4e02774bbf98b5bd128248": {
+      "norm_title": "celebration collection set name trademarked for the pokemon tcg",
+      "seen_at": "2026-12-25T01:28:25.119872+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "\"Celebration Collection\" Set Name Trademarked for the Pokemon TCG!"
+    },
+    "f566a5387704ee8fe99067173f517f13a1bb3371": {
+      "norm_title": "pokemon day 2027 collection revealed pokeguardian the latest pok mon tcg news and updates daily",
+      "seen_at": "2026-12-25T01:28:26.104823+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Day 2027 Collection Revealed | PokeGuardian | The Latest Pokémon TCG News and Updates Daily"
+    },
+    "f5d47b104a3b548085f6166e23064437369e069e": {
+      "norm_title": "the rare pok mon tcg ascended heroes elite trainer box is at a record low black friday price save 75",
+      "seen_at": "2026-12-25T01:28:24.449684+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "The rare Pokémon TCG Ascended Heroes Elite Trainer Box is at a record-low Black Friday price — save $75"
+    },
+    "f678b235fb6863d2b0d5a19ead1713334b497f8c": {
+      "norm_title": "two pokemon tcg restocks are live on amazon catch em before they re gone",
+      "seen_at": "2026-12-25T01:28:24.075893+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Two Pokemon TCG Restocks Are Live On Amazon—Catch ‘Em Before They’re Gone"
+    },
+    "f6ee654fce13bac19d2c3bd0b75125b6f7bf9c9c": {
+      "norm_title": "pok mon tcg prismatic evolutions super premium collection restocked at amazon",
+      "seen_at": "2026-12-25T01:28:24.138434+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Pokémon TCG Prismatic Evolutions Super-Premium Collection Restocked at Amazon"
+    },
+    "f95c0e37b8f6e527fccab649f3aa01a898642c71": {
+      "norm_title": "reprints of classic pokemon cards teased for pokemon tcg 30th anniversary set",
+      "seen_at": "2026-12-25T01:28:24.121085+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "Reprints of Classic Pokemon Cards Teased for Pokemon TCG 30th Anniversary Set"
+    },
+    "f96c4275ce84ebf0fd9f356565d07b6bc507a5cc": {
+      "norm_title": "pokemon card game december 2022 merchandise revealed",
+      "seen_at": "2026-12-25T01:28:26.946875+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "Pokemon Card Game December 2022 Merchandise Revealed"
+    },
+    "f9ace68525c148b29faf15709b80c1b5ed5f961e": {
+      "norm_title": "delta reign booster box restocks on amazon near market price",
+      "seen_at": "2026-12-25T01:28:24.364184+00:00",
+      "source": "Google News EN - New Sets & Pokemon Center",
+      "title": "Delta Reign Booster Box Restocks on Amazon Near Market Price"
+    },
+    "fc6926a48c451d64fa9a7dd82d2e16a4b3b91a23": {
+      "norm_title": "kyogre groudon zacian and zamazenta revealed from 30th celebration",
+      "seen_at": "2026-12-25T01:28:25.160295+00:00",
+      "source": "PokeBeach (Google News RSS)",
+      "title": "Kyogre, Groudon, Zacian, and Zamazenta Revealed from \"30th Celebration!\""
+    },
+    "fdc4b7ef1a0e9499a979cbc581430464f3be533e": {
+      "norm_title": "pok mon tcg release dates upcoming english and japanese sets",
+      "seen_at": "2026-12-25T01:28:27.302711+00:00",
+      "source": "Poke-Collect Blog",
+      "title": "Pokémon TCG Release Dates: Upcoming English and Japanese Sets"
+    },
     "fe294f73cb36f12f83e3eacf4b5adb93b9dd294c": {
       "norm_title": "snag the pok mon tcg 30th celebration elite trainer box for 145 at amazon close to market price",
       "seen_at": "2026-12-25T00:17:02.804412+00:00",
       "source": "Google News EN - New Sets & Pokemon Center",
       "title": "Snag the Pokémon TCG 30th Celebration Elite Trainer Box for $145 at Amazon, close to market price"
+    },
+    "fe77bec079a03c2fe32ce37d0c5ef76f4dbde8e6": {
+      "norm_title": "september 2022 set sword shield lost origin officially revealed",
+      "seen_at": "2026-12-25T01:28:26.904383+00:00",
+      "source": "PokeGuardian (Google News RSS)",
+      "title": "September 2022 Set Sword & Shield - Lost Origin Officially Revealed"
+    },
+    "fff00a30d159eacb5e66b44fcb39469b7db2678f": {
+      "norm_title": "the pok mon card that thrashed the van gogh museum is getting a reprint",
+      "seen_at": "2026-12-25T01:28:24.304783+00:00",
+      "source": "Google News EN - Reprints & Allocations",
+      "title": "The Pokémon card that thrashed the Van Gogh Museum is getting a reprint"
     }
   }
 }
