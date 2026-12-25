@@ -54,13 +54,13 @@ _JP_SET_MARKERS = (
 
 # Wyrażenia regularne do wykrywania języka produktu/newsa
 _LANG_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("CN", re.compile(r"\b(simplified chinese|traditional chinese|chinese|s-chinese|t-chinese|s-chinesisch|t-chinesisch|chinesisch|s-ch|t-ch|s-chn|t-chn|chn|gem pack|cbb\d*|cs\d+[a-z]?|151c)\b|\[s-chn\]|\[t-chn\]", re.I)),
-    ("KR", re.compile(r"\b(korean|korea|kr ver|kr edition|kor)\b|\[kr\]|\(kr\)", re.I)),
-    ("DE", re.compile(r"\[de\]|\(de\)|\b(deutsch|german|figuren-kollektion|top-trainer-box|sammelbox|tins deutsch|display de|verpackung de)\b", re.I)),
-    ("FR", re.compile(r"\[fr\]|\(fr\)|\b(français|francais|french|coffret|etb fr)\b", re.I)),
-    ("IT", re.compile(r"\[it\]|\(it\)|\b(italiano|italian)\b", re.I)),
-    ("ES", re.compile(r"\[es\]|\(es\)|\b(español|espanol|spanish)\b", re.I)),
-    ("JP", re.compile(r"\[jpn?\]|\(jpn?\)|\b(japanese|japanes|japan import|jp ver|jp edition|jp|jpn|jap)\b", re.I)),
+    ("CN", re.compile(r"\b(simplified chinese|traditional chinese|chinese|chińsk\w*|s-chinese|t-chinese|s-chinesisch|t-chinesisch|chinesisch|s-ch|t-ch|s-chn|t-chn|chn|gem pack|cbb\d*|cs\d+[a-z]?|151c)\b|\[s-chn\]|\[t-chn\]", re.I)),
+    ("KR", re.compile(r"\b(korean|korea|koreańsk\w*|kr ver|kr edition|kor)\b|\[kr\]|\(kr\)", re.I)),
+    ("DE", re.compile(r"\[de\]|\(de\)|\b(deutsch|niemieck\w*|german|figuren-kollektion|top-trainer-box|ultra-premium-kollektion|kollektion|mega-entwicklungen|30 jahre|sammelbox|tins deutsch|display de|verpackung de)\b|\b(?:bundle|box|display|etb|tag|nacht)\s+de\b|\sde$", re.I)),
+    ("FR", re.compile(r"\[fr\]|\(fr\)|\b(français|francais|french|francusk\w*|coffret|etb fr)\b", re.I)),
+    ("IT", re.compile(r"\[it\]|\(it\)|\b(italiano|italian|włosk\w*)\b", re.I)),
+    ("ES", re.compile(r"\[es\]|\(es\)|\b(español|espanol|spanish|hiszpańsk\w*)\b", re.I)),
+    ("JP", re.compile(r"\[jpn?\]|\(jpn?\)|\b(japanese|japanes|japońsk\w*|japan import|jp ver|jp edition|jp|jpn|jap)\b", re.I)),
 ]
 
 # Słowa potwierdzające, że artykuł z ogólnego feedu dotyczy karcianki Pokémon TCG
@@ -73,6 +73,12 @@ _TCG_CONTEXT_RE = re.compile(
 _SET_151_RE = re.compile(r"(?<![\d$#€£])151(?![\d/])")
 _NON_ALNUM_RE = re.compile(r"[^a-z0-9ąćęłńóśźż ]+")
 _WS_RE = re.compile(r"\s+")
+
+# Wykrywanie ekskluzywnych wydań Pokémon Center (najwyższy priorytet kolekcjonerski)
+_PC_EXCLUSIVE_RE = re.compile(
+    r"\b(pokemon center|pokémon center|pc etb|pc exclusive|pokemon center exclusive)\b",
+    re.I,
+)
 
 # Krótkie tokeny wymagające dopasowania na granicach słów
 _SHORT_BOUNDARY_KEYWORDS = {"etb", "upc", "spc", "tin", "case", "psa ", "bgs ", "cgc "}
@@ -87,6 +93,7 @@ class Alert:
     title: str
     url: str
     priority: bool = False
+    is_pokemon_center: bool = False
     matched_set: str | None = None
     language: str = "EN"
     source_name: str = ""
@@ -96,6 +103,11 @@ class Alert:
     available: bool | None = None
     publisher: str | None = None
     published_at: datetime | None = None
+
+
+def is_pokemon_center_exclusive(text: str) -> bool:
+    """Sprawdza, czy tekst dotyczy ekskluzywnego wydania Pokémon Center (np. PC ETB)."""
+    return bool(text and _PC_EXCLUSIVE_RE.search(text))
 
 
 def _keyword_matches(text_lower: str, keyword: str) -> bool:
@@ -244,24 +256,27 @@ def is_duplicate_news(
 def classify_news_item(
     item: NewsItem,
     config: dict[str, Any],
-) -> tuple[str | None, str | None, str]:
+) -> tuple[str | None, str | None, str, bool]:
     """Kategoryzuje artykuł RSS jako reprint, zapowiedź nowego produktu lub odrzuca.
 
-    Zwraca: (alert_type | None, matched_priority_set | None, detected_language).
+    Zwraca: (alert_type | None, matched_priority_set | None, detected_language, is_pokemon_center).
     """
     priority_sets = config.get("priority_sets", [])
     exclude_kw = config.get("exclude_keywords", [])
+    news_exclude_kw = config.get("news_exclude_keywords", [])
     reprint_kw = config.get("reprint_keywords", [])
     new_prod_kw = config.get("new_product_news_keywords", [])
 
     # Analizujemy czysty tytuł (po odcięciu wydawcy w Google News) oraz ewentualny krótki opis
     text_title_lower = item.title.lower()
+    text_title_pub_lower = f"{item.title} {item.publisher}".lower()
     text_full = f"{item.title} {item.summary}".strip()
     text_full_lower = text_full.lower()
 
-    # Twarde wykluczenie śmieci i mobilnego Pokémon TCG Pocket
-    if _any_keyword_matches(text_title_lower, ("tcg pocket", "pokemon pocket")):
-        return None, None, item.lang
+    # Twarde wykluczenie spamu sprzedażowego z USA (Amazon/Walmart/Mashable) i TCG Pocket
+    if _any_keyword_matches(text_title_pub_lower, news_exclude_kw):
+        return None, None, item.lang, False
+
     if _any_keyword_matches(text_title_lower, exclude_kw):
         # Nie odrzucamy newsów o "binder collection" lub "display case" tylko po jednym słowie,
         # ale twarde single/graded/pocket/mystery zawsze wylatują
@@ -282,16 +297,18 @@ def classify_news_item(
             "pokemon pocket",
         )
         if _any_keyword_matches(text_title_lower, list(hard_news_excludes)):
-            return None, None, item.lang
+            return None, None, item.lang, False
 
     # Ogólne feedy (np. Dexerto) wymagają kontekstu karcianki TCG
     if item.require_tcg_context and not _TCG_CONTEXT_RE.search(text_full_lower):
-        return None, None, item.lang
+        return None, None, item.lang, False
 
     # Wykrycie języka na podstawie tytułu (np. wykluczenie chińskich/niemieckich exclusive)
     detected_lang = detect_language(item.title, default_lang=item.lang)
     if not is_language_enabled(detected_lang, config, is_news=True):
-        return None, None, detected_lang
+        return None, None, detected_lang, False
+
+    is_pc = is_pokemon_center_exclusive(item.title)
 
     alert_type: str | None = None
     if _any_keyword_matches(text_title_lower, reprint_kw) or _any_keyword_matches(
@@ -302,12 +319,15 @@ def classify_news_item(
         text_full_lower, new_prod_kw
     ):
         alert_type = ALERT_NEW_PRODUCT_NEWS
+    elif is_pc:
+        # News o Pokémon Center ETB / exclusive zawsze łapiemy jako priorytetową zapowiedź
+        alert_type = ALERT_NEW_PRODUCT_NEWS
 
     if alert_type is None:
-        return None, None, detected_lang
+        return None, None, detected_lang, False
 
     matched_set = match_priority_set(item.title, priority_sets)
-    return alert_type, matched_set, detected_lang
+    return alert_type, matched_set, detected_lang, is_pc
 
 
 def _is_recent(published_at: datetime | None, max_age_hours: int, now_utc: datetime) -> bool:
@@ -319,9 +339,10 @@ def _is_recent(published_at: datetime | None, max_age_hours: int, now_utc: datet
 
 
 def _sort_alerts(alerts: list[Alert]) -> list[Alert]:
-    """Sortuje alerty: najpierw priorytetowe sety, potem według wagi kategorii."""
+    """Sortuje alerty: najpierw Pokémon Center, potem priorytetowe sety i waga kategorii."""
     alerts.sort(
         key=lambda a: (
+            0 if a.is_pokemon_center else 1,
             0 if a.priority else 1,
             ALERT_SORT_ORDER.get(a.alert_type, 99),
             a.source_name.lower(),
@@ -343,7 +364,7 @@ def analyze_cycle(
     W trybie `dry_run=True` nie modyfikuje obiektu `state`.
     """
     now_utc = datetime.now(timezone.utc)
-    max_age_hours = int(config.get("rss_max_age_hours_initial", 48))
+    max_age_hours = int(config.get("rss_max_age_hours", config.get("rss_max_age_hours_initial", 48)))
     sim_threshold = float(config.get("news_similarity_threshold", 0.72))
     silent_first_run = bool(config.get("silent_first_run", True))
 
@@ -375,14 +396,15 @@ def analyze_cycle(
             continue
 
         for item in rss_res.items:
-            # Przy pierwszym uruchomieniu i w --dry-run ograniczamy się do świeżych newsów (48h)
-            if (is_first_run or dry_run) and not _is_recent(item.published_at, max_age_hours, now_utc):
+            # ZAWSZE odrzucamy stare artykuły (starsze niż rss_max_age_hours, domyślnie 48h),
+            # aby historyczne wyniki wyszukiwania Google News (np. z 2022 r.) nigdy nie wywołały alertów.
+            if not _is_recent(item.published_at, max_age_hours, now_utc):
                 continue
 
             if not dry_run and item.news_id in seen_news:
                 continue
 
-            alert_type, matched_set, detected_lang = classify_news_item(item, config)
+            alert_type, matched_set, detected_lang, is_pc = classify_news_item(item, config)
             if alert_type is None:
                 continue
 
@@ -418,7 +440,8 @@ def analyze_cycle(
                     badge=ALERT_BADGES[alert_type],
                     title=item.title,
                     url=item.url,
-                    priority=bool(matched_set),
+                    priority=bool(matched_set) or is_pc,
+                    is_pokemon_center=is_pc,
                     matched_set=matched_set,
                     language=detected_lang,
                     source_name=item.source_name,
@@ -438,6 +461,8 @@ def analyze_cycle(
             if not ok_sealed:
                 continue
 
+            is_pc = is_pokemon_center_exclusive(product.title)
+
             if dry_run:
                 sealed_snapshot.append(
                     {
@@ -449,7 +474,8 @@ def analyze_cycle(
                         "currency": product.currency,
                         "language": lang,
                         "matched_set": matched_set,
-                        "priority": bool(matched_set),
+                        "is_pokemon_center": is_pc,
+                        "priority": bool(matched_set) or is_pc,
                         "url": product.url,
                     }
                 )
@@ -467,6 +493,7 @@ def analyze_cycle(
                     "currency": product.currency,
                     "url": product.url,
                     "matched_set": matched_set,
+                    "is_pokemon_center": is_pc,
                     "language": lang,
                     "last_seen": now_iso,
                 }
@@ -484,7 +511,8 @@ def analyze_cycle(
                         badge=ALERT_BADGES[alert_type],
                         title=product.title,
                         url=product.url,
-                        priority=bool(matched_set),
+                        priority=bool(matched_set) or is_pc,
+                        is_pokemon_center=is_pc,
                         matched_set=matched_set,
                         language=lang,
                         source_name=product.store_name,
@@ -496,8 +524,8 @@ def analyze_cycle(
                 )
             else:
                 was_available = bool(prev.get("available", False))
-                # Restock zgłaszamy tylko wtedy, gdy produkt z priority_sets wrócił na stan
-                if not was_available and product.available and matched_set:
+                # Restock zgłaszamy dla produktów z priority_sets LUB ekskluzywów Pokémon Center
+                if not was_available and product.available and (matched_set or is_pc):
                     alerts.append(
                         Alert(
                             alert_type=ALERT_RESTOCK,
@@ -505,6 +533,7 @@ def analyze_cycle(
                             title=product.title,
                             url=product.url,
                             priority=True,
+                            is_pokemon_center=is_pc,
                             matched_set=matched_set,
                             language=lang,
                             source_name=product.store_name,

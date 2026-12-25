@@ -55,7 +55,9 @@ def format_telegram_html(alert: Alert) -> str:
     """Buduje czytelną wiadomość HTML na Telegram z pełnym escapowaniem znaków."""
     lines: list[str] = []
 
-    if alert.priority:
+    if alert.is_pokemon_center:
+        lines.append("💎 <b>POKÉMON CENTER EXCLUSIVE</b>")
+    elif alert.priority:
         lines.append("🔥 <b>PRIORYTETOWY SET</b>")
 
     lines.append(f"<b>{html.escape(alert.badge)}</b>")
@@ -126,9 +128,11 @@ def send_telegram_message(html_text: str, timeout: int = 15) -> bool:
     return False
 
 
-def _ntfy_tags(alert_type: str, priority: bool) -> list[str]:
+def _ntfy_tags(alert_type: str, priority: bool, is_pokemon_center: bool = False) -> list[str]:
     tags: list[str] = []
-    if priority:
+    if is_pokemon_center:
+        tags.append("gem")
+    elif priority:
         tags.append("fire")
     mapping = {
         ALERT_REPRINT: "loudspeaker",
@@ -161,12 +165,13 @@ def send_ntfy_alert(alert: Alert, timeout: int = 15) -> bool:
     else:
         lines.append(f"Źródło: {alert.publisher or alert.source_name}")
 
+    prefix = "💎 " if alert.is_pokemon_center else ("🔥 " if alert.priority else "")
     payload: dict[str, Any] = {
         "topic": topic,
-        "title": f"{'🔥 ' if alert.priority else ''}{alert.badge}",
+        "title": f"{prefix}{alert.badge}",
         "message": "\n".join(lines),
-        "priority": 4 if alert.priority else 3,
-        "tags": _ntfy_tags(alert.alert_type, alert.priority),
+        "priority": 5 if alert.is_pokemon_center else (4 if alert.priority else 3),
+        "tags": _ntfy_tags(alert.alert_type, alert.priority, alert.is_pokemon_center),
     }
     if alert.url:
         payload["click"] = alert.url

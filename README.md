@@ -1,10 +1,10 @@
 # pokemon-radar-bot
 
 Modułowy, w 100% darmowy bot w Pythonie monitorujący 24/7:
-1. **🖨️ REPRINT / DODRUK / ALOKACJA** — newsy o dodrukach, nowych falach alokacji (`wave 2`, `wave 3`, `restock wave`) i wznowieniach setów Pokémon TCG (wyróżnienie 🔥 dla setów z `priority_sets`).
-2. **📰 ZAPOWIEDŹ NOWEGO SETU / PRODUKTU** — świeże zapowiedzi nowych setów, ETB, Ultra-Premium Collection i ekskluzywów Pokémon Center.
-3. **🆕 NOWY PRODUKT / PRE-ORDER** oraz **👀 PRE-DROP (CHWILOWO BRAK)** — nowe produkty sealed pojawiające się w otwartych sklepach TCG na Shopify (PL, EU, UK, US, CA).
-4. **♻️ RESTOCK** — powrót na stan (`available: False → True`) produktu sealed z listy `priority_sets`.
+1. **🖨️ REPRINT / DODRUK / ALOKACJA** — świeże newsy (max 48h) o dodrukach, nowych falach alokacji (`wave 2`, `wave 3`, `restock wave`) i wznowieniach setów Pokémon TCG (wyróżnienie 🔥 dla setów z `priority_sets`).
+2. **📰 ZAPOWIEDŹ NOWEGO SETU / PRODUKTU** — świeże zapowiedzi nowych setów, ETB, Ultra-Premium Collection i **💎 ekskluzywów Pokémon Center**.
+3. **🆕 NOWY PRODUKT / PRE-ORDER** oraz **👀 PRE-DROP (CHWILOWO BRAK)** — nowe produkty sealed o potencjale inwestycyjnym (Booster Box, Display, ETB, Pokémon Center ETB, UPC, SPC, Booster Bundle, Case) w otwartych sklepach TCG z **PL, EU i UK**.
+4. **♻️ RESTOCK** — powrót na stan (`available: False → True`) produktu sealed z listy `priority_sets` lub wydania **Pokémon Center Exclusive**.
 
 Powiadomienia trafiają natychmiast na **Telegram** (HTML) oraz opcjonalnie na **ntfy.sh** (JSON).
 
@@ -15,7 +15,7 @@ Powiadomienia trafiają natychmiast na **Telegram** (HTML) oraz opcjonalnie na *
 - `config.json` — cała konfiguracja w jednym miejscu (źródła RSS, sklepy Shopify, słowa kluczowe, priorytetowe sety, przełączniki języków `EN`/`JP` i kanałów powiadomień).
 - `sources_rss.py` — równoległe pobieranie i parsowanie kanałów RSS 2.0 / Atom (z odcinaniem nazwy wydawcy po ostatnim ` - ` w Google News RSS oraz obsługą `ETag / If-None-Match`).
 - `sources_shopify.py` — równoległe pobieranie `/products.json?limit=50` ze zweryfikowanych sklepów Shopify bez blokad anty-botowych, z cache `ETag / 304`.
-- `analyzer.py` — filtrowanie wyłącznie produktów **sealed** (twarde wykluczenie singli, graded, akcesoriów, TCG Pocket i niechcianych języków), dopasowywanie setów priorytetowych, deduplikacja podobnych tytułów newsów oraz cichy pierwszy przebieg (`silent_first_run: true`).
+- `analyzer.py` — filtrowanie wyłącznie produktów **sealed** o najwyższym potencjale (wykluczenie singli, graded, akcesoriów, blasterów/tinów, Rip & Ship, spamu z USA/Amazon/Walmart, TCG Pocket i niechcianych języków), priorytet VIP **💎 Pokémon Center Exclusive**, rygorystyczny filtr świeżości newsów (`rss_max_age_hours`: 48h na każdym przebiegu), deduplikacja podobnych tytułów newsów oraz cichy pierwszy przebieg (`silent_first_run: true`).
 - `notifier.py` — formatowanie i wysyłka alertów HTML na Telegram oraz JSON na ntfy.sh + jednorazowy alert awaryjny po 3 kolejnych całkowicie nieudanych przebiegach.
 - `storage.py` — atomowa obsługa pliku `state.json`.
 - `main.py` — CLI (`--dry-run`, `--test-notify`, `--watch --interval 60`).

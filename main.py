@@ -80,7 +80,7 @@ def _print_dry_run_report(
     if not news_alerts:
         print("(Brak świeżych newsów spełniających filtry w ostatnich 48h)")
     for a in news_alerts[:25]:
-        prio = " [PRIORYTET]" if a.priority else ""
+        prio = " [PC EXCLUSIVE]" if a.is_pokemon_center else (" [PRIORYTET]" if a.priority else "")
         set_txt = f" | set={a.matched_set}" if a.matched_set else ""
         pub = a.publisher or a.source_name
         print(f"- {a.badge}{prio} [{a.language}{set_txt}] {a.title}")
@@ -94,12 +94,19 @@ def _print_dry_run_report(
     print(f"\n=== PRZYKŁADOWE PRODUKTY SEALED ZE SKLEPÓW (łącznie po filtrach: {len(snapshot)}) ===")
     for store_name in sorted(by_store.keys()):
         items = by_store[store_name]
-        # Priorytetowe sety oraz dostępne produkty pokazujemy w pierwszej kolejności
-        items.sort(key=lambda x: (0 if x["priority"] else 1, 0 if x["available"] else 1, x["title"]))
+        # Pokémon Center Exclusive, priorytetowe sety oraz dostępne produkty w pierwszej kolejności
+        items.sort(
+            key=lambda x: (
+                0 if x.get("is_pokemon_center") else 1,
+                0 if x["priority"] else 1,
+                0 if x["available"] else 1,
+                x["title"],
+            )
+        )
         avail_cnt = sum(1 for x in items if x["available"])
         print(f"\n* {store_name} ({items[0]['region']}) — sealed={len(items)}, dostępne={avail_cnt}")
-        for prod in items[:3]:
-            prio = "🔥 " if prod["priority"] else ""
+        for prod in items[:5]:
+            prio = "💎 PC EXCLUSIVE " if prod.get("is_pokemon_center") else ("🔥 " if prod["priority"] else "")
             status = "IN STOCK" if prod["available"] else "OOS/PRE-DROP"
             price = f"{prod['price']:.2f} {prod['currency']}" if prod["price"] is not None else "brak ceny"
             print(f"  - {prio}[{prod['language']}] [{status}] {prod['title']} — {price}")
@@ -175,13 +182,23 @@ def run_cycle(
         return analysis
 
     alerts: list[Alert] = analysis["alerts"]
+    max_alerts = int(config.get("max_alerts_per_cycle", 15))
+    alerts_to_send = alerts[:max_alerts]
+    dropped_count = max(0, len(alerts) - len(alerts_to_send))
+
     sent_count = 0
-    for alert in alerts:
+    for alert in alerts_to_send:
         print(f"[ALERT] {alert.badge} | {alert.title} ({alert.source_name})")
         if send_alert(alert, config):
             sent_count += 1
         # Delikatna pauza, żeby nie uderzyć w rate-limit Telegrama przy dużym dropie
         time.sleep(0.25)
+
+    if dropped_count > 0:
+        print(
+            f"[LIMIT] Przycięto {dropped_count} mniej priorytetowych alertów "
+            f"(limit max_alerts_per_cycle={max_alerts})."
+        )
 
     print(
         f"[CYKL] Źródła OK: {ok_sources}/{total_sources} (HTTP 304: {not_modified_count}) | "
