@@ -112,6 +112,7 @@ class Alert:
     cm_note: str | None = None
     cm_url: str | None = None
     ai_analysis: str | None = None
+    ai_model: str | None = None
     market_ctx: dict[str, Any] | None = None
 
 

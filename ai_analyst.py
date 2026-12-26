@@ -15,10 +15,12 @@ import requests
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 DEFAULT_MODELS = [
-    "gemini-flash-lite-latest",
+    "gemini-4-helium",
+    "gemini-helium",
+    "gemini-3-flash-preview",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-3-flash-preview",
+    "gemini-flash-lite-latest",
 ]
 
 _MD_CLEAN_RE = re.compile(r"[*`]+")
@@ -124,24 +126,27 @@ def _extract_response_text(payload: dict[str, Any]) -> str:
     return cleaned
 
 
-def analyze_product_with_ai(
+def analyze_product_with_ai_meta(
     product_ctx: dict[str, Any],
     config: dict[str, Any],
-) -> str | None:
-    """Wywołuje Gemini API z fallbackiem modeli; w razie błędu zwraca None (nie blokuje alertu)."""
+) -> tuple[str | None, str | None]:
+    """Wywołuje Gemini API od najmocniejszego darmowego modelu do rezerwowych.
+
+    Zwraca krotkę `(tekst_analizy | None, nazwa_użytego_modelu | None)`.
+    """
     if not bool(config.get("ai_analysis_enabled", True)):
-        return None
+        return None, None
 
     api_key = get_gemini_api_key()
     if not api_key:
-        return None
+        return None, None
 
     models = config.get("ai_models") or DEFAULT_MODELS
     if not isinstance(models, list) or not models:
         models = DEFAULT_MODELS
 
-    use_search = bool(config.get("ai_use_google_search", True))
-    timeout = int(config.get("ai_timeout_seconds", 15))
+    use_search = bool(config.get("ai_use_google_search", False))
+    timeout = int(config.get("ai_timeout_seconds", 18))
     prompt = build_market_prompt(product_ctx)
 
     headers = {
@@ -155,15 +160,24 @@ def analyze_product_with_ai(
             continue
         url = f"{GEMINI_API_BASE}/{model}:generateContent"
 
-        # Najpierw próbujemy z Google Search grounding (jeśli włączone), przy HTTP 400 ponawiamy bez narzędzi
-        tool_attempts = [True, False] if use_search else [False]
-        for with_search in tool_attempts:
+        # Dla modeli z reasoning ustawiamy thinkingBudget=0 (szybka odpowiedź ~2-3s bez ucinania tekstu)
+        # i przy HTTP 400 automatycznie ponawiamy bez thinkingConfig / bez google_search
+        attempts: list[tuple[bool, bool]] = []
+        if use_search:
+            attempts.append((True, True))
+        attempts.append((False, True))
+        attempts.append((False, False))
+
+        for with_search, with_thinking_zero in attempts:
+            gen_cfg: dict[str, Any] = {
+                "temperature": 0.2,
+                "maxOutputTokens": 1200,
+            }
+            if with_thinking_zero:
+                gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
             body: dict[str, Any] = {
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {
-                    "temperature": 0.2,
-                    "maxOutputTokens": 1500,
-                },
+                "generationConfig": gen_cfg,
             }
             if with_search:
                 body["tools"] = [{"google_search": {}}]
@@ -181,11 +195,11 @@ def analyze_product_with_ai(
                 except ValueError:
                     text = ""
                 if text:
-                    return text
+                    return text, model
                 break
 
-            if resp.status_code == 400 and with_search:
-                # Część modeli darmowych nie obsługuje narzędzia google_search — ponawiamy bez niego
+            if resp.status_code == 400 and (with_search or with_thinking_zero):
+                # Model nie wspiera danego parametru — próbujemy kolejną prostszą kombinację
                 continue
 
             if resp.status_code in (429, 404, 503):
@@ -193,6 +207,15 @@ def analyze_product_with_ai(
                 break
 
             print(f"[AI] Błąd HTTP {resp.status_code} ({model}): {resp.text[:180]}")
-            return None
+            return None, None
 
-    return None
+    return None, None
+
+
+def analyze_product_with_ai(
+    product_ctx: dict[str, Any],
+    config: dict[str, Any],
+) -> str | None:
+    """Wrapper wstecznie kompatybilny zwracający wyłącznie tekst analizy."""
+    text, _ = analyze_product_with_ai_meta(product_ctx, config)
+    return text

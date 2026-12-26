@@ -13,7 +13,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from ai_analyst import analyze_product_with_ai, get_gemini_api_key
+from ai_analyst import analyze_product_with_ai_meta, get_gemini_api_key
 from analyzer import (
     Alert,
     _any_keyword_matches,
@@ -288,7 +288,7 @@ def run_cycle(
             and config.get("ai_analysis_enabled", True)
             and get_gemini_api_key()
         ):
-            alert.ai_analysis = analyze_product_with_ai(alert.market_ctx, config)
+            alert.ai_analysis, alert.ai_model = analyze_product_with_ai_meta(alert.market_ctx, config)
             ai_calls_used += 1
         print(f"[ALERT] {alert.badge} | {alert.title} ({alert.source_name})")
         if send_alert(alert, config):
@@ -556,11 +556,12 @@ def run_ai_print(ctx: dict[str, Any], config: dict[str, Any]) -> bool:
     if not get_gemini_api_key():
         print("\n[AI] Brak GEMINI_API_KEY w pliku .env.")
         return False
-    print(f"\n🤖 ANALIZA AI (Gemini) dla: {ctx.get('title')}...")
-    text = analyze_product_with_ai(ctx, config)
+    print(f"\n🤖 ANALIZA AI dla: {ctx.get('title')}...")
+    text, model_used = analyze_product_with_ai_meta(ctx, config)
     if not text:
         print("[AI] Nie udało się uzyskać odpowiedzi z Gemini API.")
         return False
+    print(f"[Model: {model_used}]")
     print(text)
     return True
 
