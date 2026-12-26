@@ -23,8 +23,11 @@ from analyzer import (
     is_pokemon_product,
     is_sealed_product,
     match_priority_set,
+    product_demand_signature,
+    to_pln,
 )
 from notifier import send_alert, send_failure_alert, send_test_notification
+from sources_cardmarket import load_cardmarket_index
 from sources_pl_shops import fetch_all_pl_shops
 from sources_rss import RssFetchResult, fetch_all_rss
 from sources_shopify import ShopifyFetchResult, fetch_all_shopify
@@ -136,15 +139,21 @@ def _print_dry_run_report(
 
     cheapest = analysis.get("cheapest_by_sig", [])
     if cheapest:
-        print("\n🏆 NAJTAŃSZE DOSTĘPNE OFERTY DLA S-TIER SETÓW (porównanie 171 sklepów):")
+        print("\n🏆 NAJTAŃSZE DOSTĘPNE OFERTY DLA S-TIER SETÓW (porównanie 171 sklepów + Cardmarket):")
         for c in cheapest[:12]:
             badge = "💎 PC " if c["is_pc"] else "🔥 "
             p_txt = f"{c['price']:.2f} {c['currency']}"
             if str(c["currency"]).upper() != "PLN":
                 p_txt += f" (~{c['approx_pln']:.0f} PLN)"
+            cm_txt = ""
+            if c.get("cm_trend_eur") is not None and c.get("cm_trend_pln") is not None:
+                cm_txt = (
+                    f" | CM trend: {c['cm_trend_eur']:.0f}€ (~{c['cm_trend_pln']:.0f} PLN, "
+                    f"{c['cm_diff_pct']:+.0f}%)"
+                )
             print(
                 f"  - {badge}{p_txt} | [{c['region']}] {c['store_name']} "
-                f"(sklepy: {c['stores_count']}) | {c['title']}"
+                f"(sklepy: {c['stores_count']}){cm_txt} | {c['title']}"
             )
 
     # Pokazujemy przykładowe sklepy z największą liczbą / priorytetem (bez zalewania konsoli)
@@ -183,6 +192,7 @@ def run_cycle(
     state: dict[str, Any],
     etag_cache: dict[str, str],
     pl_shops: list[dict[str, Any]] | None = None,
+    cardmarket_index: dict[str, dict[str, Any]] | None = None,
     dry_run: bool = False,
     use_etag: bool = True,
 ) -> dict[str, Any]:
@@ -223,6 +233,7 @@ def run_cycle(
         state=state,
         config=config,
         dry_run=dry_run,
+        cardmarket_index=cardmarket_index,
     )
 
     if dry_run:
@@ -285,7 +296,8 @@ def run_cycle(
         f"Alerty: {len(alerts)} (wysłano: {sent_count}) | "
         f"Pominięte duplikaty newsów: {analysis['deduped_news_count']} | "
         f"Pominięte droższe (inne sklepy: {analysis.get('skipped_more_expensive_store', 0)}, "
-        f"historia: {analysis.get('skipped_more_expensive_history', 0)})"
+        f"historia: {analysis.get('skipped_more_expensive_history', 0)}, "
+        f"Cardmarket: {analysis.get('skipped_more_expensive_cardmarket', 0)})"
     )
     return analysis
 
@@ -357,6 +369,7 @@ def run_search(
     query: str,
     only_in_stock: bool = False,
     all_formats: bool = False,
+    cardmarket_index: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Przeszukuje na żywo wszystkie 171 sklepów PL/EU/UK pod konkretną frazę."""
     clean_query = query.strip()
@@ -408,6 +421,9 @@ def run_search(
                 continue
             if only_in_stock and not prod.available:
                 continue
+            cm_idx = cardmarket_index or {}
+            sig_val = product_demand_signature(prod.title, lang)
+            cm_entry = cm_idx.get(sig_val) if sig_val else None
             seen_keys.add(dedup_key)
             matches.append(
                 {
@@ -422,6 +438,7 @@ def run_search(
                     "is_pc": is_pc,
                     "matched_set": matched_set,
                     "language": lang,
+                    "cm_entry": cm_entry,
                 }
             )
 
@@ -459,6 +476,15 @@ def run_search(
             f"[{m['region']}] {m['store_name']}"
         )
         print(f"    {m['title']}")
+        cm_e = m.get("cm_entry")
+        if cm_e and cm_e.get("trend_eur"):
+            cm_eur = float(cm_e["trend_eur"])
+            cm_pln = to_pln(cm_eur, "EUR", config) or 0.0
+            diff_txt = ""
+            if cm_pln > 0 and m["price"] is not None and m["approx_pln"] >= 80.0:
+                diff_pct = (m["approx_pln"] - cm_pln) / cm_pln * 100.0
+                diff_txt = f" ({diff_pct:+.0f}%)"
+            print(f"    📊 CM trend: {cm_eur:.0f} € (~{cm_pln:.0f} PLN){diff_txt} | {cm_e.get('search_url', '')}")
         print(f"    {m['url']}")
 
     if len(matches) > 60:
@@ -466,7 +492,11 @@ def run_search(
     return matches
 
 
-def run_interactive(config: dict[str, Any], pl_shops: list[dict[str, Any]]) -> int:
+def run_interactive(
+    config: dict[str, Any],
+    pl_shops: list[dict[str, Any]],
+    cardmarket_index: dict[str, dict[str, Any]] | None = None,
+) -> int:
     """Prosty interaktywny tryb lokalnego sprawdzania sklepów (pod szukaj.bat)."""
     shortcuts = {
         "1": "pokemon center",
@@ -501,6 +531,7 @@ def run_interactive(config: dict[str, Any], pl_shops: list[dict[str, Any]]) -> i
             query=query,
             only_in_stock=only_stock,
             all_formats=False,
+            cardmarket_index=cardmarket_index,
         )
 
 
@@ -576,9 +607,16 @@ def main() -> int:
 
     config = load_config(config_path)
     pl_shops = load_pl_shops(config, config_path)
+    cardmarket_index = (
+        load_cardmarket_index(config, config_path.parent)
+        if config.get("cardmarket_enabled", True) and not args.test_notify
+        else {}
+    )
 
     if args.interactive:
-        return run_interactive(config=config, pl_shops=pl_shops)
+        return run_interactive(
+            config=config, pl_shops=pl_shops, cardmarket_index=cardmarket_index
+        )
 
     if args.search is not None:
         run_search(
@@ -587,6 +625,7 @@ def main() -> int:
             query=args.search,
             only_in_stock=args.in_stock,
             all_formats=args.all_formats,
+            cardmarket_index=cardmarket_index,
         )
         return 0
 
@@ -601,7 +640,15 @@ def main() -> int:
 
     if args.dry_run:
         state = load_state(state_path)
-        run_cycle(config=config, state=state, etag_cache={}, pl_shops=pl_shops, dry_run=True, use_etag=False)
+        run_cycle(
+            config=config,
+            state=state,
+            etag_cache={},
+            pl_shops=pl_shops,
+            cardmarket_index=cardmarket_index,
+            dry_run=True,
+            use_etag=False,
+        )
         return 0
 
     state = load_state(state_path)
@@ -612,7 +659,15 @@ def main() -> int:
         print(f"[WATCH] Uruchomiono pętlę monitoringu co {interval}s (Ctrl+C aby zatrzymać).")
         try:
             while True:
-                run_cycle(config=config, state=state, etag_cache=etag_cache, pl_shops=pl_shops, dry_run=False, use_etag=True)
+                run_cycle(
+                    config=config,
+                    state=state,
+                    etag_cache=etag_cache,
+                    pl_shops=pl_shops,
+                    cardmarket_index=cardmarket_index,
+                    dry_run=False,
+                    use_etag=True,
+                )
                 save_state(state_path, state)
                 time.sleep(interval)
         except KeyboardInterrupt:
@@ -621,7 +676,15 @@ def main() -> int:
             return 0
 
     # Pojedynczy przebieg (idealny dla GitHub Actions / cron)
-    run_cycle(config=config, state=state, etag_cache=etag_cache, pl_shops=pl_shops, dry_run=False, use_etag=True)
+    run_cycle(
+        config=config,
+        state=state,
+        etag_cache=etag_cache,
+        pl_shops=pl_shops,
+        cardmarket_index=cardmarket_index,
+        dry_run=False,
+        use_etag=True,
+    )
     save_state(state_path, state)
     return 0
 

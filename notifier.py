@@ -74,6 +74,8 @@ def format_telegram_html(alert: Alert) -> str:
         lines.append(f"Powód: {html.escape(alert.reason)}")
     if alert.price_note:
         lines.append(f"{html.escape(alert.price_note)}")
+    if alert.cm_note:
+        lines.append(f"{html.escape(alert.cm_note)}")
 
     if alert.alert_type in (
         ALERT_NEW_STORE_PRODUCT,
@@ -95,6 +97,9 @@ def format_telegram_html(alert: Alert) -> str:
     if alert.url:
         safe_url = html.escape(alert.url, quote=True)
         lines.append(f'<a href="{safe_url}">🔗 Otwórz link</a>')
+    if alert.cm_url:
+        safe_cm_url = html.escape(alert.cm_url, quote=True)
+        lines.append(f'<a href="{safe_cm_url}">📊 Sprawdź na Cardmarket ({html.escape(alert.language)})</a>')
 
     return "\n".join(lines)
 
@@ -173,6 +178,8 @@ def send_ntfy_alert(alert: Alert, timeout: int = 15) -> bool:
         lines.append(f"Powód: {alert.reason}")
     if alert.price_note:
         lines.append(alert.price_note)
+    if alert.cm_note:
+        lines.append(alert.cm_note)
 
     if alert.alert_type in (
         ALERT_NEW_STORE_PRODUCT,

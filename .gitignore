@@ -14,6 +14,7 @@ __pycache__/
 *$py.class
 .pytest_cache/
 *.log
+cardmarket_cache.json
 
 # Pliki systemowe
 .DS_Store

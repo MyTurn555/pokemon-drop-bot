@@ -109,6 +109,8 @@ class Alert:
     published_at: datetime | None = None
     reason: str | None = None
     price_note: str | None = None
+    cm_note: str | None = None
+    cm_url: str | None = None
 
 
 _DEFAULT_RATES_PLN = {
@@ -183,15 +185,18 @@ def product_demand_signature(title: str, language: str = "EN") -> str:
     text = _NON_ALNUM_RE.sub(" ", text)
     text = _WS_RE.sub(" ", text).strip()
 
-    # Najpierw ujednolicamy frazy formatów sealed przed usunięciem słów wypełniających
+    # Najpierw ujednolicamy bardziej szczegółowe formaty (case / bundle display / PC ETB / half box)
     replacements = [
-        (r"\b(pokemon center|pc etb)\b", " pc_etb "),
+        (r"\b(pokemon center\s+(?:elite trainer box|etb)|pc etb)\b", " pc_etb "),
+        (r"\b(10x\s*elite trainer box|10\s*elite trainer box(?:es)?|6\s*booster box(?:es)?|sealed case|booster case|etb case|box case)\b", " sealed_case "),
+        (r"\b(booster bundle display|bundle display)\b", " bundle_display "),
+        (r"\b(18\s*boosters?|18\s*packs?|half booster)\b", " half_box "),
+        (r"\b(pokemon center)\b", " pokemon_center "),
         (r"\b(elite trainer box|etb)\b", " etb "),
         (r"\b(ultra premium|upc)\b", " upc "),
         (r"\b(super premium|spc)\b", " spc "),
         (r"\bbooster bundle\b", " booster_bundle "),
         (r"\b(booster display|booster box|display box|pokemon display)\b", " booster_box "),
-        (r"\b(sealed case|booster case|etb case)\b", " sealed_case "),
     ]
     for pattern, repl in replacements:
         text = re.sub(pattern, repl, text)
@@ -491,6 +496,7 @@ def analyze_cycle(
     state: dict[str, Any],
     config: dict[str, Any],
     dry_run: bool = False,
+    cardmarket_index: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Analizuje wyniki z RSS i sklepów Shopify oraz wyznacza listę alertów.
 
@@ -682,21 +688,34 @@ def analyze_cycle(
 
     skipped_more_expensive_store = 0
     skipped_more_expensive_history = 0
+    skipped_more_expensive_cardmarket = 0
+
+    cm_enabled = bool(config.get("cardmarket_enabled", True)) and bool(cardmarket_index)
+    cm_en_max_over = float(config.get("cardmarket_en_max_over_trend_pct", 10.0))
+    cm_pure_max_over = float(config.get("cardmarket_pure_max_over_trend_pct", 5.0))
+    cm_idx = cardmarket_index or {}
 
     def _evaluate_price_guard(
         sig: str,
         store_name: str,
         approx_pln: float | None,
         is_available: bool,
-    ) -> tuple[bool, str | None, str | None]:
-        """Sprawdza, czy oferta nie jest droższa niż w innych sklepach ani niż historyczne minimum."""
+    ) -> tuple[bool, str | None, str | None, str | None, str | None]:
+        """Sprawdza ofertę względem innych sklepów, historii oraz Cardmarket `trend`."""
+        cm_note: str | None = None
+        cm_url: str | None = None
+
         if (
             not price_guard_enabled
             or not sig
             or approx_pln is None
             or approx_pln < min_valid_price
         ):
-            return True, None, None
+            # Nawet dla placeholderów podpinamy link Cardmarket, jeśli jest dopasowanie
+            cm_entry = cm_idx.get(sig) if (cm_enabled and sig) else None
+            if cm_entry:
+                cm_url = cm_entry.get("search_url")
+            return True, None, None, None, cm_url
 
         other_offers = [
             (p, s)
@@ -708,19 +727,42 @@ def analyze_cycle(
         if other_cheapest is not None:
             limit_store = other_cheapest[0] * (1.0 + store_tol_pct / 100.0)
             if approx_pln > limit_store + 0.01:
-                return False, "more_expensive_store", None
+                return False, "more_expensive_store", None, None, None
 
         hist = hist_before.get(sig)
         if hist is not None and hist.get("lowest_pln") is not None:
             hist_low = float(hist["lowest_pln"])
             limit_hist = hist_low * (1.0 + hist_tol_pct / 100.0)
             if approx_pln > limit_hist + 0.01:
-                return False, "more_expensive_history", None
+                return False, "more_expensive_history", None, None, None
+
+        # Porównanie z oficjalnym Cardmarket `trend` (z buforem na tańszą wysyłkę lokalną)
+        cm_entry = cm_idx.get(sig) if cm_enabled else None
+        if cm_entry and cm_entry.get("trend_eur"):
+            cm_trend_eur = float(cm_entry["trend_eur"])
+            cm_trend_pln = to_pln(cm_trend_eur, "EUR", config) or 0.0
+            if cm_trend_pln > 0:
+                is_pure = bool(cm_entry.get("is_pure_lang"))
+                max_over = cm_pure_max_over if is_pure else cm_en_max_over
+                if approx_pln > cm_trend_pln * (1.0 + max_over / 100.0) + 0.01:
+                    return False, "more_expensive_cardmarket", None, None, None
+                diff_pct = (approx_pln - cm_trend_pln) / cm_trend_pln * 100.0
+                lang_label = f"czysto {cm_entry.get('language', 'EN')}" if is_pure else "UE"
+                cm_note = (
+                    f"📊 Cardmarket trend ({lang_label}): "
+                    f"{cm_trend_eur:.0f} € (~{cm_trend_pln:.0f} PLN) | Sklep: {diff_pct:+.0f}%"
+                )
+                cm_url = cm_entry.get("search_url")
+
+        if hist is not None and hist.get("lowest_pln") is not None:
+            hist_low = float(hist["lowest_pln"])
             if approx_pln < hist_low - 0.01:
                 return (
                     True,
                     None,
                     f"📉 NOWY DOŁEK! Poprzednio min. {hist_low:.0f} PLN ({hist.get('store', '?')})",
+                    cm_note,
+                    cm_url,
                 )
 
         if other_cheapest is not None:
@@ -728,10 +770,12 @@ def analyze_cycle(
                 True,
                 None,
                 f"🏆 Najtaniej (kolejna: {other_cheapest[0]:.0f} PLN w {other_cheapest[1]})",
+                cm_note,
+                cm_url,
             )
         if is_available:
-            return True, None, "🏆 Najniższa / jedyna dostępna oferta"
-        return True, None, None
+            return True, None, "🏆 Najniższa / jedyna dostępna oferta", cm_note, cm_url
+        return True, None, None, cm_note, cm_url
 
     for shop_res in shopify_results:
         # Dla błędów i HTTP 304 nie ruszamy zapisanych produktów tego sklepu
@@ -829,7 +873,7 @@ def analyze_cycle(
 
             if prev is None:
                 # Zupełnie nowy produkt w sklepie: dostępny vs pre-drop (chwilowo brak)
-                allowed, block_reason, price_note = _evaluate_price_guard(
+                allowed, block_reason, price_note, cm_note, cm_url = _evaluate_price_guard(
                     demand_sig, product.store_name, approx_pln, product.available
                 )
                 if not allowed:
@@ -837,6 +881,8 @@ def analyze_cycle(
                         skipped_more_expensive_store += 1
                     elif block_reason == "more_expensive_history":
                         skipped_more_expensive_history += 1
+                    elif block_reason == "more_expensive_cardmarket":
+                        skipped_more_expensive_cardmarket += 1
                     continue
 
                 alert_type = ALERT_NEW_STORE_PRODUCT if product.available else ALERT_PREDROP
@@ -856,6 +902,8 @@ def analyze_cycle(
                         currency=product.currency,
                         available=product.available,
                         price_note=price_note,
+                        cm_note=cm_note,
+                        cm_url=cm_url,
                     )
                 )
             else:
@@ -873,7 +921,7 @@ def analyze_cycle(
                     if should_alert_restock and not _cooldown_active(
                         last_restock_alert_at, cooldown_hours, now_utc
                     ):
-                        allowed, block_reason, price_note = _evaluate_price_guard(
+                        allowed, block_reason, price_note, cm_note, cm_url = _evaluate_price_guard(
                             demand_sig, product.store_name, approx_pln, True
                         )
                         if not allowed:
@@ -881,6 +929,8 @@ def analyze_cycle(
                                 skipped_more_expensive_store += 1
                             elif block_reason == "more_expensive_history":
                                 skipped_more_expensive_history += 1
+                            elif block_reason == "more_expensive_cardmarket":
+                                skipped_more_expensive_cardmarket += 1
                             continue
 
                         if is_pc:
@@ -912,6 +962,8 @@ def analyze_cycle(
                                 available=True,
                                 reason=reason,
                                 price_note=price_note,
+                                cm_note=cm_note,
+                                cm_url=cm_url,
                             )
                         )
                 elif (
@@ -928,7 +980,7 @@ def analyze_cycle(
                         hist_low = float(hist["lowest_pln"])
                         if approx_pln <= hist_low * (1.0 - price_drop_min_pct / 100.0):
                             if not _cooldown_active(last_restock_alert_at, cooldown_hours, now_utc):
-                                allowed, block_reason, price_note = _evaluate_price_guard(
+                                allowed, block_reason, price_note, cm_note, cm_url = _evaluate_price_guard(
                                     demand_sig, product.store_name, approx_pln, True
                                 )
                                 if allowed:
@@ -954,10 +1006,14 @@ def analyze_cycle(
                                             available=True,
                                             reason=f"📉 Spadek o {drop_pct:.0f}% poniżej dotychczasowego dołka ({hist_low:.0f} PLN)",
                                             price_note=price_note,
+                                            cm_note=cm_note,
+                                            cm_url=cm_url,
                                         )
                                     )
                                 elif block_reason == "more_expensive_store":
                                     skipped_more_expensive_store += 1
+                                elif block_reason == "more_expensive_cardmarket":
+                                    skipped_more_expensive_cardmarket += 1
 
         if not dry_run and is_new_store:
             known_stores.add(shop_res.store_name)
@@ -985,6 +1041,14 @@ def analyze_cycle(
             grp.sort(key=lambda x: x["approx_pln"])
             best = grp[0]
             stores_cnt = len({x["store_name"] for x in grp})
+            cm_entry = cm_idx.get(sig_val) if cm_enabled else None
+            cm_trend_eur = float(cm_entry["trend_eur"]) if (cm_entry and cm_entry.get("trend_eur")) else None
+            cm_trend_pln = to_pln(cm_trend_eur, "EUR", config) if cm_trend_eur else None
+            cm_diff_pct = (
+                ((best["approx_pln"] - cm_trend_pln) / cm_trend_pln * 100.0)
+                if (cm_trend_pln and cm_trend_pln > 0)
+                else None
+            )
             cheapest_by_sig.append(
                 {
                     "sig": sig_val,
@@ -996,6 +1060,9 @@ def analyze_cycle(
                     "approx_pln": best["approx_pln"],
                     "stores_count": stores_cnt,
                     "is_pc": best["is_pokemon_center"],
+                    "cm_trend_eur": cm_trend_eur,
+                    "cm_trend_pln": cm_trend_pln,
+                    "cm_diff_pct": cm_diff_pct,
                 }
             )
         cheapest_by_sig.sort(key=lambda x: (0 if x["is_pc"] else 1, -x["stores_count"], x["approx_pln"]))
@@ -1011,6 +1078,7 @@ def analyze_cycle(
         "deduped_news_count": deduped_news_count,
         "skipped_more_expensive_store": skipped_more_expensive_store,
         "skipped_more_expensive_history": skipped_more_expensive_history,
+        "skipped_more_expensive_cardmarket": skipped_more_expensive_cardmarket,
         "cheapest_by_sig": cheapest_by_sig,
         "sealed_snapshot": sealed_snapshot,
     }

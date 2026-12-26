@@ -192,6 +192,11 @@
     "USD": 4.0,
     "CAD": 2.9
   },
+  "cardmarket_enabled": true,
+  "cardmarket_cache_file": "cardmarket_cache.json",
+  "cardmarket_cache_ttl_hours": 24,
+  "cardmarket_en_max_over_trend_pct": 10.0,
+  "cardmarket_pure_max_over_trend_pct": 5.0,
   "news_similarity_threshold": 0.72,
   "shopify_max_workers": 12,
   "rss_max_workers": 3,

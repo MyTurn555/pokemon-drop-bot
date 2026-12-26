@@ -17,6 +17,7 @@ Powiadomienia trafiają natychmiast na **Telegram** (HTML) oraz opcjonalnie na *
 - `sources_rss.py` — równoległe pobieranie i parsowanie kanałów RSS 2.0 / Atom (z odcinaniem nazwy wydawcy po ostatnim ` - ` w Google News RSS oraz obsługą `ETag / If-None-Match`).
 - `sources_shopify.py` — równoległe pobieranie `/products.json?limit=50` ze zweryfikowanych sklepów Shopify (PL, EU, UK) bez blokad anty-botowych, z cache `ETag / 304`.
 - `sources_pl_shops.py` — równoległe pobieranie z polskich sklepów multi-engine (WooCommerce API/HTML, Shoper V2/Classic, IdoSell, PrestaShop, Sky-Shop).
+- `sources_cardmarket.py` — oficjalny katalog i przewodnik cenowy **Cardmarket S3 JSON** (cache 24h) z porównaniem do `trend` i bezpośrednim linkiem z filtrem języka EN/JP.
 - `analyzer.py` — filtrowanie wyłącznie produktów **sealed** o najwyższym potencjale (wykluczenie singli, graded, akcesoriów, blasterów/tinów, Rip & Ship, spamu z USA/Amazon/Walmart, TCG Pocket i niechcianych języków), priorytet VIP **💎 Pokémon Center Exclusive**, rygorystyczny filtr świeżości newsów (`rss_max_age_hours`: 48h na każdym przebiegu), deduplikacja podobnych tytułów newsów oraz automatyczny cichy baseline dla każdego nowo dodanego sklepu (`known_stores`).
 - `notifier.py` — formatowanie i wysyłka alertów HTML na Telegram oraz JSON na ntfy.sh + jednorazowy alert awaryjny po 3 kolejnych całkowicie nieudanych przebiegach.
 - `storage.py` — atomowa obsługa pliku `state.json`.
