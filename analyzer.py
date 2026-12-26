@@ -19,6 +19,7 @@ ALERT_NEW_PRODUCT_NEWS = "new_product_news"
 ALERT_NEW_STORE_PRODUCT = "new_product"
 ALERT_PREDROP = "predrop"
 ALERT_RESTOCK = "restock"
+ALERT_PRICE_DROP = "price_drop"
 
 ALERT_BADGES = {
     ALERT_REPRINT: "🖨️ REPRINT / DODRUK / ALOKACJA",
@@ -26,14 +27,16 @@ ALERT_BADGES = {
     ALERT_NEW_STORE_PRODUCT: "🆕 NOWY PRODUKT / PRE-ORDER",
     ALERT_PREDROP: "👀 PRE-DROP (CHWILOWO BRAK)",
     ALERT_RESTOCK: "♻️ RESTOCK",
+    ALERT_PRICE_DROP: "📉 NOWY DOŁEK CENOWY",
 }
 
 ALERT_SORT_ORDER = {
     ALERT_REPRINT: 0,
     ALERT_NEW_PRODUCT_NEWS: 1,
-    ALERT_RESTOCK: 2,
-    ALERT_NEW_STORE_PRODUCT: 3,
-    ALERT_PREDROP: 4,
+    ALERT_PRICE_DROP: 2,
+    ALERT_RESTOCK: 3,
+    ALERT_NEW_STORE_PRODUCT: 4,
+    ALERT_PREDROP: 5,
 }
 
 # Zestawy typowo japońskie — pomagają wykryć język JP nawet bez słowa "Japanese"
@@ -105,6 +108,29 @@ class Alert:
     publisher: str | None = None
     published_at: datetime | None = None
     reason: str | None = None
+    price_note: str | None = None
+
+
+_DEFAULT_RATES_PLN = {
+    "PLN": 1.0,
+    "EUR": 4.30,
+    "GBP": 5.10,
+    "USD": 4.00,
+    "CAD": 2.90,
+}
+
+
+def to_pln(price: float | None, currency: str | None, config: dict[str, Any]) -> float | None:
+    """Przelicza cenę w EUR/GBP/USD/CAD na przybliżoną wartość w PLN do porównania."""
+    if price is None:
+        return None
+    rates = config.get("currency_rates_pln", _DEFAULT_RATES_PLN)
+    cur = (currency or "PLN").upper().strip()
+    try:
+        rate = float(rates.get(cur, _DEFAULT_RATES_PLN.get(cur, 1.0)))
+    except (ValueError, TypeError):
+        rate = 1.0
+    return float(price) * rate
 
 
 _SIG_FILLER_TOKENS = {
@@ -564,10 +590,54 @@ def analyze_cycle(
     fresh_days = int(config.get("auto_restock_fresh_days", 90))
     cooldown_hours = int(config.get("restock_cooldown_hours", 12))
 
-    # Budujemy mapę wyprzedanych (OOS) produktów po sygnaturze popytu z historii oraz bieżącego cyklu
+    # Ustawienia strażnika cen (porównanie między sklepami + pamięć najniższej ceny w historii)
+    price_guard_enabled = bool(config.get("price_guard_enabled", True))
+    min_valid_price = float(config.get("min_valid_sealed_price_pln", 80.0))
+    store_tol_pct = float(config.get("price_compare_tolerance_pct", 0.0))
+    hist_tol_pct = float(config.get("historical_price_tolerance_pct", 0.0))
+    price_drop_min_pct = float(config.get("price_drop_min_pct", 5.0))
+
+    price_history: dict[str, Any] = (
+        dict(state.get("price_history", {}))
+        if dry_run
+        else state.setdefault("price_history", {})
+    )
+
+    # Jednorazowe zasilenie historii cen ze starszego state.json (tylko dostępne i realne ceny)
+    if not price_history:
+        for meta in tracked_products.values():
+            if not isinstance(meta, dict) or not meta.get("available"):
+                continue
+            p_pln = to_pln(meta.get("price"), meta.get("currency"), config)
+            if p_pln is None or p_pln < min_valid_price:
+                continue
+            sig_val = str(meta.get("demand_sig", "") or "").strip()
+            if not sig_val and meta.get("title"):
+                sig_val = product_demand_signature(
+                    str(meta.get("title", "")), str(meta.get("language", "EN"))
+                )
+            if not sig_val:
+                continue
+            cur_hist = price_history.get(sig_val)
+            if not cur_hist or p_pln < float(cur_hist.get("lowest_pln", float("inf"))):
+                price_history[sig_val] = {
+                    "lowest_pln": round(p_pln, 2),
+                    "store": str(meta.get("store", "")),
+                    "title": str(meta.get("title", "")),
+                    "seen_at": str(meta.get("last_seen") or utc_now_iso()),
+                }
+
+    # Zestaw sklepów odświeżonych w tym cyklu (żeby nie mieszać ich starych cen ze świeżymi)
+    refreshed_stores = {
+        s.store_name for s in shopify_results if s.ok and not s.not_modified
+    }
+
+    # Mapa OOS (popyt) oraz mapa aktualnie dostępnych najniższych cen w każdym sklepie
     oos_stores_by_sig: dict[str, set[str]] = {}
+    in_stock_prices_by_sig: dict[str, dict[str, float]] = {}
+
     for meta in tracked_products.values():
-        if not isinstance(meta, dict) or meta.get("available", True):
+        if not isinstance(meta, dict):
             continue
         store_nm = str(meta.get("store", "") or "").strip()
         sig_val = str(meta.get("demand_sig", "") or "").strip()
@@ -575,21 +645,93 @@ def analyze_cycle(
             sig_val = product_demand_signature(
                 str(meta.get("title", "")), str(meta.get("language", "EN"))
             )
-        if sig_val and store_nm:
+        if not sig_val or not store_nm:
+            continue
+        if not meta.get("available", True):
             oos_stores_by_sig.setdefault(sig_val, set()).add(store_nm)
+        elif store_nm not in refreshed_stores:
+            p_pln = to_pln(meta.get("price"), meta.get("currency"), config)
+            if p_pln is not None and p_pln >= min_valid_price:
+                by_store = in_stock_prices_by_sig.setdefault(sig_val, {})
+                if store_nm not in by_store or p_pln < by_store[store_nm]:
+                    by_store[store_nm] = p_pln
 
     for shop_res in shopify_results:
         if not shop_res.ok or shop_res.not_modified:
             continue
         for product in shop_res.products:
-            if product.available:
-                continue
             ok_sealed, lang, _ = is_sealed_product(product, config)
             if not ok_sealed:
                 continue
             sig_val = product_demand_signature(product.title, lang)
-            if sig_val:
+            if not sig_val:
+                continue
+            if not product.available:
                 oos_stores_by_sig.setdefault(sig_val, set()).add(product.store_name)
+            else:
+                p_pln = to_pln(product.price, product.currency, config)
+                if p_pln is not None and p_pln >= min_valid_price:
+                    by_store = in_stock_prices_by_sig.setdefault(sig_val, {})
+                    if product.store_name not in by_store or p_pln < by_store[product.store_name]:
+                        by_store[product.store_name] = p_pln
+
+    # Zamrażamy stan historii cen z początku cyklu, aby porównania w tym samym cyklu były spójne
+    hist_before = {
+        k: dict(v) for k, v in price_history.items() if isinstance(v, dict)
+    }
+
+    skipped_more_expensive_store = 0
+    skipped_more_expensive_history = 0
+
+    def _evaluate_price_guard(
+        sig: str,
+        store_name: str,
+        approx_pln: float | None,
+        is_available: bool,
+    ) -> tuple[bool, str | None, str | None]:
+        """Sprawdza, czy oferta nie jest droższa niż w innych sklepach ani niż historyczne minimum."""
+        if (
+            not price_guard_enabled
+            or not sig
+            or approx_pln is None
+            or approx_pln < min_valid_price
+        ):
+            return True, None, None
+
+        other_offers = [
+            (p, s)
+            for s, p in in_stock_prices_by_sig.get(sig, {}).items()
+            if s != store_name
+        ]
+        other_cheapest = min(other_offers, key=lambda x: x[0]) if other_offers else None
+
+        if other_cheapest is not None:
+            limit_store = other_cheapest[0] * (1.0 + store_tol_pct / 100.0)
+            if approx_pln > limit_store + 0.01:
+                return False, "more_expensive_store", None
+
+        hist = hist_before.get(sig)
+        if hist is not None and hist.get("lowest_pln") is not None:
+            hist_low = float(hist["lowest_pln"])
+            limit_hist = hist_low * (1.0 + hist_tol_pct / 100.0)
+            if approx_pln > limit_hist + 0.01:
+                return False, "more_expensive_history", None
+            if approx_pln < hist_low - 0.01:
+                return (
+                    True,
+                    None,
+                    f"📉 NOWY DOŁEK! Poprzednio min. {hist_low:.0f} PLN ({hist.get('store', '?')})",
+                )
+
+        if other_cheapest is not None:
+            return (
+                True,
+                None,
+                f"🏆 Najtaniej (kolejna: {other_cheapest[0]:.0f} PLN w {other_cheapest[1]})",
+            )
+        if is_available:
+            return True, None, "🏆 Najniższa / jedyna dostępna oferta"
+        return True, None, None
 
     for shop_res in shopify_results:
         # Dla błędów i HTTP 304 nie ruszamy zapisanych produktów tego sklepu
@@ -607,6 +749,7 @@ def analyze_cycle(
 
             is_pc = is_pokemon_center_exclusive(product.title)
             demand_sig = product_demand_signature(product.title, lang)
+            approx_pln = to_pln(product.price, product.currency, config)
 
             if dry_run:
                 sealed_snapshot.append(
@@ -617,6 +760,8 @@ def analyze_cycle(
                         "available": product.available,
                         "price": product.price,
                         "currency": product.currency,
+                        "approx_pln": approx_pln,
+                        "demand_sig": demand_sig,
                         "language": lang,
                         "matched_set": matched_set,
                         "is_pokemon_center": is_pc,
@@ -663,11 +808,37 @@ def analyze_cycle(
                 }
                 baseline_products_count += 1
 
+                # Aktualizujemy najniższą historyczną cenę dostępną (ignorując placeholdery 0/1 zł)
+                if (
+                    product.available
+                    and demand_sig
+                    and approx_pln is not None
+                    and approx_pln >= min_valid_price
+                ):
+                    cur_hist = price_history.get(demand_sig)
+                    if not cur_hist or approx_pln < float(cur_hist.get("lowest_pln", float("inf"))):
+                        price_history[demand_sig] = {
+                            "lowest_pln": round(approx_pln, 2),
+                            "store": product.store_name,
+                            "title": product.title,
+                            "seen_at": now_iso,
+                        }
+
             if suppress_store:
                 continue
 
             if prev is None:
                 # Zupełnie nowy produkt w sklepie: dostępny vs pre-drop (chwilowo brak)
+                allowed, block_reason, price_note = _evaluate_price_guard(
+                    demand_sig, product.store_name, approx_pln, product.available
+                )
+                if not allowed:
+                    if block_reason == "more_expensive_store":
+                        skipped_more_expensive_store += 1
+                    elif block_reason == "more_expensive_history":
+                        skipped_more_expensive_history += 1
+                    continue
+
                 alert_type = ALERT_NEW_STORE_PRODUCT if product.available else ALERT_PREDROP
                 alerts.append(
                     Alert(
@@ -684,22 +855,34 @@ def analyze_cycle(
                         price=product.price,
                         currency=product.currency,
                         available=product.available,
+                        price_note=price_note,
                     )
                 )
             else:
                 was_available = bool(prev.get("available", False))
+                oos_count = len(oos_stores_by_sig.get(demand_sig, set())) if demand_sig else 0
+                is_hot_by_demand = bool(demand_sig) and oos_count >= hot_threshold
+                is_fresh_new = (not is_baseline_item) and _is_within_days(
+                    first_seen, fresh_days, now_utc
+                )
+
                 if not was_available and product.available:
-                    oos_count = len(oos_stores_by_sig.get(demand_sig, set())) if demand_sig else 0
-                    is_hot_by_demand = bool(demand_sig) and oos_count >= hot_threshold
-                    is_fresh_new = (not is_baseline_item) and _is_within_days(
-                        first_seen, fresh_days, now_utc
-                    )
                     should_alert_restock = bool(
                         matched_set or is_pc or is_hot_by_demand or is_fresh_new
                     )
                     if should_alert_restock and not _cooldown_active(
                         last_restock_alert_at, cooldown_hours, now_utc
                     ):
+                        allowed, block_reason, price_note = _evaluate_price_guard(
+                            demand_sig, product.store_name, approx_pln, True
+                        )
+                        if not allowed:
+                            if block_reason == "more_expensive_store":
+                                skipped_more_expensive_store += 1
+                            elif block_reason == "more_expensive_history":
+                                skipped_more_expensive_history += 1
+                            continue
+
                         if is_pc:
                             reason = "💎 Pokémon Center Exclusive"
                         elif matched_set:
@@ -728,8 +911,53 @@ def analyze_cycle(
                                 currency=product.currency,
                                 available=True,
                                 reason=reason,
+                                price_note=price_note,
                             )
                         )
+                elif (
+                    was_available
+                    and product.available
+                    and (matched_set or is_pc or is_hot_by_demand)
+                    and demand_sig
+                    and approx_pln is not None
+                    and approx_pln >= min_valid_price
+                ):
+                    # Alert o nowym dołku cenowym na już dostępnym produkcie priorytetowym/PC/gorącym
+                    hist = hist_before.get(demand_sig)
+                    if hist is not None and hist.get("lowest_pln") is not None:
+                        hist_low = float(hist["lowest_pln"])
+                        if approx_pln <= hist_low * (1.0 - price_drop_min_pct / 100.0):
+                            if not _cooldown_active(last_restock_alert_at, cooldown_hours, now_utc):
+                                allowed, block_reason, price_note = _evaluate_price_guard(
+                                    demand_sig, product.store_name, approx_pln, True
+                                )
+                                if allowed:
+                                    drop_pct = (hist_low - approx_pln) / hist_low * 100.0
+                                    if not dry_run:
+                                        tracked_products[product.product_key][
+                                            "last_restock_alert_at"
+                                        ] = now_iso
+                                    alerts.append(
+                                        Alert(
+                                            alert_type=ALERT_PRICE_DROP,
+                                            badge=ALERT_BADGES[ALERT_PRICE_DROP],
+                                            title=product.title,
+                                            url=product.url,
+                                            priority=True,
+                                            is_pokemon_center=is_pc,
+                                            matched_set=matched_set,
+                                            language=lang,
+                                            source_name=product.store_name,
+                                            region=product.region,
+                                            price=product.price,
+                                            currency=product.currency,
+                                            available=True,
+                                            reason=f"📉 Spadek o {drop_pct:.0f}% poniżej dotychczasowego dołka ({hist_low:.0f} PLN)",
+                                            price_note=price_note,
+                                        )
+                                    )
+                                elif block_reason == "more_expensive_store":
+                                    skipped_more_expensive_store += 1
 
         if not dry_run and is_new_store:
             known_stores.add(shop_res.store_name)
@@ -739,6 +967,38 @@ def analyze_cycle(
         if is_first_run:
             state["initialized"] = True
         state["known_stores"] = sorted(known_stores)
+        state["price_history"] = price_history
+
+    # Podsumowanie najtańszych dostępnych ofert S-tier / PC dla raportu --dry-run
+    cheapest_by_sig: list[dict[str, Any]] = []
+    if dry_run:
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for item in sealed_snapshot:
+            if not item["available"] or not item["priority"]:
+                continue
+            p_pln = item.get("approx_pln")
+            sig_val = item.get("demand_sig")
+            if not sig_val or p_pln is None or p_pln < min_valid_price:
+                continue
+            groups.setdefault(sig_val, []).append(item)
+        for sig_val, grp in groups.items():
+            grp.sort(key=lambda x: x["approx_pln"])
+            best = grp[0]
+            stores_cnt = len({x["store_name"] for x in grp})
+            cheapest_by_sig.append(
+                {
+                    "sig": sig_val,
+                    "title": best["title"],
+                    "store_name": best["store_name"],
+                    "region": best["region"],
+                    "price": best["price"],
+                    "currency": best["currency"],
+                    "approx_pln": best["approx_pln"],
+                    "stores_count": stores_cnt,
+                    "is_pc": best["is_pokemon_center"],
+                }
+            )
+        cheapest_by_sig.sort(key=lambda x: (0 if x["is_pc"] else 1, -x["stores_count"], x["approx_pln"]))
 
     alerts = _sort_alerts(alerts)
 
@@ -749,5 +1009,8 @@ def analyze_cycle(
         "baseline_news_count": baseline_news_count,
         "baseline_products_count": baseline_products_count,
         "deduped_news_count": deduped_news_count,
+        "skipped_more_expensive_store": skipped_more_expensive_store,
+        "skipped_more_expensive_history": skipped_more_expensive_history,
+        "cheapest_by_sig": cheapest_by_sig,
         "sealed_snapshot": sealed_snapshot,
     }

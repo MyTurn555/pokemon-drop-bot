@@ -76,5 +76,9 @@ Copy-Item .env.example .env
   - `"auto_hot_oos_store_threshold": 3` — jeśli dany produkt sealed jest wyprzedany (`BRAK`) w co najmniej 3 sklepach naraz, bot automatycznie pilnuje jego `♻️ RESTOCK`.
   - `"auto_restock_fresh_days": 90` — dla świeżych produktów dodanych po baseline bot automatycznie pilnuje restocków przez 90 dni.
   - `"restock_cooldown_hours": 12` — blokada spamu przy wahaniach stanu magazynowego w tym samym sklepie.
+- **Strażnik cen (zero gonienia droższych ofert):**
+  - `"price_guard_enabled": true` — porównuje każdą ofertę ze wszystkimi innymi dostępnymi sklepami oraz z najniższą historyczną ceną w `state.json` (`price_history`). Jeśli produkt jest droższy, bot **nie wysyła powiadomienia**.
+  - `"min_valid_sealed_price_pln": 80.0` — ignoruje placeholdery typu `0.00 EUR` / `1.00 PLN`, żeby nie psuły historii cen.
+  - `"price_drop_min_pct": 5.0` — wysyła alert **`📉 NOWY DOŁEK CENOWY`**, gdy produkt S-tier / PC / gorący spadnie min. 5% poniżej dotychczasowego minimum.
 - **Włączenie ntfy.sh:** ustaw `"ntfy_enabled": true` w `"notifications"` i uzupełnij `NTFY_TOPIC` w `.env` lub GitHub Secrets.
 - **Szybkość i równoległość:** parametry `"shopify_max_workers"`, `"rss_max_workers"` oraz `"news_similarity_threshold"` (deduplikacja newsów).

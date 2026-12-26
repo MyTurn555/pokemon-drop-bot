@@ -17,6 +17,7 @@ DEFAULT_STATE: dict[str, Any] = {
     "failure_alert_sent": False,
     "known_stores": [],
     "products": {},
+    "price_history": {},
     "seen_news": {},
     "etags": {},
     "last_run_utc": None,
@@ -52,6 +53,7 @@ def load_state(path: Path) -> dict[str, Any]:
     state["consecutive_failures"] = int(raw.get("consecutive_failures", 0) or 0)
     state["failure_alert_sent"] = bool(raw.get("failure_alert_sent", False))
     state["products"] = raw.get("products") if isinstance(raw.get("products"), dict) else {}
+    state["price_history"] = raw.get("price_history") if isinstance(raw.get("price_history"), dict) else {}
     state["seen_news"] = raw.get("seen_news") if isinstance(raw.get("seen_news"), dict) else {}
     state["etags"] = raw.get("etags") if isinstance(raw.get("etags"), dict) else {}
     state["last_run_utc"] = raw.get("last_run_utc") if isinstance(raw.get("last_run_utc"), str) else None
@@ -101,6 +103,10 @@ def save_state(
         state["seen_news"] = _prune_dict_by_timestamp(state["seen_news"], max_news, "seen_at")
     if isinstance(state.get("products"), dict):
         state["products"] = _prune_dict_by_timestamp(state["products"], max_products, "last_seen")
+    if isinstance(state.get("price_history"), dict):
+        state["price_history"] = _prune_dict_by_timestamp(
+            state["price_history"], max_products, "seen_at"
+        )
 
     state["last_run_utc"] = utc_now_iso()
 

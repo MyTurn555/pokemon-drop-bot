@@ -134,6 +134,19 @@ def _print_dry_run_report(
             price = f"{prod['price']:.2f} {prod['currency']}" if prod["price"] is not None else "brak ceny"
             print(f"  - [{prod['region']}] {prod['store_name']} | [{status}] {prod['title']} — {price}")
 
+    cheapest = analysis.get("cheapest_by_sig", [])
+    if cheapest:
+        print("\n🏆 NAJTAŃSZE DOSTĘPNE OFERTY DLA S-TIER SETÓW (porównanie 171 sklepów):")
+        for c in cheapest[:12]:
+            badge = "💎 PC " if c["is_pc"] else "🔥 "
+            p_txt = f"{c['price']:.2f} {c['currency']}"
+            if str(c["currency"]).upper() != "PLN":
+                p_txt += f" (~{c['approx_pln']:.0f} PLN)"
+            print(
+                f"  - {badge}{p_txt} | [{c['region']}] {c['store_name']} "
+                f"(sklepy: {c['stores_count']}) | {c['title']}"
+            )
+
     # Pokazujemy przykładowe sklepy z największą liczbą / priorytetem (bez zalewania konsoli)
     ranked_stores = sorted(
         by_store.keys(),
@@ -269,7 +282,10 @@ def run_cycle(
 
     print(
         f"[CYKL] Źródła OK: {ok_sources}/{total_sources} (HTTP 304: {not_modified_count}) | "
-        f"Alerty: {len(alerts)} (wysłano: {sent_count}) | Pominięte duplikaty newsów: {analysis['deduped_news_count']}"
+        f"Alerty: {len(alerts)} (wysłano: {sent_count}) | "
+        f"Pominięte duplikaty newsów: {analysis['deduped_news_count']} | "
+        f"Pominięte droższe (inne sklepy: {analysis.get('skipped_more_expensive_store', 0)}, "
+        f"historia: {analysis.get('skipped_more_expensive_history', 0)})"
     )
     return analysis
 

@@ -13,6 +13,7 @@ from analyzer import (
     ALERT_NEW_PRODUCT_NEWS,
     ALERT_NEW_STORE_PRODUCT,
     ALERT_PREDROP,
+    ALERT_PRICE_DROP,
     ALERT_REPRINT,
     ALERT_RESTOCK,
     Alert,
@@ -71,8 +72,15 @@ def format_telegram_html(alert: Alert) -> str:
 
     if alert.reason:
         lines.append(f"Powód: {html.escape(alert.reason)}")
+    if alert.price_note:
+        lines.append(f"{html.escape(alert.price_note)}")
 
-    if alert.alert_type in (ALERT_NEW_STORE_PRODUCT, ALERT_PREDROP, ALERT_RESTOCK):
+    if alert.alert_type in (
+        ALERT_NEW_STORE_PRODUCT,
+        ALERT_PREDROP,
+        ALERT_RESTOCK,
+        ALERT_PRICE_DROP,
+    ):
         region_txt = f" ({html.escape(alert.region)})" if alert.region else ""
         lines.append(f"Sklep: {html.escape(alert.source_name)}{region_txt}")
         status_txt = "DOSTĘPNY" if alert.available else "BRAK (PRE-DROP)"
@@ -143,6 +151,7 @@ def _ntfy_tags(alert_type: str, priority: bool, is_pokemon_center: bool = False)
         ALERT_NEW_STORE_PRODUCT: "new",
         ALERT_PREDROP: "eyes",
         ALERT_RESTOCK: "recycle",
+        ALERT_PRICE_DROP: "chart_with_downwards_trend",
     }
     tags.append(mapping.get(alert_type, "bell"))
     return tags
@@ -162,8 +171,15 @@ def send_ntfy_alert(alert: Alert, timeout: int = 15) -> bool:
         lines.append(f"Język: {alert.language}")
     if alert.reason:
         lines.append(f"Powód: {alert.reason}")
+    if alert.price_note:
+        lines.append(alert.price_note)
 
-    if alert.alert_type in (ALERT_NEW_STORE_PRODUCT, ALERT_PREDROP, ALERT_RESTOCK):
+    if alert.alert_type in (
+        ALERT_NEW_STORE_PRODUCT,
+        ALERT_PREDROP,
+        ALERT_RESTOCK,
+        ALERT_PRICE_DROP,
+    ):
         region_txt = f" ({alert.region})" if alert.region else ""
         lines.append(f"Sklep: {alert.source_name}{region_txt}")
         lines.append(f"Cena: {_format_price(alert.price, alert.currency)}")
