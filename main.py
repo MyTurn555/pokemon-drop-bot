@@ -6,13 +6,24 @@ import argparse
 import json
 import sys
 import time
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
 
-from analyzer import Alert, analyze_cycle
+from analyzer import (
+    Alert,
+    _any_keyword_matches,
+    analyze_cycle,
+    detect_language,
+    is_language_enabled,
+    is_pokemon_center_exclusive,
+    is_pokemon_product,
+    is_sealed_product,
+    match_priority_set,
+)
 from notifier import send_alert, send_failure_alert, send_test_notification
 from sources_pl_shops import fetch_all_pl_shops
 from sources_rss import RssFetchResult, fetch_all_rss
@@ -263,6 +274,220 @@ def run_cycle(
     return analysis
 
 
+_PLN_RATES = {
+    "PLN": 1.0,
+    "EUR": 4.30,
+    "GBP": 5.10,
+    "USD": 4.00,
+    "CAD": 2.90,
+}
+
+
+def _strip_accents(text: str) -> str:
+    """Usuwa znaki diakrytyczne, żeby 'pokemon' pasowało do 'Pokémon'."""
+    norm = unicodedata.normalize("NFKD", text.lower())
+    return "".join(ch for ch in norm if not unicodedata.combining(ch))
+
+
+def _approx_pln(price: float | None, currency: str) -> float:
+    if price is None:
+        return float("inf")
+    rate = _PLN_RATES.get((currency or "PLN").upper(), 1.0)
+    return price * rate
+
+
+def _matches_search(
+    product: Any,
+    tokens: list[str],
+    config: dict[str, Any],
+    all_formats: bool,
+) -> tuple[bool, bool, str | None, str]:
+    """Sprawdza, czy produkt pasuje do lokalnej wyszukiwarki `--search`."""
+    priority_sets = config.get("priority_sets", [])
+    exclude_kw = config.get("exclude_keywords", [])
+
+    title_norm = _strip_accents(product.title)
+    is_pc = is_pokemon_center_exclusive(product.title)
+
+    # Dopasowanie wszystkich słów zapytania (z wyjątkiem 'pokemon center', gdzie łapiemy też PC ETB)
+    if tokens == ["pokemon", "center"]:
+        if not is_pc:
+            return False, False, None, "EN"
+    elif not all(tok in title_norm for tok in tokens):
+        return False, False, None, "EN"
+
+    if not all_formats:
+        ok_sealed, lang, matched_set = is_sealed_product(product, config)
+        if not ok_sealed:
+            return False, False, None, lang
+        return True, is_pc, matched_set, lang
+
+    # Tryb rozszerzony (--all-formats): nadal pilnujemy Pokémonów, śmieci i języków
+    if not is_pokemon_product(product, priority_sets):
+        return False, False, None, "EN"
+    title_type_low = f"{product.title} {product.product_type}".lower()
+    if _any_keyword_matches(title_type_low, exclude_kw):
+        return False, False, None, "EN"
+    lang = detect_language(f"{product.title} {' '.join(product.tags)}", default_lang="EN")
+    if not is_language_enabled(lang, config, is_news=False):
+        return False, False, None, lang
+    matched_set = match_priority_set(product.title, priority_sets)
+    return True, is_pc, matched_set, lang
+
+
+def run_search(
+    config: dict[str, Any],
+    pl_shops: list[dict[str, Any]],
+    query: str,
+    only_in_stock: bool = False,
+    all_formats: bool = False,
+) -> list[dict[str, Any]]:
+    """Przeszukuje na żywo wszystkie 171 sklepów PL/EU/UK pod konkretną frazę."""
+    clean_query = query.strip()
+    if not clean_query:
+        print("Podaj niepustą frazę do wyszukania.")
+        return []
+
+    tokens = [t for t in _strip_accents(clean_query).split() if t]
+    timeout = int(config.get("http_timeout_seconds", 15))
+    shop_workers = int(config.get("shopify_max_workers", 12))
+    pl_workers = int(config.get("pl_shops_max_workers", 18))
+
+    print(f"\nSzukam '{clean_query}' w sklepach PL/EU/UK... (ok. 15-20 s)")
+    t0 = time.monotonic()
+
+    shopify_results = fetch_all_shopify(
+        config.get("shopify_stores", []),
+        etag_cache={},
+        max_workers=shop_workers,
+        timeout=timeout,
+        use_etag=False,
+    )
+    pl_results = fetch_all_pl_shops(
+        pl_shops,
+        etag_cache={},
+        max_workers=pl_workers,
+        timeout=min(timeout, 12),
+        use_etag=False,
+        search_query=clean_query,
+    )
+
+    elapsed = time.monotonic() - t0
+    all_results = shopify_results + pl_results
+    ok_stores = sum(1 for r in all_results if r.ok)
+
+    matches: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str]] = set()
+    for res in all_results:
+        if not res.ok:
+            continue
+        for prod in res.products:
+            dedup_key = (prod.store_name, prod.product_id)
+            if dedup_key in seen_keys:
+                continue
+            ok, is_pc, matched_set, lang = _matches_search(
+                prod, tokens, config, all_formats=all_formats
+            )
+            if not ok:
+                continue
+            if only_in_stock and not prod.available:
+                continue
+            seen_keys.add(dedup_key)
+            matches.append(
+                {
+                    "store_name": prod.store_name,
+                    "region": prod.region,
+                    "title": prod.title,
+                    "url": prod.url,
+                    "available": prod.available,
+                    "price": prod.price,
+                    "currency": prod.currency or "PLN",
+                    "approx_pln": _approx_pln(prod.price, prod.currency or "PLN"),
+                    "is_pc": is_pc,
+                    "matched_set": matched_set,
+                    "language": lang,
+                }
+            )
+
+    matches.sort(
+        key=lambda m: (
+            0 if m["available"] else 1,
+            0 if m["is_pc"] else 1,
+            m["approx_pln"],
+            m["store_name"].lower(),
+        )
+    )
+
+    avail_cnt = sum(1 for m in matches if m["available"])
+    print(
+        f"\n=== WYNIKI DLA: '{clean_query}' ===\n"
+        f"Sprawdzone sklepy OK: {ok_stores}/{len(all_results)} | Czas: {elapsed:.1f}s | "
+        f"Znalezione: {len(matches)} (dostępne teraz: {avail_cnt})\n"
+    )
+
+    if not matches:
+        print("Brak dopasowań. Spróbuj krótszej frazy lub dodaj flagę --all-formats.")
+        return matches
+
+    for idx, m in enumerate(matches[:60], start=1):
+        status = "✅ DOSTĘPNY" if m["available"] else "❌ BRAK"
+        badge = "💎 PC " if m["is_pc"] else ("🔥 " if m["matched_set"] else "")
+        if m["price"] is not None:
+            price_txt = f"{m['price']:.2f} {m['currency']}"
+            if m["currency"].upper() != "PLN":
+                price_txt += f" (~{m['approx_pln']:.0f} PLN)"
+        else:
+            price_txt = "brak ceny"
+        print(
+            f"{idx:2d}. {status} | {badge}[{m['language']}] {price_txt} | "
+            f"[{m['region']}] {m['store_name']}"
+        )
+        print(f"    {m['title']}")
+        print(f"    {m['url']}")
+
+    if len(matches) > 60:
+        print(f"\n... (+{len(matches) - 60} kolejnych wyników)")
+    return matches
+
+
+def run_interactive(config: dict[str, Any], pl_shops: list[dict[str, Any]]) -> int:
+    """Prosty interaktywny tryb lokalnego sprawdzania sklepów (pod szukaj.bat)."""
+    shortcuts = {
+        "1": "pokemon center",
+        "2": "prismatic evolutions",
+        "3": "151",
+        "4": "destined rivals",
+        "5": "30th celebration",
+    }
+    print("=== POKEMON RADAR — LOKALNA WYSZUKIWARKA (171 SKLEPÓW PL/EU/UK) ===")
+    while True:
+        print("\nSkróty:")
+        for k, v in shortcuts.items():
+            print(f"  {k} -> {v}")
+        print("  q -> wyjście")
+        try:
+            raw = input("\nWpisz frazę lub numer skrótu: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nDo zobaczenia!")
+            return 0
+        if not raw or raw.lower() in ("q", "exit", "quit"):
+            print("Do zobaczenia!")
+            return 0
+        query = shortcuts.get(raw, raw)
+        try:
+            stock_ans = input("Pokazać tylko DOSTĘPNE teraz? [t/N]: ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            return 0
+        only_stock = stock_ans in ("t", "tak", "y", "yes")
+        run_search(
+            config=config,
+            pl_shops=pl_shops,
+            query=query,
+            only_in_stock=only_stock,
+            all_formats=False,
+        )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="pokemon-radar-bot — monitoring newsów, reprintów i dropów Pokémon TCG."
@@ -298,6 +523,26 @@ def parse_args() -> argparse.Namespace:
         default=60,
         help="Interwał w sekundach dla trybu --watch (domyślnie: 60).",
     )
+    parser.add_argument(
+        "--search",
+        default=None,
+        help="Przeszukuje na żywo wszystkie sklepy PL/EU/UK pod podaną frazę (nie zmienia state.json).",
+    )
+    parser.add_argument(
+        "--in-stock",
+        action="store_true",
+        help="Z flagą --search pokazuje wyłącznie produkty dostępne teraz.",
+    )
+    parser.add_argument(
+        "--all-formats",
+        action="store_true",
+        help="Z flagą --search rozluźnia filtr formatów sealed (np. dla konkretnych tinów/zestawów).",
+    )
+    parser.add_argument(
+        "--interactive",
+        action="store_true",
+        help="Uruchamia interaktywną wyszukiwarkę lokalną z gotowymi skrótami.",
+    )
     return parser.parse_args()
 
 
@@ -315,6 +560,19 @@ def main() -> int:
 
     config = load_config(config_path)
     pl_shops = load_pl_shops(config, config_path)
+
+    if args.interactive:
+        return run_interactive(config=config, pl_shops=pl_shops)
+
+    if args.search is not None:
+        run_search(
+            config=config,
+            pl_shops=pl_shops,
+            query=args.search,
+            only_in_stock=args.in_stock,
+            all_formats=args.all_formats,
+        )
+        return 0
 
     if args.test_notify:
         results = send_test_notification(config)

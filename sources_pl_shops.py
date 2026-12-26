@@ -10,7 +10,7 @@ import html
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import quote, quote_plus, urljoin
 
 import requests
 
@@ -59,10 +59,27 @@ def _extract_pln_price(fragment: str) -> float | None:
     return None
 
 
-def _build_pl_url(store_cfg: dict[str, Any]) -> str:
+def _build_pl_url(store_cfg: dict[str, Any], search_query: str | None = None) -> str:
     base_url = str(store_cfg.get("base_url", "")).rstrip("/")
     engine = str(store_cfg.get("engine", "")).lower()
     endpoint = str(store_cfg.get("endpoint", "")).strip()
+    query = (search_query or "").strip()
+
+    if query:
+        if engine == "woocommerce":
+            if endpoint == "latest":
+                return f"{base_url}/wp-json/wc/store/v1/products?per_page=30&orderby=date&order=desc"
+            return f"{base_url}/wp-json/wc/store/v1/products?per_page=30&orderby=date&order=desc&search={quote_plus(query)}"
+        if engine.startswith("shoper"):
+            return f"{base_url}/pl/searchquery/{quote(query, safe='')}/1/desc/5"
+        if engine == "idosell":
+            return f"{base_url}/search.php?text={quote_plus(query)}&order=d"
+        if engine == "prestashop":
+            return f"{base_url}/szukaj?controller=search&s={quote_plus(query)}"
+        if engine == "woo_html":
+            return f"{base_url}/?s={quote_plus(query)}&post_type=product&orderby=date"
+        if engine == "skyshop":
+            return f"{base_url}/szukaj?q={quote_plus(query)}"
 
     if engine == "woocommerce":
         if endpoint == "search=pokemon":
@@ -709,14 +726,15 @@ def fetch_pl_shop(
     etag_cache: dict[str, str],
     timeout: int = 12,
     use_etag: bool = True,
+    search_query: str | None = None,
 ) -> ShopifyFetchResult:
-    """Pobiera produkty z jednego polskiego sklepu (WooCommerce / Shoper / IdoSell)."""
+    """Pobiera produkty z jednego polskiego sklepu (WooCommerce / Shoper / IdoSell / Presta / Sky-Shop)."""
     store_name = str(store_cfg.get("name", "Unknown PL Shop"))
     region = str(store_cfg.get("region", "PL"))
     currency = str(store_cfg.get("currency", "PLN"))
     base_url = str(store_cfg.get("base_url", "")).rstrip("/")
     engine = str(store_cfg.get("engine", "")).lower().strip()
-    url = _build_pl_url(store_cfg)
+    url = _build_pl_url(store_cfg, search_query=search_query)
 
     headers = dict(DEFAULT_HEADERS)
     if use_etag and url in etag_cache and etag_cache[url]:
@@ -820,6 +838,7 @@ def fetch_all_pl_shops(
     max_workers: int = 18,
     timeout: int = 12,
     use_etag: bool = True,
+    search_query: str | None = None,
 ) -> list[ShopifyFetchResult]:
     """Równolegle pobiera produkty ze wszystkich aktywnych polskich sklepów multi-engine."""
     enabled_stores = [s for s in stores if s.get("enabled", True)]
@@ -831,7 +850,9 @@ def fetch_all_pl_shops(
 
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = {
-            executor.submit(fetch_pl_shop, store, etag_cache, timeout, use_etag): store
+            executor.submit(
+                fetch_pl_shop, store, etag_cache, timeout, use_etag, search_query
+            ): store
             for store in enabled_stores
         }
         for future in as_completed(futures):

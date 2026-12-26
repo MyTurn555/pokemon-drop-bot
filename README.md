@@ -43,6 +43,12 @@ Copy-Item .env.example .env
 
 # 5. Tryb lokalny "snajperski" (co 60 s z cache ETag/304)
 .\.venv\Scripts\python main.py --watch --interval 60
+
+# 6. Lokalna wyszukiwarka na żądanie (171 sklepów PL/EU/UK, nie zmienia state.json)
+.\.venv\Scripts\python main.py --search "pokemon center"
+.\.venv\Scripts\python main.py --search "prismatic evolutions etb" --in-stock
+.\.venv\Scripts\python main.py --search "151" --all-formats
+# ...albo po prostu kliknij dwukrotnie plik szukaj.bat w folderze projektu!
 ```
 
 > **Czy mogę użyć starego pliku `.env` z Telegramem?**  
