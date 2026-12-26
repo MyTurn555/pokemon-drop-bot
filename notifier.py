@@ -69,6 +69,9 @@ def format_telegram_html(alert: Alert) -> str:
     meta_parts.append(f"Język: <b>{html.escape(alert.language)}</b>")
     lines.append(" | ".join(meta_parts))
 
+    if alert.reason:
+        lines.append(f"Powód: {html.escape(alert.reason)}")
+
     if alert.alert_type in (ALERT_NEW_STORE_PRODUCT, ALERT_PREDROP, ALERT_RESTOCK):
         region_txt = f" ({html.escape(alert.region)})" if alert.region else ""
         lines.append(f"Sklep: {html.escape(alert.source_name)}{region_txt}")
@@ -157,6 +160,8 @@ def send_ntfy_alert(alert: Alert, timeout: int = 15) -> bool:
         lines.append(f"Set: {alert.matched_set} | Język: {alert.language}")
     else:
         lines.append(f"Język: {alert.language}")
+    if alert.reason:
+        lines.append(f"Powód: {alert.reason}")
 
     if alert.alert_type in (ALERT_NEW_STORE_PRODUCT, ALERT_PREDROP, ALERT_RESTOCK):
         region_txt = f" ({alert.region})" if alert.region else ""

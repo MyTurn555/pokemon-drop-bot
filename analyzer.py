@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import difflib
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -103,6 +104,112 @@ class Alert:
     available: bool | None = None
     publisher: str | None = None
     published_at: datetime | None = None
+    reason: str | None = None
+
+
+_SIG_FILLER_TOKENS = {
+    "pokemon",
+    "tcg",
+    "scarlet",
+    "violet",
+    "sword",
+    "shield",
+    "mega",
+    "evolution",
+    "evolutions",
+    "wersja",
+    "angielska",
+    "japonska",
+    "english",
+    "japanese",
+    "preorder",
+    "pre",
+    "order",
+    "przedsprzedaz",
+    "sealed",
+    "box",
+    "display",
+    "pack",
+    "packs",
+    "szt",
+    "boosterow",
+    "en",
+    "jp",
+    "jpn",
+    "jap",
+    "the",
+    "and",
+    "of",
+    "with",
+    "new",
+    "nowosc",
+    "zestaw",
+    "collection",
+}
+
+
+def product_demand_signature(title: str, language: str = "EN") -> str:
+    """Tworzy znormalizowaną sygnaturę produktu do wykrywania „gorących” setów między sklepami."""
+    if not title:
+        return ""
+    norm = unicodedata.normalize("NFKD", title.lower())
+    text = "".join(ch for ch in norm if not unicodedata.combining(ch))
+    text = _NON_ALNUM_RE.sub(" ", text)
+    text = _WS_RE.sub(" ", text).strip()
+
+    # Najpierw ujednolicamy frazy formatów sealed przed usunięciem słów wypełniających
+    replacements = [
+        (r"\b(pokemon center|pc etb)\b", " pc_etb "),
+        (r"\b(elite trainer box|etb)\b", " etb "),
+        (r"\b(ultra premium|upc)\b", " upc "),
+        (r"\b(super premium|spc)\b", " spc "),
+        (r"\bbooster bundle\b", " booster_bundle "),
+        (r"\b(booster display|booster box|display box|pokemon display)\b", " booster_box "),
+        (r"\b(sealed case|booster case|etb case)\b", " sealed_case "),
+    ]
+    for pattern, repl in replacements:
+        text = re.sub(pattern, repl, text)
+
+    tokens = [
+        tok
+        for tok in text.split()
+        if tok not in _SIG_FILLER_TOKENS and (len(tok) >= 2 or tok.isdigit())
+    ]
+    unique_tokens = sorted(set(tokens))
+    if len(unique_tokens) < 2:
+        return ""
+    return f"{language.upper()}::{' '.join(unique_tokens)}"
+
+
+def _parse_iso_utc(raw: str | None) -> datetime | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    try:
+        text = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
+        dt = datetime.fromisoformat(text)
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def _is_within_days(ts_iso: str | None, days: int, now_utc: datetime) -> bool:
+    if days <= 0:
+        return False
+    dt = _parse_iso_utc(ts_iso)
+    if dt is None:
+        return False
+    return (now_utc - dt) <= timedelta(days=days)
+
+
+def _cooldown_active(last_alert_iso: str | None, cooldown_hours: int, now_utc: datetime) -> bool:
+    if cooldown_hours <= 0:
+        return False
+    dt = _parse_iso_utc(last_alert_iso)
+    if dt is None:
+        return False
+    return (now_utc - dt) < timedelta(hours=cooldown_hours)
 
 
 def is_pokemon_center_exclusive(text: str) -> bool:
@@ -453,6 +560,37 @@ def analyze_cycle(
             )
 
     # --- 2. Analiza sklepów (Shopify + polskie multi-engine) ---
+    hot_threshold = int(config.get("auto_hot_oos_store_threshold", 3))
+    fresh_days = int(config.get("auto_restock_fresh_days", 90))
+    cooldown_hours = int(config.get("restock_cooldown_hours", 12))
+
+    # Budujemy mapę wyprzedanych (OOS) produktów po sygnaturze popytu z historii oraz bieżącego cyklu
+    oos_stores_by_sig: dict[str, set[str]] = {}
+    for meta in tracked_products.values():
+        if not isinstance(meta, dict) or meta.get("available", True):
+            continue
+        store_nm = str(meta.get("store", "") or "").strip()
+        sig_val = str(meta.get("demand_sig", "") or "").strip()
+        if not sig_val and meta.get("title"):
+            sig_val = product_demand_signature(
+                str(meta.get("title", "")), str(meta.get("language", "EN"))
+            )
+        if sig_val and store_nm:
+            oos_stores_by_sig.setdefault(sig_val, set()).add(store_nm)
+
+    for shop_res in shopify_results:
+        if not shop_res.ok or shop_res.not_modified:
+            continue
+        for product in shop_res.products:
+            if product.available:
+                continue
+            ok_sealed, lang, _ = is_sealed_product(product, config)
+            if not ok_sealed:
+                continue
+            sig_val = product_demand_signature(product.title, lang)
+            if sig_val:
+                oos_stores_by_sig.setdefault(sig_val, set()).add(product.store_name)
+
     for shop_res in shopify_results:
         # Dla błędów i HTTP 304 nie ruszamy zapisanych produktów tego sklepu
         if not shop_res.ok or shop_res.not_modified:
@@ -468,6 +606,7 @@ def analyze_cycle(
                 continue
 
             is_pc = is_pokemon_center_exclusive(product.title)
+            demand_sig = product_demand_signature(product.title, lang)
 
             if dry_run:
                 sealed_snapshot.append(
@@ -489,6 +628,21 @@ def analyze_cycle(
             prev = tracked_products.get(product.product_key)
             now_iso = utc_now_iso()
 
+            first_seen = (
+                str(prev.get("first_seen"))
+                if (isinstance(prev, dict) and prev.get("first_seen"))
+                else now_iso
+            )
+            # Starsze wpisy ze state.json bez pola `is_baseline` traktujemy bezpiecznie jako baseline
+            is_baseline_item = (
+                bool(prev.get("is_baseline", True))
+                if isinstance(prev, dict)
+                else bool(suppress_store)
+            )
+            last_restock_alert_at = (
+                prev.get("last_restock_alert_at") if isinstance(prev, dict) else None
+            )
+
             if not dry_run:
                 tracked_products[product.product_key] = {
                     "title": product.title,
@@ -501,6 +655,10 @@ def analyze_cycle(
                     "matched_set": matched_set,
                     "is_pokemon_center": is_pc,
                     "language": lang,
+                    "demand_sig": demand_sig,
+                    "first_seen": first_seen,
+                    "is_baseline": is_baseline_item,
+                    "last_restock_alert_at": last_restock_alert_at,
                     "last_seen": now_iso,
                 }
                 baseline_products_count += 1
@@ -530,25 +688,48 @@ def analyze_cycle(
                 )
             else:
                 was_available = bool(prev.get("available", False))
-                # Restock zgłaszamy dla produktów z priority_sets LUB ekskluzywów Pokémon Center
-                if not was_available and product.available and (matched_set or is_pc):
-                    alerts.append(
-                        Alert(
-                            alert_type=ALERT_RESTOCK,
-                            badge=ALERT_BADGES[ALERT_RESTOCK],
-                            title=product.title,
-                            url=product.url,
-                            priority=True,
-                            is_pokemon_center=is_pc,
-                            matched_set=matched_set,
-                            language=lang,
-                            source_name=product.store_name,
-                            region=product.region,
-                            price=product.price,
-                            currency=product.currency,
-                            available=True,
-                        )
+                if not was_available and product.available:
+                    oos_count = len(oos_stores_by_sig.get(demand_sig, set())) if demand_sig else 0
+                    is_hot_by_demand = bool(demand_sig) and oos_count >= hot_threshold
+                    is_fresh_new = (not is_baseline_item) and _is_within_days(
+                        first_seen, fresh_days, now_utc
                     )
+                    should_alert_restock = bool(
+                        matched_set or is_pc or is_hot_by_demand or is_fresh_new
+                    )
+                    if should_alert_restock and not _cooldown_active(
+                        last_restock_alert_at, cooldown_hours, now_utc
+                    ):
+                        if is_pc:
+                            reason = "💎 Pokémon Center Exclusive"
+                        elif matched_set:
+                            reason = f"🔥 Priorytetowy set ({matched_set})"
+                        elif is_hot_by_demand:
+                            reason = f"📈 Gorący produkt (wyprzedany w {oos_count} sklepach)"
+                        else:
+                            reason = f"🆕 Świeży produkt (<{fresh_days} dni od premiery w sklepie)"
+
+                        if not dry_run:
+                            tracked_products[product.product_key]["last_restock_alert_at"] = now_iso
+
+                        alerts.append(
+                            Alert(
+                                alert_type=ALERT_RESTOCK,
+                                badge=ALERT_BADGES[ALERT_RESTOCK],
+                                title=product.title,
+                                url=product.url,
+                                priority=bool(matched_set or is_pc or is_hot_by_demand),
+                                is_pokemon_center=is_pc,
+                                matched_set=matched_set,
+                                language=lang,
+                                source_name=product.store_name,
+                                region=product.region,
+                                price=product.price,
+                                currency=product.currency,
+                                available=True,
+                                reason=reason,
+                            )
+                        )
 
         if not dry_run and is_new_store:
             known_stores.add(shop_res.store_name)

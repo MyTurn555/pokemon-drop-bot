@@ -72,6 +72,9 @@ Copy-Item .env.example .env
 ## Dostosowanie konfiguracji (`config.json`)
 
 - **Wyłączenie japońskich produktów:** ustaw `"JP": false` w sekcji `"languages_enabled"`.
-- **Dodanie nowych setów priorytetowych:** dopisz nazwę do tablicy `"priority_sets"` (np. `"Ascended Heroes"`).
+- **Dodanie nowych setów priorytetowych:** dopisz nazwę do tablicy `"priority_sets"` (np. `"Ascended Heroes"`). Dodatkowo bot sam wykrywa „gorące” nowe sety:
+  - `"auto_hot_oos_store_threshold": 3` — jeśli dany produkt sealed jest wyprzedany (`BRAK`) w co najmniej 3 sklepach naraz, bot automatycznie pilnuje jego `♻️ RESTOCK`.
+  - `"auto_restock_fresh_days": 90` — dla świeżych produktów dodanych po baseline bot automatycznie pilnuje restocków przez 90 dni.
+  - `"restock_cooldown_hours": 12` — blokada spamu przy wahaniach stanu magazynowego w tym samym sklepie.
 - **Włączenie ntfy.sh:** ustaw `"ntfy_enabled": true` w `"notifications"` i uzupełnij `NTFY_TOPIC` w `.env` lub GitHub Secrets.
 - **Szybkość i równoległość:** parametry `"shopify_max_workers"`, `"rss_max_workers"` oraz `"news_similarity_threshold"` (deduplikacja newsów).
