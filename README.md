@@ -18,6 +18,7 @@ Powiadomienia trafiają natychmiast na **Telegram** (HTML) oraz opcjonalnie na *
 - `sources_shopify.py` — równoległe pobieranie `/products.json?limit=50` ze zweryfikowanych sklepów Shopify (PL, EU, UK) bez blokad anty-botowych, z cache `ETag / 304`.
 - `sources_pl_shops.py` — równoległe pobieranie z polskich sklepów multi-engine (WooCommerce API/HTML, Shoper V2/Classic, IdoSell, PrestaShop, Sky-Shop).
 - `sources_cardmarket.py` — oficjalny katalog i przewodnik cenowy **Cardmarket S3 JSON** (cache 24h) z porównaniem do `trend` i bezpośrednim linkiem z filtrem języka EN/JP.
+- `ai_analyst.py` — darmowy analityk inwestycyjny **Google Gemini API** (oparty o twarde dane ze 171 sklepów, historii cen i Cardmarket + wyszukiwarkę Google).
 - `analyzer.py` — filtrowanie wyłącznie produktów **sealed** o najwyższym potencjale (wykluczenie singli, graded, akcesoriów, blasterów/tinów, Rip & Ship, spamu z USA/Amazon/Walmart, TCG Pocket i niechcianych języków), priorytet VIP **💎 Pokémon Center Exclusive**, rygorystyczny filtr świeżości newsów (`rss_max_age_hours`: 48h na każdym przebiegu), deduplikacja podobnych tytułów newsów oraz automatyczny cichy baseline dla każdego nowo dodanego sklepu (`known_stores`).
 - `notifier.py` — formatowanie i wysyłka alertów HTML na Telegram oraz JSON na ntfy.sh + jednorazowy alert awaryjny po 3 kolejnych całkowicie nieudanych przebiegach.
 - `storage.py` — atomowa obsługa pliku `state.json`.
@@ -47,8 +48,8 @@ Copy-Item .env.example .env
 
 # 6. Lokalna wyszukiwarka na żądanie (171 sklepów PL/EU/UK, nie zmienia state.json)
 .\.venv\Scripts\python main.py --search "pokemon center"
-.\.venv\Scripts\python main.py --search "prismatic evolutions etb" --in-stock
-.\.venv\Scripts\python main.py --search "151" --all-formats
+.\.venv\Scripts\python main.py --search "destined rivals etb" --ai
+.\.venv\Scripts\python main.py --test-ai
 # ...albo po prostu kliknij dwukrotnie plik szukaj.bat w folderze projektu!
 ```
 

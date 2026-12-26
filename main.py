@@ -13,6 +13,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 
+from ai_analyst import analyze_product_with_ai, get_gemini_api_key
 from analyzer import (
     Alert,
     _any_keyword_matches,
@@ -277,8 +278,18 @@ def run_cycle(
     alerts_to_send = alerts[:max_alerts]
     dropped_count = max(0, len(alerts) - len(alerts_to_send))
 
+    ai_max_calls = int(config.get("ai_max_calls_per_cycle", 5))
+    ai_calls_used = 0
     sent_count = 0
     for alert in alerts_to_send:
+        if (
+            alert.market_ctx is not None
+            and ai_calls_used < ai_max_calls
+            and config.get("ai_analysis_enabled", True)
+            and get_gemini_api_key()
+        ):
+            alert.ai_analysis = analyze_product_with_ai(alert.market_ctx, config)
+            ai_calls_used += 1
         print(f"[ALERT] {alert.badge} | {alert.title} ({alert.source_name})")
         if send_alert(alert, config):
             sent_count += 1
@@ -370,6 +381,7 @@ def run_search(
     only_in_stock: bool = False,
     all_formats: bool = False,
     cardmarket_index: dict[str, dict[str, Any]] | None = None,
+    with_ai: bool = False,
 ) -> list[dict[str, Any]]:
     """Przeszukuje na żywo wszystkie 171 sklepów PL/EU/UK pod konkretną frazę."""
     clean_query = query.strip()
@@ -489,7 +501,68 @@ def run_search(
 
     if len(matches) > 60:
         print(f"\n... (+{len(matches) - 60} kolejnych wyników)")
+
+    if with_ai and matches:
+        best = matches[0]
+        cm_idx = cardmarket_index or {}
+        best_sig = product_demand_signature(best["title"], best["language"])
+        in_stock_stores: set[str] = set()
+        oos_stores: set[str] = set()
+        other_prices: list[tuple[float, str]] = []
+        for res in all_results:
+            if not res.ok:
+                continue
+            for p in res.products:
+                p_lang = detect_language(f"{p.title} {' '.join(p.tags)}", default_lang="EN")
+                if product_demand_signature(p.title, p_lang) != best_sig:
+                    continue
+                if p.available:
+                    in_stock_stores.add(p.store_name)
+                    p_pln = _approx_pln(p.price, p.currency or "PLN")
+                    if p.store_name != best["store_name"] and p_pln >= 80.0 and p_pln != float("inf"):
+                        other_prices.append((p_pln, p.store_name))
+                else:
+                    oos_stores.add(p.store_name)
+        other_cheapest = min(other_prices, key=lambda x: x[0]) if other_prices else None
+        cm_e = best.get("cm_entry")
+        cm_eur = float(cm_e["trend_eur"]) if (cm_e and cm_e.get("trend_eur")) else None
+        cm_pln = to_pln(cm_eur, "EUR", config) if cm_eur else None
+        ctx = {
+            "title": best["title"],
+            "matched_set": best.get("matched_set"),
+            "language": best["language"],
+            "is_pokemon_center": best["is_pc"],
+            "alert_type": "wyszukiwanie lokalne",
+            "store_name": best["store_name"],
+            "region": best["region"],
+            "price": best["price"],
+            "currency": best["currency"],
+            "approx_pln": best["approx_pln"] if best["approx_pln"] != float("inf") else None,
+            "in_stock_stores": len(in_stock_stores),
+            "oos_stores": len(oos_stores),
+            "other_cheapest_pln": other_cheapest[0] if other_cheapest else None,
+            "other_cheapest_store": other_cheapest[1] if other_cheapest else None,
+            "cm_trend_eur": cm_eur,
+            "cm_trend_pln": cm_pln,
+            "cm_low_eur": cm_e.get("low_eur") if cm_e else None,
+            "cm_is_pure_lang": bool(cm_e.get("is_pure_lang")) if cm_e else False,
+        }
+        run_ai_print(ctx, config)
     return matches
+
+
+def run_ai_print(ctx: dict[str, Any], config: dict[str, Any]) -> bool:
+    """Uruchamia i wypisuje analizę Gemini AI dla podanego kontekstu produktu."""
+    if not get_gemini_api_key():
+        print("\n[AI] Brak GEMINI_API_KEY w pliku .env.")
+        return False
+    print(f"\n🤖 ANALIZA AI (Gemini) dla: {ctx.get('title')}...")
+    text = analyze_product_with_ai(ctx, config)
+    if not text:
+        print("[AI] Nie udało się uzyskać odpowiedzi z Gemini API.")
+        return False
+    print(text)
+    return True
 
 
 def run_interactive(
@@ -525,7 +598,7 @@ def run_interactive(
         except (EOFError, KeyboardInterrupt):
             return 0
         only_stock = stock_ans in ("t", "tak", "y", "yes")
-        run_search(
+        matches = run_search(
             config=config,
             pl_shops=pl_shops,
             query=query,
@@ -533,6 +606,37 @@ def run_interactive(
             all_formats=False,
             cardmarket_index=cardmarket_index,
         )
+        if matches and get_gemini_api_key():
+            try:
+                ai_ans = input("\nPrzeanalizować najlepszą ofertę przez AI (Gemini)? [T/n]: ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                return 0
+            if ai_ans not in ("n", "nie", "no"):
+                best = matches[0]
+                cm_e = best.get("cm_entry")
+                cm_eur = float(cm_e["trend_eur"]) if (cm_e and cm_e.get("trend_eur")) else None
+                cm_pln = to_pln(cm_eur, "EUR", config) if cm_eur else None
+                run_ai_print(
+                    {
+                        "title": best["title"],
+                        "matched_set": best.get("matched_set"),
+                        "language": best["language"],
+                        "is_pokemon_center": best["is_pc"],
+                        "alert_type": "wyszukiwanie lokalne",
+                        "store_name": best["store_name"],
+                        "region": best["region"],
+                        "price": best["price"],
+                        "currency": best["currency"],
+                        "approx_pln": best["approx_pln"] if best["approx_pln"] != float("inf") else None,
+                        "in_stock_stores": sum(1 for m in matches if m["available"]),
+                        "oos_stores": sum(1 for m in matches if not m["available"]),
+                        "cm_trend_eur": cm_eur,
+                        "cm_trend_pln": cm_pln,
+                        "cm_low_eur": cm_e.get("low_eur") if cm_e else None,
+                        "cm_is_pure_lang": bool(cm_e.get("is_pure_lang")) if cm_e else False,
+                    },
+                    config,
+                )
 
 
 def parse_args() -> argparse.Namespace:
@@ -590,6 +694,16 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Uruchamia interaktywną wyszukiwarkę lokalną z gotowymi skrótami.",
     )
+    parser.add_argument(
+        "--ai",
+        action="store_true",
+        help="Z flagą --search uruchamia analizę inwestycyjną Gemini AI dla najlepszej oferty.",
+    )
+    parser.add_argument(
+        "--test-ai",
+        action="store_true",
+        help="Testuje połączenie z darmowym Google Gemini API na przykładowym produkcie.",
+    )
     return parser.parse_args()
 
 
@@ -607,6 +721,30 @@ def main() -> int:
 
     config = load_config(config_path)
     pl_shops = load_pl_shops(config, config_path)
+    if args.test_ai:
+        sample_ctx = {
+            "title": "Pokémon TCG: Scarlet & Violet – Destined Rivals – Elite Trainer Box",
+            "matched_set": "Destined Rivals",
+            "language": "EN",
+            "is_pokemon_center": False,
+            "alert_type": "restock",
+            "store_name": "Hej Mistrzu",
+            "region": "PL",
+            "price": 430.0,
+            "currency": "PLN",
+            "approx_pln": 430.0,
+            "in_stock_stores": 4,
+            "oos_stores": 7,
+            "other_cheapest_pln": 459.0,
+            "other_cheapest_store": "Card Dojo",
+            "hist_lowest_pln": 430.0,
+            "cm_trend_eur": 109.0,
+            "cm_trend_pln": 468.7,
+            "cm_low_eur": 85.0,
+            "cm_is_pure_lang": False,
+        }
+        return 0 if run_ai_print(sample_ctx, config) else 1
+
     cardmarket_index = (
         load_cardmarket_index(config, config_path.parent)
         if config.get("cardmarket_enabled", True) and not args.test_notify
@@ -626,6 +764,7 @@ def main() -> int:
             only_in_stock=args.in_stock,
             all_formats=args.all_formats,
             cardmarket_index=cardmarket_index,
+            with_ai=args.ai,
         )
         return 0
 

@@ -111,6 +111,8 @@ class Alert:
     price_note: str | None = None
     cm_note: str | None = None
     cm_url: str | None = None
+    ai_analysis: str | None = None
+    market_ctx: dict[str, Any] | None = None
 
 
 _DEFAULT_RATES_PLN = {
@@ -777,6 +779,61 @@ def analyze_cycle(
             return True, None, "🏆 Najniższa / jedyna dostępna oferta", cm_note, cm_url
         return True, None, None, cm_note, cm_url
 
+    def _build_market_ctx(
+        product: ShopifyProduct,
+        sig: str,
+        lang: str,
+        matched_set: str | None,
+        is_pc: bool,
+        approx_pln: float | None,
+        alert_type: str,
+    ) -> dict[str, Any]:
+        """Składa kontekst rynkowy z 171 sklepów, historii cen, Cardmarket i newsów dla AI."""
+        by_store = in_stock_prices_by_sig.get(sig, {}) if sig else {}
+        other_offers = [(p, s) for s, p in by_store.items() if s != product.store_name]
+        other_cheapest = min(other_offers, key=lambda x: x[0]) if other_offers else None
+        hist = hist_before.get(sig) if sig else None
+        cm_entry = cm_idx.get(sig) if (cm_enabled and sig) else None
+        cm_trend_eur = float(cm_entry["trend_eur"]) if (cm_entry and cm_entry.get("trend_eur")) else None
+        cm_trend_pln = to_pln(cm_trend_eur, "EUR", config) if cm_trend_eur else None
+
+        reprint_news: list[str] = []
+        if matched_set:
+            ms_low = matched_set.lower()
+            for meta in state.get("seen_news", {}).values():
+                if not isinstance(meta, dict):
+                    continue
+                t_str = str(meta.get("title", "") or "")
+                if ms_low in t_str.lower() and any(
+                    kw in t_str.lower() for kw in ("reprint", "dodruk", "wave", "restock", "allocation")
+                ):
+                    reprint_news.append(t_str)
+                    if len(reprint_news) >= 3:
+                        break
+
+        return {
+            "title": product.title,
+            "matched_set": matched_set,
+            "language": lang,
+            "is_pokemon_center": is_pc,
+            "alert_type": alert_type,
+            "store_name": product.store_name,
+            "region": product.region,
+            "price": product.price,
+            "currency": product.currency,
+            "approx_pln": approx_pln,
+            "in_stock_stores": len(by_store),
+            "oos_stores": len(oos_stores_by_sig.get(sig, set())) if sig else 0,
+            "other_cheapest_pln": other_cheapest[0] if other_cheapest else None,
+            "other_cheapest_store": other_cheapest[1] if other_cheapest else None,
+            "hist_lowest_pln": float(hist["lowest_pln"]) if (hist and hist.get("lowest_pln") is not None) else None,
+            "cm_trend_eur": cm_trend_eur,
+            "cm_trend_pln": cm_trend_pln,
+            "cm_low_eur": cm_entry.get("low_eur") if cm_entry else None,
+            "cm_is_pure_lang": bool(cm_entry.get("is_pure_lang")) if cm_entry else False,
+            "recent_reprint_news": reprint_news,
+        }
+
     for shop_res in shopify_results:
         # Dla błędów i HTTP 304 nie ruszamy zapisanych produktów tego sklepu
         if not shop_res.ok or shop_res.not_modified:
@@ -904,6 +961,9 @@ def analyze_cycle(
                         price_note=price_note,
                         cm_note=cm_note,
                         cm_url=cm_url,
+                        market_ctx=_build_market_ctx(
+                            product, demand_sig, lang, matched_set, is_pc, approx_pln, alert_type
+                        ),
                     )
                 )
             else:
@@ -964,6 +1024,9 @@ def analyze_cycle(
                                 price_note=price_note,
                                 cm_note=cm_note,
                                 cm_url=cm_url,
+                                market_ctx=_build_market_ctx(
+                                    product, demand_sig, lang, matched_set, is_pc, approx_pln, ALERT_RESTOCK
+                                ),
                             )
                         )
                 elif (
@@ -1008,6 +1071,9 @@ def analyze_cycle(
                                             price_note=price_note,
                                             cm_note=cm_note,
                                             cm_url=cm_url,
+                                            market_ctx=_build_market_ctx(
+                                                product, demand_sig, lang, matched_set, is_pc, approx_pln, ALERT_PRICE_DROP
+                                            ),
                                         )
                                     )
                                 elif block_reason == "more_expensive_store":

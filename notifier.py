@@ -76,6 +76,8 @@ def format_telegram_html(alert: Alert) -> str:
         lines.append(f"{html.escape(alert.price_note)}")
     if alert.cm_note:
         lines.append(f"{html.escape(alert.cm_note)}")
+    if alert.ai_analysis:
+        lines.append(f"🤖 <b>ANALIZA AI (Gemini):</b>\n{html.escape(alert.ai_analysis)}")
 
     if alert.alert_type in (
         ALERT_NEW_STORE_PRODUCT,
@@ -180,6 +182,8 @@ def send_ntfy_alert(alert: Alert, timeout: int = 15) -> bool:
         lines.append(alert.price_note)
     if alert.cm_note:
         lines.append(alert.cm_note)
+    if alert.ai_analysis:
+        lines.append(f"ANALIZA AI:\n{alert.ai_analysis}")
 
     if alert.alert_type in (
         ALERT_NEW_STORE_PRODUCT,
