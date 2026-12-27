@@ -144,6 +144,16 @@ def parse_feed_xml(xml_bytes: bytes, source_cfg: dict[str, Any]) -> list[NewsIte
     if rss_items:
         for entry in rss_items:
             raw_title = html.unescape(_find_text(entry, "title"))
+            desc_raw = _find_text(
+                entry,
+                "description",
+                "{http://purl.org/rss/1.0/modules/content/}encoded",
+            )
+            # Bluesky RSS zostawia pusty `<title>` i wrzuca treść posta w `<description>`
+            if not raw_title and desc_raw:
+                clean_desc = _strip_html(desc_raw)
+                first_line = clean_desc.splitlines()[0].strip() if clean_desc else ""
+                raw_title = (first_line or clean_desc)[:180].strip()
             if not raw_title:
                 continue
 
@@ -161,11 +171,6 @@ def parse_feed_xml(xml_bytes: bytes, source_cfg: dict[str, Any]) -> list[NewsIte
                 entry,
                 "pubDate",
                 "{http://purl.org/dc/elements/1.1/}date",
-            )
-            desc_raw = _find_text(
-                entry,
-                "description",
-                "{http://purl.org/rss/1.0/modules/content/}encoded",
             )
 
             # W Google News opis bywa powtórzeniem tytułu z wydawcą, więc nie szukamy w nim ślepo

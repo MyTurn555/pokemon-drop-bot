@@ -4,6 +4,7 @@
     "JP": true
   },
   "priority_sets": [
+    "Flowing Fists",
     "30th Celebration",
     "Ascended Heroes",
     "Phantasmal Flames",
@@ -175,7 +176,14 @@
     "pokemon center exclusive",
     "pokemon center etb",
     "pokemon center drop",
-    "pokemon center pre-order"
+    "pokemon center pre-order",
+    "pokemon center queue",
+    "virtual queue",
+    "live on pokemon center",
+    "pokemon center uk",
+    "pokemon center de",
+    "pokemon center germany",
+    "vorbestellung"
   ],
   "notifications": {
     "telegram_enabled": true,
@@ -187,6 +195,7 @@
   "auto_hot_oos_store_threshold": 3,
   "auto_restock_fresh_days": 90,
   "restock_cooldown_hours": 12,
+  "pc_etb_cooldown_hours": 1,
   "price_guard_enabled": true,
   "min_valid_sealed_price_pln": 80.0,
   "price_compare_tolerance_pct": 0.0,
@@ -201,7 +210,8 @@
   },
   "cardmarket_enabled": true,
   "cardmarket_cache_file": "cardmarket_cache.json",
-  "cardmarket_cache_ttl_hours": 24,
+  "cardmarket_cache_ttl_hours": 6,
+  "cardmarket_pc_etb_drop_pct": 5.0,
   "cardmarket_en_max_over_trend_pct": 10.0,
   "cardmarket_pure_max_over_trend_pct": 5.0,
   "ai_analysis_enabled": true,
@@ -218,7 +228,7 @@
   "ai_max_calls_per_cycle": 5,
   "ai_timeout_seconds": 12,
   "news_similarity_threshold": 0.72,
-  "shopify_max_workers": 12,
+  "shopify_max_workers": 4,
   "rss_max_workers": 3,
   "http_timeout_seconds": 15,
   "max_consecutive_failures_alert": 3,
@@ -291,6 +301,30 @@
       "name": "Poke-Collect Blog",
       "url": "https://poke-collect.com/blogs/news.atom",
       "is_google_news": false,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "PokeGuardian (Bluesky RSS)",
+      "url": "https://bsky.app/profile/pokeguardian.bsky.social/rss",
+      "is_google_news": false,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "PokemonRestocks (Bluesky RSS)",
+      "url": "https://bsky.app/profile/pokemonrestocks.bsky.social/rss",
+      "is_google_news": false,
+      "lang": "EN",
+      "require_tcg_context": false,
+      "enabled": true
+    },
+    {
+      "name": "Google News DE - Pokemon Center ETB",
+      "url": "https://news.google.com/rss/search?q=%22Pokemon+Center%22+%28%22Elite+Trainer+Box%22+OR+ETB+OR+Vorbestellung+OR+preorder+OR+restock%29+when:14d&hl=de&gl=DE&ceid=DE:de",
+      "is_google_news": true,
       "lang": "EN",
       "require_tcg_context": false,
       "enabled": true

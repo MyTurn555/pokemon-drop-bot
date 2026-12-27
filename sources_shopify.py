@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from typing import Any
@@ -111,6 +113,12 @@ def build_store_url(store_cfg: dict[str, Any]) -> str:
     return base_url + endpoint
 
 
+# Delikatny odstęp między zapytaniami do sklepów Shopify (ochrona przed wspólnym limitem HTTP 429)
+_SHOPIFY_LOCK = threading.Lock()
+_SHOPIFY_LAST_REQ = 0.0
+_SHOPIFY_MIN_INTERVAL = 0.35
+
+
 def fetch_store_products(
     store_cfg: dict[str, Any],
     etag_cache: dict[str, str],
@@ -118,6 +126,7 @@ def fetch_store_products(
     use_etag: bool = True,
 ) -> ShopifyFetchResult:
     """Pobiera produkty jednego sklepu Shopify z opcjonalnym cache ETag/304."""
+    global _SHOPIFY_LAST_REQ
     store_name = str(store_cfg.get("name", "Unknown Store"))
     region = str(store_cfg.get("region", "EU"))
     base_url = str(store_cfg.get("base_url", "")).rstrip("/")
@@ -128,18 +137,37 @@ def fetch_store_products(
     if use_etag and url in etag_cache and etag_cache[url]:
         headers["If-None-Match"] = etag_cache[url]
 
-    try:
-        resp = requests.get(url, headers=headers, timeout=timeout)
-    except requests.RequestException as exc:
-        return ShopifyFetchResult(
-            store_name=store_name,
-            region=region,
-            url=url,
-            status_code=0,
-            ok=False,
-            error=str(exc),
-        )
+    resp: requests.Response | None = None
+    for attempt in range(2):
+        with _SHOPIFY_LOCK:
+            now = time.monotonic()
+            wait_s = _SHOPIFY_MIN_INTERVAL - (now - _SHOPIFY_LAST_REQ)
+            if wait_s > 0:
+                time.sleep(wait_s)
+            _SHOPIFY_LAST_REQ = time.monotonic()
 
+        try:
+            resp = requests.get(url, headers=headers, timeout=timeout)
+        except requests.RequestException as exc:
+            return ShopifyFetchResult(
+                store_name=store_name,
+                region=region,
+                url=url,
+                status_code=0,
+                ok=False,
+                error=str(exc),
+            )
+        if resp.status_code == 429 and attempt == 0:
+            retry_after = resp.headers.get("Retry-After")
+            try:
+                delay = min(max(float(retry_after), 1.5), 6.0) if retry_after else 3.0
+            except ValueError:
+                delay = 3.0
+            time.sleep(delay)
+            continue
+        break
+
+    assert resp is not None
     new_etag = resp.headers.get("ETag")
 
     # HTTP 304: katalog nie zmienił się od ostatniego sprawdzenia

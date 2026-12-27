@@ -432,6 +432,7 @@ def parse_prestashop_html(
     region: str,
     default_currency: str,
     base_url: str,
+    json_prices: dict[str, float] | None = None,
 ) -> list[ShopifyProduct]:
     """Parsuje listę wyników wyszukiwania w sklepach PrestaShop (`data-id-product`)."""
     store_key = store_name.lower().strip()
@@ -485,18 +486,20 @@ def parse_prestashop_html(
 
         url = urljoin(base_url.rstrip("/") + "/", href)
 
-        # Cena: preferujemy aktualną cenę promocyjną/listingową (pomijamy regular-price)
-        price: float | None = None
-        for price_pat in (
-            r'class="[^"]*current-price-discount[^"]*"[^>]*>([^<]+)<',
-            r'class="[^"]*price--listing[^"]*"[^>]*>([^<]+)<',
-            r'<span[^>]*class="[^"]*\bprice\b[^"]*"[^>]*>([^<]+)<',
-        ):
-            pm = re.search(price_pat, snippet, re.I)
-            if pm:
-                price = _extract_pln_price(pm.group(1))
-                if price is not None:
-                    break
+        # Cena: preferujemy dokładną liczbę `price_amount` z JSON PrestaShop (chroni przed etykietą "Oszczędzasz X zł"),
+        # a dopiero w razie jej braku parsujemy HTML.
+        price: float | None = json_prices.get(pid) if json_prices else None
+        if price is None:
+            for price_pat in (
+                r'class="[^"]*current-price-discount[^"]*"[^>]*>([^<]+)<',
+                r'class="[^"]*price--listing[^"]*"[^>]*>([^<]+)<',
+                r'<span[^>]*class="[^"]*\bprice\b[^"]*"[^>]*>([^<]+)<',
+            ):
+                pm = re.search(price_pat, snippet, re.I)
+                if pm:
+                    price = _extract_pln_price(pm.group(1))
+                    if price is not None:
+                        break
         if price is None:
             price = _extract_pln_price(snippet)
 
@@ -796,16 +799,35 @@ def fetch_pl_shop(
         products = parse_idosell_html(resp.text, store_name, region, currency, base_url)
     elif engine == "prestashop":
         # Wiele sklepów PrestaShop zwraca JSON z polem `rendered_products` (HTML listy)
+        # oraz dokładnym `price_amount` w liście `products`
         html_body = resp.text
+        json_prices: dict[str, float] = {}
         ct = resp.headers.get("Content-Type", "").lower()
         if "application/json" in ct or resp.text.lstrip().startswith("{"):
             try:
                 js = resp.json()
-                if isinstance(js, dict) and isinstance(js.get("rendered_products"), str):
-                    html_body = js["rendered_products"]
+                if isinstance(js, dict):
+                    if isinstance(js.get("rendered_products"), str):
+                        html_body = js["rendered_products"]
+                    raw_ps_prods = js.get("products")
+                    if isinstance(raw_ps_prods, list):
+                        for pp in raw_ps_prods:
+                            if not isinstance(pp, dict):
+                                continue
+                            pid_ps = str(pp.get("id_product", "") or "").strip()
+                            amt = pp.get("price_amount")
+                            if pid_ps and amt is not None:
+                                try:
+                                    fval = float(amt)
+                                    if fval > 0:
+                                        json_prices[pid_ps] = fval
+                                except (ValueError, TypeError):
+                                    pass
             except ValueError:
                 pass
-        products = parse_prestashop_html(html_body, store_name, region, currency, base_url)
+        products = parse_prestashop_html(
+            html_body, store_name, region, currency, base_url, json_prices=json_prices
+        )
     elif engine == "woo_html":
         products = parse_woo_html(resp.text, store_name, region, currency, base_url)
     elif engine == "skyshop":

@@ -10,6 +10,9 @@ from typing import Any
 import requests
 
 from analyzer import (
+    ALERT_CM_PC_ETB_DIP,
+    ALERT_CM_PC_ETB_LISTED,
+    ALERT_CM_PC_ETB_NEW,
     ALERT_NEW_PRODUCT_NEWS,
     ALERT_NEW_STORE_PRODUCT,
     ALERT_PREDROP,
@@ -56,7 +59,9 @@ def format_telegram_html(alert: Alert) -> str:
     """Buduje czytelną wiadomość HTML na Telegram z pełnym escapowaniem znaków."""
     lines: list[str] = []
 
-    if alert.is_pokemon_center:
+    if alert.is_pc_etb_en:
+        lines.append("💎🚨 <b>PRIORYTET #1 — POKÉMON CENTER ETB (EN)</b>")
+    elif alert.is_pokemon_center:
         lines.append("💎 <b>POKÉMON CENTER EXCLUSIVE</b>")
     elif alert.priority:
         lines.append("🔥 <b>PRIORYTETOWY SET</b>")
@@ -85,10 +90,16 @@ def format_telegram_html(alert: Alert) -> str:
         ALERT_PREDROP,
         ALERT_RESTOCK,
         ALERT_PRICE_DROP,
+        ALERT_CM_PC_ETB_NEW,
+        ALERT_CM_PC_ETB_LISTED,
+        ALERT_CM_PC_ETB_DIP,
     ):
         region_txt = f" ({html.escape(alert.region)})" if alert.region else ""
         lines.append(f"Sklep: {html.escape(alert.source_name)}{region_txt}")
-        status_txt = "DOSTĘPNY" if alert.available else "BRAK (PRE-DROP)"
+        if alert.alert_type in (ALERT_CM_PC_ETB_NEW, ALERT_CM_PC_ETB_LISTED, ALERT_CM_PC_ETB_DIP):
+            status_txt = "DOSTĘPNY" if alert.available else "BRAK OFERT (CZEKAJ NA PREMIERĘ)"
+        else:
+            status_txt = "DOSTĘPNY" if alert.available else "BRAK (PRE-DROP)"
         price_txt = html.escape(_format_price(alert.price, alert.currency))
         lines.append(f"Cena: <b>{price_txt}</b> | Stan: <b>{status_txt}</b>")
     else:
@@ -160,6 +171,9 @@ def _ntfy_tags(alert_type: str, priority: bool, is_pokemon_center: bool = False)
         ALERT_PREDROP: "eyes",
         ALERT_RESTOCK: "recycle",
         ALERT_PRICE_DROP: "chart_with_downwards_trend",
+        ALERT_CM_PC_ETB_NEW: "gem",
+        ALERT_CM_PC_ETB_LISTED: "rocket",
+        ALERT_CM_PC_ETB_DIP: "chart_with_downwards_trend",
     }
     tags.append(mapping.get(alert_type, "bell"))
     return tags
@@ -192,6 +206,9 @@ def send_ntfy_alert(alert: Alert, timeout: int = 15) -> bool:
         ALERT_PREDROP,
         ALERT_RESTOCK,
         ALERT_PRICE_DROP,
+        ALERT_CM_PC_ETB_NEW,
+        ALERT_CM_PC_ETB_LISTED,
+        ALERT_CM_PC_ETB_DIP,
     ):
         region_txt = f" ({alert.region})" if alert.region else ""
         lines.append(f"Sklep: {alert.source_name}{region_txt}")

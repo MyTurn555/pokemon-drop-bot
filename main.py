@@ -28,7 +28,7 @@ from analyzer import (
     to_pln,
 )
 from notifier import send_alert, send_failure_alert, send_test_notification
-from sources_cardmarket import load_cardmarket_index
+from sources_cardmarket import load_cardmarket_data
 from sources_pl_shops import fetch_all_pl_shops
 from sources_rss import RssFetchResult, fetch_all_rss
 from sources_shopify import ShopifyFetchResult, fetch_all_shopify
@@ -138,6 +138,14 @@ def _print_dry_run_report(
             price = f"{prod['price']:.2f} {prod['currency']}" if prod["price"] is not None else "brak ceny"
             print(f"  - [{prod['region']}] {prod['store_name']} | [{status}] {prod['title']} — {price}")
 
+    cm_pc = analysis.get("cm_pc_etbs_snapshot", [])
+    if cm_pc:
+        print(f"\n💎 RADAR CARDMARKET: NAJNOWSZE POKÉMON CENTER ETB (EN) (śledzone: {len(cm_pc)}):")
+        for e in cm_pc[:8]:
+            low_txt = f"{e['low_eur']:.0f}€ (~{to_pln(e['low_eur'], 'EUR', {}) or 0:.0f} PLN)" if e.get("low_eur") else "brak ofert"
+            trend_txt = f"{e['trend_eur']:.0f}€ (~{to_pln(e['trend_eur'], 'EUR', {}) or 0:.0f} PLN)" if e.get("trend_eur") else "brak"
+            print(f"  - {e.get('date_added','')} | low={low_txt:22s} | trend={trend_txt:22s} | {e['name']}")
+
     cheapest = analysis.get("cheapest_by_sig", [])
     if cheapest:
         print("\n🏆 NAJTAŃSZE DOSTĘPNE OFERTY DLA S-TIER SETÓW (porównanie 171 sklepów + Cardmarket):")
@@ -194,6 +202,7 @@ def run_cycle(
     etag_cache: dict[str, str],
     pl_shops: list[dict[str, Any]] | None = None,
     cardmarket_index: dict[str, dict[str, Any]] | None = None,
+    cardmarket_pc_etbs: dict[str, dict[str, Any]] | None = None,
     dry_run: bool = False,
     use_etag: bool = True,
 ) -> dict[str, Any]:
@@ -235,6 +244,7 @@ def run_cycle(
         config=config,
         dry_run=dry_run,
         cardmarket_index=cardmarket_index,
+        cardmarket_pc_etbs=cardmarket_pc_etbs,
     )
 
     if dry_run:
@@ -746,10 +756,10 @@ def main() -> int:
         }
         return 0 if run_ai_print(sample_ctx, config) else 1
 
-    cardmarket_index = (
-        load_cardmarket_index(config, config_path.parent)
+    cardmarket_index, cardmarket_pc_etbs = (
+        load_cardmarket_data(config, config_path.parent)
         if config.get("cardmarket_enabled", True) and not args.test_notify
-        else {}
+        else ({}, {})
     )
 
     if args.interactive:
@@ -786,6 +796,7 @@ def main() -> int:
             etag_cache={},
             pl_shops=pl_shops,
             cardmarket_index=cardmarket_index,
+            cardmarket_pc_etbs=cardmarket_pc_etbs,
             dry_run=True,
             use_etag=False,
         )
@@ -805,6 +816,7 @@ def main() -> int:
                     etag_cache=etag_cache,
                     pl_shops=pl_shops,
                     cardmarket_index=cardmarket_index,
+                    cardmarket_pc_etbs=cardmarket_pc_etbs,
                     dry_run=False,
                     use_etag=True,
                 )
@@ -822,6 +834,7 @@ def main() -> int:
         etag_cache=etag_cache,
         pl_shops=pl_shops,
         cardmarket_index=cardmarket_index,
+        cardmarket_pc_etbs=cardmarket_pc_etbs,
         dry_run=False,
         use_etag=True,
     )

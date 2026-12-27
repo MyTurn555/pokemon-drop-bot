@@ -85,20 +85,31 @@ def _is_cache_fresh(cache_path: Path, ttl_hours: float) -> bool:
     return age_s < max(1.0, ttl_hours) * 3600.0
 
 
-def _read_cache(cache_path: Path) -> dict[str, dict[str, Any]]:
+def _read_cache(cache_path: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Odczytuje cache `{index, pc_etbs}` (obsługuje też stary płaski format)."""
     try:
         data = json.loads(cache_path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
+        if not isinstance(data, dict):
+            return {}, {}
+        if "index" in data and isinstance(data["index"], dict):
+            pc_etbs = data.get("pc_etbs") if isinstance(data.get("pc_etbs"), dict) else {}
+            return data["index"], pc_etbs
+        return data, {}
     except (OSError, json.JSONDecodeError):
-        return {}
+        return {}, {}
 
 
-def _write_cache_atomic(cache_path: Path, index: dict[str, dict[str, Any]]) -> None:
+def _write_cache_atomic(
+    cache_path: Path,
+    index: dict[str, dict[str, Any]],
+    pc_etbs: dict[str, dict[str, Any]],
+) -> None:
     cache_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"index": index, "pc_etbs": pc_etbs}
     fd, tmp_name = tempfile.mkstemp(prefix=".cm_cache_", suffix=".tmp", dir=str(cache_path.parent))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as tmp_file:
-            json.dump(index, tmp_file, ensure_ascii=False, separators=(",", ":"))
+            json.dump(payload, tmp_file, ensure_ascii=False, separators=(",", ":"))
         os.replace(tmp_name, cache_path)
     except Exception:
         try:
@@ -106,6 +117,87 @@ def _write_cache_atomic(cache_path: Path, index: dict[str, dict[str, Any]]) -> N
         except OSError:
             pass
         raise
+
+
+def extract_cardmarket_pc_etbs(
+    products_list: list[dict[str, Any]],
+    price_guides_list: list[dict[str, Any]],
+    min_year: int = 2023,
+) -> dict[str, dict[str, Any]]:
+    """Wyciąga listę angielskich Pokémon Center Elite Trainer Box z katalogu Cardmarket S3."""
+    guides_by_id: dict[int, dict[str, Any]] = {}
+    for g in price_guides_list:
+        if not isinstance(g, dict):
+            continue
+        pid = g.get("idProduct")
+        if pid is not None:
+            try:
+                guides_by_id[int(pid)] = g
+            except (ValueError, TypeError):
+                continue
+
+    pc_etbs: dict[str, dict[str, Any]] = {}
+    cutoff_date = f"{min_year}-01-01"
+    non_en_markers = (
+        "top-trainer-box",
+        "top trainer box",
+        "german",
+        "deutsch",
+        "french",
+        "italian",
+        "spanish",
+        "chinese",
+        "korean",
+        "case",
+    )
+
+    for p in products_list:
+        if not isinstance(p, dict):
+            continue
+        name = str(p.get("name", "") or "").strip()
+        if not name:
+            continue
+        low = name.lower()
+        if not is_pokemon_center_exclusive(name):
+            continue
+        if "elite trainer box" not in low:
+            continue
+        if any(marker in low for marker in non_en_markers):
+            continue
+
+        date_added = str(p.get("dateAdded", "") or "")[:10]
+        if date_added and date_added < cutoff_date:
+            continue
+
+        try:
+            pid = int(p.get("idProduct"))
+        except (ValueError, TypeError):
+            continue
+
+        guide = guides_by_id.get(pid) or {}
+        low_eur = _extract_low_eur(guide)
+        trend_eur = _extract_trend_eur(guide)
+        avg_raw = guide.get("avg")
+        avg_eur: float | None = None
+        if avg_raw is not None:
+            try:
+                fv = float(avg_raw)
+                avg_eur = round(fv, 2) if fv > 0 else None
+            except (ValueError, TypeError):
+                pass
+
+        pc_etbs[str(pid)] = {
+            "id_product": pid,
+            "name": name,
+            "date_added": date_added,
+            "low_eur": round(low_eur, 2) if low_eur is not None else None,
+            "trend_eur": round(trend_eur, 2) if trend_eur is not None else None,
+            "avg_eur": avg_eur,
+            # Wymuszamy filtr ?language=1 (English), żeby uniknąć niemieckich ofert na Cardmarket
+            "search_url": build_cardmarket_search_url(name, "EN"),
+        }
+
+    return pc_etbs
 
 
 def build_cardmarket_index_from_data(
@@ -186,23 +278,25 @@ def build_cardmarket_index_from_data(
     return index
 
 
-def load_cardmarket_index(
+def load_cardmarket_data(
     config: dict[str, Any],
     base_dir: Path,
     timeout: int = 25,
-) -> dict[str, dict[str, Any]]:
-    """Ładuje indeks cen Cardmarket z cache (TTL 24h) lub pobiera świeży z oficjalnego S3."""
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Ładuje indeks cen Cardmarket oraz listę angielskich Pokémon Center ETB (cache z TTL)."""
     if not bool(config.get("cardmarket_enabled", True)):
-        return {}
+        return {}, {}
 
     cache_name = str(config.get("cardmarket_cache_file", "cardmarket_cache.json"))
     cache_path = Path(cache_name)
     if not cache_path.is_absolute():
         cache_path = base_dir / cache_path
-    ttl_hours = float(config.get("cardmarket_cache_ttl_hours", 24))
+    ttl_hours = float(config.get("cardmarket_cache_ttl_hours", 6))
 
     if _is_cache_fresh(cache_path, ttl_hours):
-        return _read_cache(cache_path)
+        idx, pc_etbs = _read_cache(cache_path)
+        if pc_etbs:
+            return idx, pc_etbs
 
     try:
         r_prod = requests.get(PRODUCTS_URL, headers=DEFAULT_HEADERS, timeout=timeout)
@@ -214,10 +308,21 @@ def load_cardmarket_index(
         products_list = r_prod.json().get("products", [])
         price_guides_list = r_price.json().get("priceGuides", [])
         index = build_cardmarket_index_from_data(products_list, price_guides_list, config)
-        if index:
-            _write_cache_atomic(cache_path, index)
-        return index
+        pc_etbs = extract_cardmarket_pc_etbs(products_list, price_guides_list, min_year=2023)
+        if index or pc_etbs:
+            _write_cache_atomic(cache_path, index, pc_etbs)
+        return index, pc_etbs
     except Exception as exc:
         print(f"[Cardmarket] Ostrzeżenie: nie udało się pobrać S3 JSON ({exc}).")
         # Bezpieczny fallback na starszy cache, żeby bot nigdy się nie wywrócił
         return _read_cache(cache_path)
+
+
+def load_cardmarket_index(
+    config: dict[str, Any],
+    base_dir: Path,
+    timeout: int = 25,
+) -> dict[str, dict[str, Any]]:
+    """Wrapper wstecznie kompatybilny zwracający sam indeks cenowy Cardmarket."""
+    index, _ = load_cardmarket_data(config, base_dir, timeout=timeout)
+    return index

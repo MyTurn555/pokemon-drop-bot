@@ -18,6 +18,7 @@ DEFAULT_STATE: dict[str, Any] = {
     "known_stores": [],
     "products": {},
     "price_history": {},
+    "cardmarket_pc_etbs": {},
     "seen_news": {},
     "etags": {},
     "last_run_utc": None,
@@ -54,6 +55,9 @@ def load_state(path: Path) -> dict[str, Any]:
     state["failure_alert_sent"] = bool(raw.get("failure_alert_sent", False))
     state["products"] = raw.get("products") if isinstance(raw.get("products"), dict) else {}
     state["price_history"] = raw.get("price_history") if isinstance(raw.get("price_history"), dict) else {}
+    state["cardmarket_pc_etbs"] = (
+        raw.get("cardmarket_pc_etbs") if isinstance(raw.get("cardmarket_pc_etbs"), dict) else {}
+    )
     state["seen_news"] = raw.get("seen_news") if isinstance(raw.get("seen_news"), dict) else {}
     state["etags"] = raw.get("etags") if isinstance(raw.get("etags"), dict) else {}
     state["last_run_utc"] = raw.get("last_run_utc") if isinstance(raw.get("last_run_utc"), str) else None

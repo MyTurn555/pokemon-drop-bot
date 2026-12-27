@@ -20,6 +20,9 @@ ALERT_NEW_STORE_PRODUCT = "new_product"
 ALERT_PREDROP = "predrop"
 ALERT_RESTOCK = "restock"
 ALERT_PRICE_DROP = "price_drop"
+ALERT_CM_PC_ETB_NEW = "cm_pc_etb_new"
+ALERT_CM_PC_ETB_LISTED = "cm_pc_etb_listed"
+ALERT_CM_PC_ETB_DIP = "cm_pc_etb_dip"
 
 ALERT_BADGES = {
     ALERT_REPRINT: "🖨️ REPRINT / DODRUK / ALOKACJA",
@@ -28,15 +31,21 @@ ALERT_BADGES = {
     ALERT_PREDROP: "👀 PRE-DROP (CHWILOWO BRAK)",
     ALERT_RESTOCK: "♻️ RESTOCK",
     ALERT_PRICE_DROP: "📉 NOWY DOŁEK CENOWY",
+    ALERT_CM_PC_ETB_NEW: "💎🆕 NOWE PC ETB (EN) NA CARDMARKET",
+    ALERT_CM_PC_ETB_LISTED: "💎🚀 PIERWSZE OFERTY PC ETB (EN) NA CARDMARKET",
+    ALERT_CM_PC_ETB_DIP: "💎📉 DOŁEK PC ETB (EN) NA CARDMARKET",
 }
 
 ALERT_SORT_ORDER = {
-    ALERT_REPRINT: 0,
-    ALERT_NEW_PRODUCT_NEWS: 1,
-    ALERT_PRICE_DROP: 2,
-    ALERT_RESTOCK: 3,
-    ALERT_NEW_STORE_PRODUCT: 4,
-    ALERT_PREDROP: 5,
+    ALERT_CM_PC_ETB_LISTED: 0,
+    ALERT_CM_PC_ETB_DIP: 1,
+    ALERT_CM_PC_ETB_NEW: 2,
+    ALERT_REPRINT: 3,
+    ALERT_NEW_PRODUCT_NEWS: 4,
+    ALERT_PRICE_DROP: 5,
+    ALERT_RESTOCK: 6,
+    ALERT_NEW_STORE_PRODUCT: 7,
+    ALERT_PREDROP: 8,
 }
 
 # Zestawy typowo japońskie — pomagają wykryć język JP nawet bez słowa "Japanese"
@@ -60,7 +69,7 @@ _JP_SET_MARKERS = (
 _LANG_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("CN", re.compile(r"\b(simplified chinese|traditional chinese|chinese|chińsk\w*|s-chinese|t-chinese|s-chinesisch|t-chinesisch|chinesisch|s-ch|t-ch|s-chn|t-chn|chn|gem pack|cbb\d*|cs\d+[a-z]?|151c)\b|\[s-chn\]|\[t-chn\]", re.I)),
     ("KR", re.compile(r"\b(korean|korea|koreańsk\w*|kr ver|kr edition|kor)\b|\[kr\]|\(kr\)", re.I)),
-    ("DE", re.compile(r"\[de\]|\(de\)|\b(deutsch|niemieck\w*|german|figuren-kollektion|top-trainer-box|ultra-premium-kollektion|kollektion|mega-entwicklungen|30 jahre|sammelbox|tins deutsch|display de|verpackung de)\b|\b(?:bundle|box|display|etb|tag|nacht)\s+de\b|\sde$", re.I)),
+    ("DE", re.compile(r"\[de\]|\(de\)|\b(deutsch|auf deutsch|deutsche version|de-version|german version|deutschland exklusiv|niemieck\w*|german|figuren-kollektion|top-trainer-box|top trainer box|ultra-premium-kollektion|kollektion|mega-entwicklungen|30 jahre|sammelbox|tins deutsch|display de|verpackung de)\b|\b(?:bundle|box|display|etb|tag|nacht)\s+de\b|\sde$", re.I)),
     ("FR", re.compile(r"\[fr\]|\(fr\)|\b(français|francais|french|francusk\w*|coffret|etb fr)\b", re.I)),
     ("IT", re.compile(r"\[it\]|\(it\)|\b(italiano|italian|włosk\w*)\b", re.I)),
     ("ES", re.compile(r"\[es\]|\(es\)|\b(español|espanol|spanish|hiszpańsk\w*)\b", re.I)),
@@ -98,6 +107,7 @@ class Alert:
     url: str
     priority: bool = False
     is_pokemon_center: bool = False
+    is_pc_etb_en: bool = False
     matched_set: str | None = None
     language: str = "EN"
     source_name: str = ""
@@ -246,9 +256,21 @@ def _cooldown_active(last_alert_iso: str | None, cooldown_hours: int, now_utc: d
     return (now_utc - dt) < timedelta(hours=cooldown_hours)
 
 
+_ETB_RE = re.compile(r"\b(elite trainer box|etb|pc etb)\b", re.I)
+
+
 def is_pokemon_center_exclusive(text: str) -> bool:
     """Sprawdza, czy tekst dotyczy ekskluzywnego wydania Pokémon Center (np. PC ETB)."""
     return bool(text and _PC_EXCLUSIVE_RE.search(text))
+
+
+def is_english_pc_etb(text: str, language: str = "EN") -> bool:
+    """Najwyższy priorytet #1: wyłącznie ANGIELSKIE Pokémon Center Elite Trainer Box."""
+    return (
+        (language or "").upper() == "EN"
+        and is_pokemon_center_exclusive(text)
+        and bool(_ETB_RE.search(text or ""))
+    )
 
 
 def _keyword_matches(text_lower: str, keyword: str) -> bool:
@@ -397,10 +419,10 @@ def is_duplicate_news(
 def classify_news_item(
     item: NewsItem,
     config: dict[str, Any],
-) -> tuple[str | None, str | None, str, bool]:
+) -> tuple[str | None, str | None, str, bool, bool]:
     """Kategoryzuje artykuł RSS jako reprint, zapowiedź nowego produktu lub odrzuca.
 
-    Zwraca: (alert_type | None, matched_priority_set | None, detected_language, is_pokemon_center).
+    Zwraca: (alert_type | None, matched_priority_set | None, detected_language, is_pc, is_pc_etb_en).
     """
     priority_sets = config.get("priority_sets", [])
     exclude_kw = config.get("exclude_keywords", [])
@@ -408,19 +430,22 @@ def classify_news_item(
     reprint_kw = config.get("reprint_keywords", [])
     new_prod_kw = config.get("new_product_news_keywords", [])
 
-    # Analizujemy czysty tytuł (po odcięciu wydawcy w Google News) oraz ewentualny krótki opis
     text_title_lower = item.title.lower()
     text_title_pub_lower = f"{item.title} {item.publisher}".lower()
     text_full = f"{item.title} {item.summary}".strip()
     text_full_lower = text_full.lower()
 
-    # Twarde wykluczenie spamu sprzedażowego z USA (Amazon/Walmart/Mashable) i TCG Pocket
-    if _any_keyword_matches(text_title_pub_lower, news_exclude_kw):
-        return None, None, item.lang, False
+    is_pc = is_pokemon_center_exclusive(item.title) or is_pokemon_center_exclusive(item.summary)
+
+    # Twarde wykluczenie TCG Pocket zawsze
+    if _any_keyword_matches(text_title_pub_lower, ["tcg pocket", "pokemon pocket"]):
+        return None, None, item.lang, False, False
+
+    # Spam sprzedażowy USA (Amazon/Walmart/Mashable) blokujemy, CHYBA ŻE dotyczy Pokémon Center!
+    if not is_pc and _any_keyword_matches(text_title_pub_lower, news_exclude_kw):
+        return None, None, item.lang, False, False
 
     if _any_keyword_matches(text_title_lower, exclude_kw):
-        # Nie odrzucamy newsów o "binder collection" lub "display case" tylko po jednym słowie,
-        # ale twarde single/graded/pocket/mystery zawsze wylatują
         hard_news_excludes = (
             "psa ",
             "bgs ",
@@ -438,18 +463,20 @@ def classify_news_item(
             "pokemon pocket",
         )
         if _any_keyword_matches(text_title_lower, list(hard_news_excludes)):
-            return None, None, item.lang, False
+            return None, None, item.lang, False, False
 
     # Ogólne feedy (np. Dexerto) wymagają kontekstu karcianki TCG
     if item.require_tcg_context and not _TCG_CONTEXT_RE.search(text_full_lower):
-        return None, None, item.lang, False
+        return None, None, item.lang, False, False
 
-    # Wykrycie języka na podstawie tytułu (np. wykluczenie chińskich/niemieckich exclusive)
+    # Wykrycie języka na podstawie tytułu (twardo odrzucamy niemieckie Top-Trainer-Box itp.)
     detected_lang = detect_language(item.title, default_lang=item.lang)
     if not is_language_enabled(detected_lang, config, is_news=True):
-        return None, None, detected_lang, False
+        return None, None, detected_lang, False, False
 
-    is_pc = is_pokemon_center_exclusive(item.title)
+    is_pc_en = is_pc and detected_lang == "EN" and bool(
+        re.search(r"\b(etb|elite trainer box|preorder|pre-order|queue|restock|drop|live)\b", text_full_lower)
+    )
 
     alert_type: str | None = None
     if _any_keyword_matches(text_title_lower, reprint_kw) or _any_keyword_matches(
@@ -461,14 +488,13 @@ def classify_news_item(
     ):
         alert_type = ALERT_NEW_PRODUCT_NEWS
     elif is_pc:
-        # News o Pokémon Center ETB / exclusive zawsze łapiemy jako priorytetową zapowiedź
         alert_type = ALERT_NEW_PRODUCT_NEWS
 
     if alert_type is None:
-        return None, None, detected_lang, False
+        return None, None, detected_lang, False, False
 
     matched_set = match_priority_set(item.title, priority_sets)
-    return alert_type, matched_set, detected_lang, is_pc
+    return alert_type, matched_set, detected_lang, is_pc, is_pc_en
 
 
 def _is_recent(published_at: datetime | None, max_age_hours: int, now_utc: datetime) -> bool:
@@ -480,9 +506,10 @@ def _is_recent(published_at: datetime | None, max_age_hours: int, now_utc: datet
 
 
 def _sort_alerts(alerts: list[Alert]) -> list[Alert]:
-    """Sortuje alerty: najpierw Pokémon Center, potem priorytetowe sety i waga kategorii."""
+    """Sortuje alerty: #1 angielskie PC ETB, potem PC Exclusive, priorytetowe sety i kategoria."""
     alerts.sort(
         key=lambda a: (
+            0 if a.is_pc_etb_en else 1,
             0 if a.is_pokemon_center else 1,
             0 if a.priority else 1,
             ALERT_SORT_ORDER.get(a.alert_type, 99),
@@ -500,6 +527,7 @@ def analyze_cycle(
     config: dict[str, Any],
     dry_run: bool = False,
     cardmarket_index: dict[str, dict[str, Any]] | None = None,
+    cardmarket_pc_etbs: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Analizuje wyniki z RSS i sklepów Shopify oraz wyznacza listę alertów.
 
@@ -548,7 +576,7 @@ def analyze_cycle(
             if not dry_run and item.news_id in seen_news:
                 continue
 
-            alert_type, matched_set, detected_lang, is_pc = classify_news_item(item, config)
+            alert_type, matched_set, detected_lang, is_pc, is_pc_en = classify_news_item(item, config)
             if alert_type is None:
                 continue
 
@@ -584,8 +612,9 @@ def analyze_cycle(
                     badge=ALERT_BADGES[alert_type],
                     title=item.title,
                     url=item.url,
-                    priority=bool(matched_set) or is_pc,
+                    priority=bool(matched_set) or is_pc or is_pc_en,
                     is_pokemon_center=is_pc,
+                    is_pc_etb_en=is_pc_en,
                     matched_set=matched_set,
                     language=detected_lang,
                     source_name=item.source_name,
@@ -850,6 +879,7 @@ def analyze_cycle(
                 continue
 
             is_pc = is_pokemon_center_exclusive(product.title)
+            is_pc_en = is_english_pc_etb(product.title, lang)
             demand_sig = product_demand_signature(product.title, lang)
             approx_pln = to_pln(product.price, product.currency, config)
 
@@ -867,6 +897,7 @@ def analyze_cycle(
                         "language": lang,
                         "matched_set": matched_set,
                         "is_pokemon_center": is_pc,
+                        "is_pc_etb_en": is_pc_en,
                         "priority": bool(matched_set) or is_pc,
                         "url": product.url,
                     }
@@ -934,7 +965,8 @@ def analyze_cycle(
                 allowed, block_reason, price_note, cm_note, cm_url = _evaluate_price_guard(
                     demand_sig, product.store_name, approx_pln, product.available
                 )
-                if not allowed:
+                # Angielskie PC ETB ZAWSZE wysyłamy (nigdy nie tłumimy strażnikiem cen!)
+                if not allowed and not is_pc_en:
                     if block_reason == "more_expensive_store":
                         skipped_more_expensive_store += 1
                     elif block_reason == "more_expensive_history":
@@ -942,6 +974,14 @@ def analyze_cycle(
                     elif block_reason == "more_expensive_cardmarket":
                         skipped_more_expensive_cardmarket += 1
                     continue
+                if not allowed and is_pc_en and not cm_note:
+                    cm_e_pc = cm_idx.get(demand_sig) if (cm_enabled and demand_sig) else None
+                    if cm_e_pc and cm_e_pc.get("trend_eur"):
+                        t_eur = float(cm_e_pc["trend_eur"])
+                        t_pln = to_pln(t_eur, "EUR", config) or 0.0
+                        d_pct = ((approx_pln - t_pln) / t_pln * 100.0) if (approx_pln and t_pln > 0) else 0.0
+                        cm_note = f"📊 Cardmarket trend (czysto EN): {t_eur:.0f} € (~{t_pln:.0f} PLN) | Sklep: {d_pct:+.0f}% (wysłano mimo ceny — priorytet #1)"
+                        cm_url = cm_e_pc.get("search_url")
 
                 alert_type = ALERT_NEW_STORE_PRODUCT if product.available else ALERT_PREDROP
                 alerts.append(
@@ -952,6 +992,7 @@ def analyze_cycle(
                         url=product.url,
                         priority=bool(matched_set) or is_pc,
                         is_pokemon_center=is_pc,
+                        is_pc_etb_en=is_pc_en,
                         matched_set=matched_set,
                         language=lang,
                         source_name=product.store_name,
@@ -974,18 +1015,22 @@ def analyze_cycle(
                 is_fresh_new = (not is_baseline_item) and _is_within_days(
                     first_seen, fresh_days, now_utc
                 )
+                eff_cooldown = (
+                    int(config.get("pc_etb_cooldown_hours", 1)) if is_pc_en else cooldown_hours
+                )
 
                 if not was_available and product.available:
                     should_alert_restock = bool(
-                        matched_set or is_pc or is_hot_by_demand or is_fresh_new
+                        is_pc_en or matched_set or is_pc or is_hot_by_demand or is_fresh_new
                     )
                     if should_alert_restock and not _cooldown_active(
-                        last_restock_alert_at, cooldown_hours, now_utc
+                        last_restock_alert_at, eff_cooldown, now_utc
                     ):
                         allowed, block_reason, price_note, cm_note, cm_url = _evaluate_price_guard(
                             demand_sig, product.store_name, approx_pln, True
                         )
-                        if not allowed:
+                        # Angielskie PC ETB ZAWSZE wysyłamy przy każdym restocku w sklepie!
+                        if not allowed and not is_pc_en:
                             if block_reason == "more_expensive_store":
                                 skipped_more_expensive_store += 1
                             elif block_reason == "more_expensive_history":
@@ -993,8 +1038,18 @@ def analyze_cycle(
                             elif block_reason == "more_expensive_cardmarket":
                                 skipped_more_expensive_cardmarket += 1
                             continue
+                        if not allowed and is_pc_en and not cm_note:
+                            cm_e_pc = cm_idx.get(demand_sig) if (cm_enabled and demand_sig) else None
+                            if cm_e_pc and cm_e_pc.get("trend_eur"):
+                                t_eur = float(cm_e_pc["trend_eur"])
+                                t_pln = to_pln(t_eur, "EUR", config) or 0.0
+                                d_pct = ((approx_pln - t_pln) / t_pln * 100.0) if (approx_pln and t_pln > 0) else 0.0
+                                cm_note = f"📊 Cardmarket trend (czysto EN): {t_eur:.0f} € (~{t_pln:.0f} PLN) | Sklep: {d_pct:+.0f}% (wysłano mimo ceny — priorytet #1)"
+                                cm_url = cm_e_pc.get("search_url")
 
-                        if is_pc:
+                        if is_pc_en:
+                            reason = "💎🚨 PRIORYTET #1 — Angielskie Pokémon Center ETB (restock!)"
+                        elif is_pc:
                             reason = "💎 Pokémon Center Exclusive"
                         elif matched_set:
                             reason = f"🔥 Priorytetowy set ({matched_set})"
@@ -1012,8 +1067,9 @@ def analyze_cycle(
                                 badge=ALERT_BADGES[ALERT_RESTOCK],
                                 title=product.title,
                                 url=product.url,
-                                priority=bool(matched_set or is_pc or is_hot_by_demand),
+                                priority=bool(is_pc_en or matched_set or is_pc or is_hot_by_demand),
                                 is_pokemon_center=is_pc,
+                                is_pc_etb_en=is_pc_en,
                                 matched_set=matched_set,
                                 language=lang,
                                 source_name=product.store_name,
@@ -1086,11 +1142,221 @@ def analyze_cycle(
             known_stores.add(shop_res.store_name)
             new_stores_baselined += 1
 
+    # --- 3. Radar Cardmarket: nowe, pierwsze oferty i dołki cenowe PC ETB (EN) ---
+    cm_pc_etbs = cardmarket_pc_etbs or {}
+    cm_pc_dip_pct = float(config.get("cardmarket_pc_etb_drop_pct", 5.0))
+    tracked_cm_pc: dict[str, Any] = (
+        dict(state.get("cardmarket_pc_etbs", {}))
+        if dry_run
+        else state.setdefault("cardmarket_pc_etbs", {})
+    )
+    cm_pc_baseline_run = (len(tracked_cm_pc) == 0) and not dry_run
+    now_iso_cm = utc_now_iso()
+
+    for pid_str, cm_item in cm_pc_etbs.items():
+        name = str(cm_item.get("name", "") or "")
+        low_eur = cm_item.get("low_eur")
+        trend_eur = cm_item.get("trend_eur")
+        search_url = str(cm_item.get("search_url", "") or "")
+        matched_set = match_priority_set(name, config.get("priority_sets", []))
+        prev_cm = tracked_cm_pc.get(pid_str)
+
+        if prev_cm is None:
+            if not dry_run:
+                tracked_cm_pc[pid_str] = {
+                    "name": name,
+                    "date_added": cm_item.get("date_added"),
+                    "low_eur": low_eur,
+                    "trend_eur": trend_eur,
+                    "min_low_eur": low_eur,
+                    "min_trend_eur": trend_eur,
+                    "last_alert_at": None,
+                    "last_seen": now_iso_cm,
+                }
+            if cm_pc_baseline_run or dry_run:
+                continue
+
+            ref_eur = low_eur or trend_eur
+            ref_pln = to_pln(ref_eur, "EUR", config) if ref_eur else None
+            alerts.append(
+                Alert(
+                    alert_type=ALERT_CM_PC_ETB_NEW,
+                    badge=ALERT_BADGES[ALERT_CM_PC_ETB_NEW],
+                    title=name,
+                    url=search_url,
+                    priority=True,
+                    is_pokemon_center=True,
+                    is_pc_etb_en=True,
+                    matched_set=matched_set,
+                    language="EN",
+                    source_name="Cardmarket",
+                    region="EU",
+                    price=ref_eur,
+                    currency="EUR",
+                    available=bool(low_eur),
+                    reason="Nowy wpis angielskiego PC ETB na Cardmarket — obserwuj pierwsze oferty po premierze!",
+                    cm_note="⚠️ Na Cardmarket zawsze sprawdź filtr języka: English (?language=1)!",
+                    cm_url=search_url,
+                    market_ctx={
+                        "title": name,
+                        "matched_set": matched_set,
+                        "language": "EN",
+                        "is_pokemon_center": True,
+                        "alert_type": "nowe PC ETB na Cardmarket",
+                        "store_name": "Cardmarket",
+                        "region": "EU",
+                        "price": ref_eur,
+                        "currency": "EUR",
+                        "approx_pln": ref_pln,
+                        "cm_trend_eur": trend_eur,
+                        "cm_trend_pln": to_pln(trend_eur, "EUR", config) if trend_eur else None,
+                        "cm_low_eur": low_eur,
+                        "cm_is_pure_lang": True,
+                    },
+                )
+            )
+            continue
+
+        prev_low = prev_cm.get("low_eur")
+        prev_min_low = prev_cm.get("min_low_eur")
+        prev_min_trend = prev_cm.get("min_trend_eur")
+        last_cm_alert = prev_cm.get("last_alert_at")
+
+        new_min_low = (
+            min(float(prev_min_low), float(low_eur))
+            if (prev_min_low is not None and low_eur is not None)
+            else (low_eur if low_eur is not None else prev_min_low)
+        )
+        new_min_trend = (
+            min(float(prev_min_trend), float(trend_eur))
+            if (prev_min_trend is not None and trend_eur is not None)
+            else (trend_eur if trend_eur is not None else prev_min_trend)
+        )
+
+        if prev_low is None and low_eur is not None and not dry_run:
+            low_pln = to_pln(low_eur, "EUR", config)
+            trend_pln = to_pln(trend_eur, "EUR", config) if trend_eur else None
+            alerts.append(
+                Alert(
+                    alert_type=ALERT_CM_PC_ETB_LISTED,
+                    badge=ALERT_BADGES[ALERT_CM_PC_ETB_LISTED],
+                    title=name,
+                    url=search_url,
+                    priority=True,
+                    is_pokemon_center=True,
+                    is_pc_etb_en=True,
+                    matched_set=matched_set,
+                    language="EN",
+                    source_name="Cardmarket",
+                    region="EU",
+                    price=low_eur,
+                    currency="EUR",
+                    available=True,
+                    reason="Pojawiły się pierwsze oferty na Cardmarket (często najtaniej 2–4 dni po premierze)!",
+                    cm_note=f"📊 Low: {low_eur:.2f} € (~{low_pln:.0f} PLN) | Uważaj na oferty DE — filtr ustawiony na EN (?language=1)",
+                    cm_url=search_url,
+                    market_ctx={
+                        "title": name,
+                        "matched_set": matched_set,
+                        "language": "EN",
+                        "is_pokemon_center": True,
+                        "alert_type": "pierwsze oferty PC ETB na Cardmarket",
+                        "store_name": "Cardmarket",
+                        "region": "EU",
+                        "price": low_eur,
+                        "currency": "EUR",
+                        "approx_pln": low_pln,
+                        "cm_trend_eur": trend_eur,
+                        "cm_trend_pln": trend_pln,
+                        "cm_low_eur": low_eur,
+                        "cm_is_pure_lang": True,
+                    },
+                )
+            )
+            last_cm_alert = now_iso_cm
+        elif not dry_run and not _cooldown_active(last_cm_alert, cooldown_hours, now_utc):
+            low_dip = (
+                prev_min_low is not None
+                and low_eur is not None
+                and float(low_eur) <= float(prev_min_low) * (1.0 - cm_pc_dip_pct / 100.0)
+            )
+            trend_dip = (
+                prev_min_trend is not None
+                and trend_eur is not None
+                and float(trend_eur) <= float(prev_min_trend) * (1.0 - cm_pc_dip_pct / 100.0)
+            )
+            if low_dip or trend_dip:
+                if low_dip:
+                    old_v, new_v, metric = float(prev_min_low), float(low_eur), "low"
+                else:
+                    old_v, new_v, metric = float(prev_min_trend), float(trend_eur), "trend"
+                drop_pct = (old_v - new_v) / old_v * 100.0
+                new_pln = to_pln(new_v, "EUR", config) or 0.0
+                old_pln = to_pln(old_v, "EUR", config) or 0.0
+                alerts.append(
+                    Alert(
+                        alert_type=ALERT_CM_PC_ETB_DIP,
+                        badge=ALERT_BADGES[ALERT_CM_PC_ETB_DIP],
+                        title=name,
+                        url=search_url,
+                        priority=True,
+                        is_pokemon_center=True,
+                        is_pc_etb_en=True,
+                        matched_set=matched_set,
+                        language="EN",
+                        source_name="Cardmarket",
+                        region="EU",
+                        price=new_v,
+                        currency="EUR",
+                        available=True,
+                        reason=f"Spadek {metric} o {drop_pct:.0f}%: {old_v:.2f} € (~{old_pln:.0f} PLN) → {new_v:.2f} € (~{new_pln:.0f} PLN)",
+                        cm_note="⚠️ Sprawdź filtr języka English (?language=1), bo najtańsze `low` bywają niemieckie!",
+                        cm_url=search_url,
+                        market_ctx={
+                            "title": name,
+                            "matched_set": matched_set,
+                            "language": "EN",
+                            "is_pokemon_center": True,
+                            "alert_type": f"dołek cenowy ({metric}) PC ETB na Cardmarket",
+                            "store_name": "Cardmarket",
+                            "region": "EU",
+                            "price": new_v,
+                            "currency": "EUR",
+                            "approx_pln": new_pln,
+                            "hist_lowest_pln": old_pln,
+                            "cm_trend_eur": trend_eur,
+                            "cm_trend_pln": to_pln(trend_eur, "EUR", config) if trend_eur else None,
+                            "cm_low_eur": low_eur,
+                            "cm_is_pure_lang": True,
+                        },
+                    )
+                )
+                last_cm_alert = now_iso_cm
+
+        if not dry_run:
+            tracked_cm_pc[pid_str] = {
+                "name": name,
+                "date_added": cm_item.get("date_added"),
+                "low_eur": low_eur,
+                "trend_eur": trend_eur,
+                "min_low_eur": new_min_low,
+                "min_trend_eur": new_min_trend,
+                "last_alert_at": last_cm_alert,
+                "last_seen": now_iso_cm,
+            }
+
+    cm_pc_etbs_snapshot = sorted(
+        cm_pc_etbs.values(),
+        key=lambda x: str(x.get("date_added") or ""),
+        reverse=True,
+    )
+
     if not dry_run:
         if is_first_run:
             state["initialized"] = True
         state["known_stores"] = sorted(known_stores)
         state["price_history"] = price_history
+        state["cardmarket_pc_etbs"] = tracked_cm_pc
 
     # Podsumowanie najtańszych dostępnych ofert S-tier / PC dla raportu --dry-run
     cheapest_by_sig: list[dict[str, Any]] = []
@@ -1147,5 +1413,6 @@ def analyze_cycle(
         "skipped_more_expensive_history": skipped_more_expensive_history,
         "skipped_more_expensive_cardmarket": skipped_more_expensive_cardmarket,
         "cheapest_by_sig": cheapest_by_sig,
+        "cm_pc_etbs_snapshot": cm_pc_etbs_snapshot,
         "sealed_snapshot": sealed_snapshot,
     }
